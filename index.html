@@ -2,19 +2,23 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>勞動部勞動力發展署中彰投分署 冷凍空調職類｜乙級冷凍空調配線整合模擬系統</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
     html, body {
-      height: 100%;
+      height: 100vh;
+      height: 100dvh;
       margin: 0;
       padding: 0;
       font-family: 'Noto Sans TC', 'Inter', sans-serif;
       background-color: #020617;
       color: #f8fafc;
       overflow: hidden;
+    }
+    .sim-viewport {
+      -webkit-overflow-scrolling: touch;
     }
     .sim-frame {
       position: absolute;
@@ -44,34 +48,42 @@
     }
   </style>
 </head>
-<body class="flex flex-col h-screen w-screen overflow-hidden bg-slate-950">
-  <!-- Unified Portal Header -->
-  <header class="bg-slate-950 border-b border-slate-800 px-3 py-2 shrink-0 z-30 shadow-lg">
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden bg-slate-950">
+  <!-- Floating Re-expand Button (shown when header is collapsed on mobile/desktop) -->
+  <button id="btn-expand-header" type="button" class="hidden fixed top-2 right-2 z-50 px-3 py-1.5 rounded-full bg-sky-600/95 hover:bg-sky-500 text-white text-xs font-bold shadow-lg border border-sky-300/50 backdrop-blur flex items-center gap-1">
+    <span>☰ 切換模組</span>
+  </button>
+
+  <!-- Unified Portal Header (Responsive for Mobile & Desktop) -->
+  <header id="portal-header" class="bg-slate-950 border-b border-slate-800 px-2.5 sm:px-3 py-2 shrink-0 z-30 shadow-lg">
     <div class="max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">勞動部勞動力發展署中彰投分署 &nbsp;冷凍空調職類</span>
-            <h1 class="text-sm sm:text-base font-bold text-white truncate">乙級冷凍空調配線整合模擬系統</h1>
-          </div>
+      <div class="flex items-start sm:items-center justify-between gap-2">
+        <div class="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+          <span class="inline-block w-fit px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">勞動部勞動力發展署中彰投分署 &nbsp;冷凍空調職類</span>
+          <h1 class="text-xs sm:text-base font-bold text-white leading-snug truncate">乙級冷凍空調配線整合模擬系統</h1>
         </div>
-        <button id="btn-reload-active" type="button" class="lg:hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 shrink-0">
-          🔄 重載本頁
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0 lg:hidden">
+          <button id="btn-reload-active" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+            🔄 重載
+          </button>
+          <button id="btn-collapse-mobile" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-sky-300" title="收合頂部列以擴大配線空間">
+            ▲ 收合
+          </button>
+        </div>
       </div>
 
       <!-- 4 Station Switcher Tabs -->
       <nav class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5" aria-label="模擬程式切換">
-        <button type="button" data-app="yd" class="station-tab px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-400 shadow-sm flex items-center justify-center gap-1.5 min-h-[36px]">
+        <button type="button" data-app="yd" class="station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 text-white border border-sky-400 shadow-sm flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]">
           <span>🔌</span><span class="truncate">1. Y-Δ 主線路 (5.5mm²)</span>
         </button>
-        <button type="button" data-app="yy" class="station-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 min-h-[36px]">
+        <button type="button" data-app="yy" class="station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]">
           <span>⚡</span><span class="truncate">2. Y-Y 控制線路 (TB4/5)</span>
         </button>
-        <button type="button" data-app="freezer" class="station-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 min-h-[36px]">
+        <button type="button" data-app="freezer" class="station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]">
           <span>❄️</span><span class="truncate">3. 冷凍庫控制 (TB2/3)</span>
         </button>
-        <button type="button" data-app="package" class="station-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 min-h-[36px]">
+        <button type="button" data-app="package" class="station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]">
           <span>🏢</span><span class="truncate">4. 箱型機整合 (3機型)</span>
         </button>
         <button id="btn-reload-desktop" type="button" class="hidden lg:inline-flex px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 items-center gap-1 min-h-[36px]" title="重新載入目前分頁">
@@ -82,7 +94,7 @@
   </header>
 
   <!-- Isolated Simulator Viewport -->
-  <main class="flex-1 relative w-full overflow-hidden bg-slate-900">
+  <main class="sim-viewport flex-1 min-h-0 relative w-full overflow-hidden bg-slate-900">
     <iframe id="frame-yd" class="sim-frame active" title="Y-Δ 主線路配線模擬程式"></iframe>
     <iframe id="frame-yy" class="sim-frame inactive" title="Y-Y 配線模擬程式"></iframe>
     <iframe id="frame-freezer" class="sim-frame inactive" title="冷凍庫配線模擬程式"></iframe>
@@ -101,6 +113,17 @@
       }
     }
 
+    function triggerFrameResize(key) {
+      const activeFrame = document.getElementById('frame-' + key);
+      if (activeFrame && activeFrame.contentWindow) {
+        setTimeout(() => {
+          try {
+            activeFrame.contentWindow.dispatchEvent(new Event('resize'));
+          } catch (e) {}
+        }, 80);
+      }
+    }
+
     function switchApp(key) {
       if (!EMBEDDED_APPS[key]) return;
       activeKey = key;
@@ -116,24 +139,30 @@
       document.querySelectorAll('.station-tab').forEach(btn => {
         const isCurrent = btn.getAttribute('data-app') === key;
         if (isCurrent) {
-          btn.className = 'station-tab px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-400 shadow-sm flex items-center justify-center gap-1.5 min-h-[36px]';
+          btn.className = 'station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-600 text-white border border-sky-400 shadow-sm flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]';
         } else {
-          btn.className = 'station-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 min-h-[36px]';
+          btn.className = 'station-tab px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center gap-1 min-h-[38px] sm:min-h-[36px]';
         }
       });
 
-      const activeFrame = document.getElementById('frame-' + key);
-      if (activeFrame && activeFrame.contentWindow) {
-        setTimeout(() => {
-          try {
-            activeFrame.contentWindow.dispatchEvent(new Event('resize'));
-          } catch (e) {}
-        }, 60);
-      }
+      triggerFrameResize(key);
     }
 
     function reloadActiveApp() {
       loadFrame(activeKey);
+    }
+
+    function setHeaderCollapsed(collapsed) {
+      const header = document.getElementById('portal-header');
+      const expandBtn = document.getElementById('btn-expand-header');
+      if (collapsed) {
+        header.classList.add('hidden');
+        expandBtn.classList.remove('hidden');
+      } else {
+        header.classList.remove('hidden');
+        expandBtn.classList.add('hidden');
+      }
+      triggerFrameResize(activeKey);
     }
 
     document.querySelectorAll('.station-tab').forEach(btn => {
@@ -142,6 +171,10 @@
 
     document.getElementById('btn-reload-active').addEventListener('click', reloadActiveApp);
     document.getElementById('btn-reload-desktop').addEventListener('click', reloadActiveApp);
+    document.getElementById('btn-collapse-mobile').addEventListener('click', () => setHeaderCollapsed(true));
+    document.getElementById('btn-expand-header').addEventListener('click', () => setHeaderCollapsed(false));
+
+    window.addEventListener('orientationchange', () => triggerFrameResize(activeKey));
 
     document.addEventListener('keydown', (e) => {
       if (e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
