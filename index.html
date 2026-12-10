@@ -58,6 +58,30 @@
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-full bg-slate-950">
+  <!-- Welcome / Notice Gate Screen -->
+  <div id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="fixed inset-0 z-[60] bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 sm:p-8 text-slate-100 flex flex-col items-center gap-5 my-auto">
+      <span class="inline-block px-5 sm:px-6 py-2 rounded-full text-lg sm:text-2xl font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-center leading-snug">勞動部勞動力發展署中彰投分署 &nbsp;冷凍空調職類</span>
+      <h2 id="welcome-title" class="text-lg sm:text-2xl font-bold text-white text-center tracking-wide leading-snug">歡迎使用冷凍空調職類：配線模擬程式</h2>
+      <div class="text-sm sm:text-base text-slate-300 text-center">
+        第 <span id="usage-counter" class="font-mono font-bold text-emerald-300 text-base sm:text-lg tracking-widest px-1">000001</span> 位使用配線模擬程式
+      </div>
+      <div class="w-full rounded-xl bg-slate-950/75 border border-slate-800 p-4 sm:p-5 text-sm sm:text-base text-slate-200 leading-relaxed">
+        <div class="font-bold text-amber-300 mb-2">注意：</div>
+        <ol class="space-y-2 list-none">
+          <li>1. 本模擬程式不得作商業用途。</li>
+          <li>2. 本模擬程式非技術士技能檢定測試資料。</li>
+          <li>3. 只提供『勞動部勞動力發展署中彰投分署 學員』課後練習使用。</li>
+          <li>4. 了解相關注意，按確認後進入配線模擬程式。</li>
+        </ol>
+      </div>
+      <button id="btn-enter-app" type="button" class="px-10 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 border border-emerald-400/60 text-white text-base sm:text-lg font-bold shadow-lg transition-all min-w-[180px] cursor-pointer">
+        確認
+      </button>
+      <div id="welcome-clock" class="text-sm sm:text-[20px] font-mono text-slate-300 tracking-wider text-center leading-snug">0000年00月00日 (星期　) 00時00分00秒</div>
+    </div>
+  </div>
+
   <!-- Floating Re-expand & Quick Zoom Pill (shown when header is collapsed) -->
   <div id="floating-controls" class="hidden fixed top-2 right-2 z-50 flex items-center gap-1.5">
     <div class="flex items-center rounded-full bg-slate-900/95 border border-slate-700 shadow-lg backdrop-blur px-1.5 py-1 gap-1">
@@ -327,7 +351,54 @@
       }
     });
 
+    let welcomeClockTimer = null;
+
+    function formatWelcomeClock(d) {
+      const pad = n => String(n).padStart(2, '0');
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      return `${d.getFullYear()}年${pad(d.getMonth() + 1)}月${pad(d.getDate())}日 (星期${weekdays[d.getDay()]}) ${pad(d.getHours())}時${pad(d.getMinutes())}分${pad(d.getSeconds())}秒`;
+    }
+
+    function initWelcomeGate() {
+      const counterEl = document.getElementById('usage-counter');
+      const clockEl = document.getElementById('welcome-clock');
+      const gateEl = document.getElementById('welcome-screen');
+      const enterBtn = document.getElementById('btn-enter-app');
+
+      let count = 1;
+      try {
+        const stored = parseInt(localStorage.getItem('tcnr_rac_usage_count') || '0', 10);
+        count = (isNaN(stored) ? 0 : stored) + 1;
+        localStorage.setItem('tcnr_rac_usage_count', String(count));
+      } catch (e) {
+        count = 1;
+      }
+      if (counterEl) {
+        counterEl.textContent = String(count).padStart(6, '0');
+      }
+
+      if (clockEl) {
+        clockEl.textContent = formatWelcomeClock(new Date());
+        if (welcomeClockTimer) clearInterval(welcomeClockTimer);
+        welcomeClockTimer = setInterval(() => {
+          clockEl.textContent = formatWelcomeClock(new Date());
+        }, 1000);
+      }
+
+      if (enterBtn && gateEl) {
+        enterBtn.addEventListener('click', () => {
+          if (welcomeClockTimer) {
+            clearInterval(welcomeClockTimer);
+            welcomeClockTimer = null;
+          }
+          gateEl.classList.add('hidden');
+          triggerFrameResize(getActiveFrameKey());
+        });
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initWelcomeGate();
       STATIONS.forEach(loadFrame);
       updateView();
     });
