@@ -348,7 +348,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
   <div id="floating-controls" class="hidden fixed top-2 right-2 z-50 flex items-center gap-1.5">
     <div class="flex items-center rounded-full bg-slate-900/95 border border-slate-700 shadow-lg backdrop-blur px-1.5 py-1 gap-1">
       <button id="btn-zoom-out-float" type="button" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center" title="縮小畫面">−</button>
-      <span id="zoom-val-float" class="text-[11px] font-mono font-bold text-sky-300 px-1">100%</span>
+      <button id="btn-zoom-auto-float" type="button" class="text-[11px] font-mono font-bold text-sky-300 px-1.5 py-0.5 rounded-full hover:bg-slate-800" title="自動調整符合螢幕比例">自動</button>
       <button id="btn-zoom-in-float" type="button" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center" title="放大畫面">+</button>
     </div>
     <button id="btn-diagram-float" type="button" class="px-2.5 py-1.5 rounded-full bg-teal-600/95 hover:bg-teal-500 text-white text-xs font-bold shadow-lg border border-teal-300/50 backdrop-blur flex items-center gap-1" title="檢視電路圖">
@@ -369,7 +369,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
         </div>
         <div class="flex items-center gap-1 shrink-0 xl:hidden">
           <button id="btn-zoom-out-mob" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200" title="縮小畫面">🔍−</button>
-          <button id="btn-zoom-reset-mob" type="button" class="px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono font-bold text-sky-300" title="重設為 100%">100%</button>
+          <button id="btn-zoom-reset-mob" type="button" class="px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono font-bold text-sky-300" title="點擊自動調整符合螢幕比例">自動</button>
           <button id="btn-zoom-in-mob" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200" title="放大畫面">🔍+</button>
           <button id="btn-diagram-mob" type="button" class="px-2 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 border border-teal-400/60 text-[11px] font-bold text-white shadow-sm" title="檢視電路圖">
             📐 電路圖
@@ -409,7 +409,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
           </button>
           <div class="hidden xl:flex items-center rounded-lg bg-slate-900 border border-slate-700 px-1 py-0.5 gap-1 min-h-[36px]">
             <button id="btn-zoom-out-desk" type="button" class="px-1.5 py-1 rounded hover:bg-slate-800 text-slate-200 text-xs font-bold" title="縮小畫面">🔍−</button>
-            <button id="btn-zoom-reset-desk" type="button" class="px-1.5 py-1 rounded hover:bg-slate-800 text-sky-300 text-xs font-mono font-bold" title="重設縮放">100%</button>
+            <button id="btn-zoom-reset-desk" type="button" class="px-2 py-1 rounded hover:bg-slate-800 text-sky-300 text-xs font-mono font-bold" title="點擊自動調整符合螢幕比例">自動</button>
             <button id="btn-zoom-in-desk" type="button" class="px-1.5 py-1 rounded hover:bg-slate-800 text-slate-200 text-xs font-bold" title="放大畫面">🔍+</button>
           </div>
           <button id="btn-diagram-desk" type="button" class="hidden xl:inline-flex px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 border border-teal-400/60 text-xs font-bold text-white items-center gap-1 min-h-[36px] shadow-sm" title="檢視各站電路圖">
@@ -481,9 +481,67 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
     let activeStation = 'yd';
     let activeMode = 'sim'; // 'sim' | 'demo'
     let currentZoom = 1.0;
+    let isAutoZoom = true;
 
     function getActiveFrameKey() {
       return activeMode === 'demo' ? (activeStation + '_demo') : activeStation;
+    }
+
+    function computeAutoZoom() {
+      const vp = document.getElementById('sim-viewport');
+      const vw = (vp && vp.clientWidth) ? vp.clientWidth : window.innerWidth;
+      if (vw >= 1024) return 1.0;
+      if (vw >= 640) return Math.min(1.0, Math.max(0.85, Math.round((vw / 720) * 20) / 20));
+      // Mobile (< 640px): give a ~480px virtual layout scaled cleanly to fit phone width
+      const raw = vw / 480;
+      return Math.min(0.95, Math.max(0.55, Math.round(raw * 20) / 20));
+    }
+
+    function bindIframeZoomGestures(frame) {
+      if (!frame || frame.dataset.zoomBound === '1') return;
+      const attach = () => {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || doc.documentElement.dataset.pinchBound === '1') return;
+          doc.documentElement.dataset.pinchBound = '1';
+
+          // Ctrl + Wheel / Trackpad pinch inside iframe
+          doc.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+              e.preventDefault();
+              const step = e.deltaY < 0 ? 0.10 : -0.10;
+              applyZoom(currentZoom + step, false);
+            }
+          }, { passive: false });
+
+          // Two-finger touch pinch inside iframe
+          let pinchStartDist = 0;
+          let pinchStartZoom = currentZoom;
+          doc.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 2) {
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              pinchStartDist = Math.hypot(dx, dy);
+              pinchStartZoom = currentZoom;
+            }
+          }, { passive: true });
+          doc.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches.length === 2 && pinchStartDist > 10) {
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              const dist = Math.hypot(dx, dy);
+              const ratio = dist / pinchStartDist;
+              if (Math.abs(ratio - 1) > 0.04) {
+                e.preventDefault();
+                applyZoom(pinchStartZoom * ratio, false);
+              }
+            }
+          }, { passive: false });
+        } catch (e) {}
+      };
+      frame.addEventListener('load', attach);
+      frame.dataset.zoomBound = '1';
+      attach();
     }
 
     function loadFrame(key) {
@@ -491,16 +549,26 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
       if (frame && EMBEDDED_APPS[key]) {
         frame.srcdoc = EMBEDDED_APPS[key];
         loadedFrames.add(key);
+        bindIframeZoomGestures(frame);
       }
     }
 
-    function applyZoom(z) {
+    function updateZoomLabels() {
+      const pct = Math.round(currentZoom * 100) + '%';
+      const label = isAutoZoom ? ('自動 ' + pct) : pct;
+      const floatEl = document.getElementById('btn-zoom-auto-float');
+      const mobEl = document.getElementById('btn-zoom-reset-mob');
+      const deskEl = document.getElementById('btn-zoom-reset-desk');
+      if (floatEl) floatEl.textContent = label;
+      if (mobEl) mobEl.textContent = label;
+      if (deskEl) deskEl.textContent = label;
+    }
+
+    function applyZoom(z, autoFlag = false) {
+      isAutoZoom = !!autoFlag;
       currentZoom = Math.min(2.5, Math.max(0.5, Math.round(z * 100) / 100));
       const stage = document.getElementById('zoom-stage');
-      const pct = Math.round(currentZoom * 100) + '%';
-      document.getElementById('zoom-val-float').textContent = pct;
-      document.getElementById('btn-zoom-reset-mob').textContent = pct;
-      document.getElementById('btn-zoom-reset-desk').textContent = pct;
+      updateZoomLabels();
 
       if (Math.abs(currentZoom - 1.0) < 0.01) {
         stage.style.width = '100%';
@@ -539,6 +607,12 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
         });
       }
       triggerFrameResize(getActiveFrameKey());
+    }
+
+    function applyAutoZoomIfEnabled() {
+      if (isAutoZoom) {
+        applyZoom(computeAutoZoom(), true);
+      }
     }
 
     function triggerFrameResize(key) {
@@ -639,16 +713,26 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
     document.getElementById('btn-collapse-mobile').addEventListener('click', () => setHeaderCollapsed(true));
     document.getElementById('btn-expand-header').addEventListener('click', () => setHeaderCollapsed(false));
 
-    document.getElementById('btn-zoom-in-mob').addEventListener('click', () => applyZoom(currentZoom + 0.10));
-    document.getElementById('btn-zoom-out-mob').addEventListener('click', () => applyZoom(currentZoom - 0.10));
-    document.getElementById('btn-zoom-reset-mob').addEventListener('click', () => applyZoom(1.0));
-    document.getElementById('btn-zoom-in-desk').addEventListener('click', () => applyZoom(currentZoom + 0.10));
-    document.getElementById('btn-zoom-out-desk').addEventListener('click', () => applyZoom(currentZoom - 0.10));
-    document.getElementById('btn-zoom-reset-desk').addEventListener('click', () => applyZoom(1.0));
-    document.getElementById('btn-zoom-in-float').addEventListener('click', () => applyZoom(currentZoom + 0.10));
-    document.getElementById('btn-zoom-out-float').addEventListener('click', () => applyZoom(currentZoom - 0.10));
+    document.getElementById('btn-zoom-in-mob').addEventListener('click', () => applyZoom(currentZoom + 0.10, false));
+    document.getElementById('btn-zoom-out-mob').addEventListener('click', () => applyZoom(currentZoom - 0.10, false));
+    document.getElementById('btn-zoom-reset-mob').addEventListener('click', () => applyZoom(computeAutoZoom(), true));
+    document.getElementById('btn-zoom-in-desk').addEventListener('click', () => applyZoom(currentZoom + 0.10, false));
+    document.getElementById('btn-zoom-out-desk').addEventListener('click', () => applyZoom(currentZoom - 0.10, false));
+    document.getElementById('btn-zoom-reset-desk').addEventListener('click', () => applyZoom(computeAutoZoom(), true));
+    document.getElementById('btn-zoom-in-float').addEventListener('click', () => applyZoom(currentZoom + 0.10, false));
+    document.getElementById('btn-zoom-out-float').addEventListener('click', () => applyZoom(currentZoom - 0.10, false));
+    document.getElementById('btn-zoom-auto-float').addEventListener('click', () => applyZoom(computeAutoZoom(), true));
 
-    window.addEventListener('orientationchange', () => triggerFrameResize(getActiveFrameKey()));
+    window.addEventListener('resize', () => {
+      applyAutoZoomIfEnabled();
+      triggerFrameResize(getActiveFrameKey());
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        applyAutoZoomIfEnabled();
+        triggerFrameResize(getActiveFrameKey());
+      }, 150);
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
@@ -686,6 +770,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
             welcomeClockTimer = null;
           }
           gateEl.classList.add('hidden');
+          applyAutoZoomIfEnabled();
           triggerFrameResize(getActiveFrameKey());
         });
       }
@@ -876,6 +961,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; }
       initWelcomeGate();
       initDiagramModal();
       STATIONS.forEach(loadFrame);
+      applyZoom(computeAutoZoom(), true);
       updateView();
     });
   </script>
