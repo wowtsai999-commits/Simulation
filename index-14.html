@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>勞動部勞動力發展署中彰投分署 冷凍空調職類｜乙二站三台箱型機・端子台接線步驟動畫展示</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #ffffff;
+    --border: #334155;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: #020617;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 1.15rem; color: #f8fafc; }
+  header p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  .container {
+    max-width: 1280px;
+    margin: 12px auto;
+    padding: 0 14px 20px;
+  }
+  .controls-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ctrl-btn {
+    border: 1px solid #475569;
+    background: #334155;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover { background: #475569; }
+  .ctrl-btn.play { background: #16a34a; border-color: #22c55e; }
+  .ctrl-btn.play.paused { background: #d97706; border-color: #f59e0b; }
+
+  .ctrl-btn.pause-btn { background: #b45309; border-color: #f59e0b; color: #fff; }
+  .ctrl-btn.pause-btn:hover { background: #d97706; }
+  .ctrl-btn.pause-btn.is-paused { background: #dc2626; border-color: #f87171; }
+  .ctrl-btn.play.playing { background: #15803d; border-color: #4ade80; box-shadow: 0 0 0 2px rgba(74,222,128,0.35); }
+
+  .ctrl-btn.voice.on { background: #7c3aed; border-color: #a78bfa; }
+  select.speed-sel {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.84rem;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .stage-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    color: #0f172a;
+  }
+  .stage-headers {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+    min-width: 0; width: 100%;
+  }
+  .svg-wrap { min-width: 0; width: 100%; }
+  svg#animSvg { width: 100%; height: auto; display: block; }
+
+  .subtitle-box {
+    margin-top: 10px;
+    background: #020617;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+  }
+  .sub-step-tag {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .sub-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fef08a;
+    letter-spacing: 0.02em;
+  }
+
+  .step-sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .step-sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: #38bdf8;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .step-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .step-item.done { border-left: 4px solid #22c55e; color: #cbd5e1; }
+  .step-item.active { border: 1.5px solid #38bdf8; background: #1e3a5f; color: #ffffff; font-weight: 700; }
+
+  @keyframes drawWire {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulseRing {
+    0%, 100% { r: 11; opacity: 0.9; }
+    50% { r: 15; opacity: 0.35; }
+  }
+  .wire-anim {
+    animation: drawWire 1.5s ease-out forwards;
+  }
+  .pulse-screw {
+    animation: pulseRing 1.6s ease-in-out infinite;
+  }
+
+  button, select, .step-item { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 640px) {
+    header { padding: 10px 12px; }
+    header h1 { font-size: 1rem; }
+    header p { font-size: 0.76rem; }
+    .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tab-btn { padding: 8px 6px; font-size: 0.78rem; text-align: center; min-height: 40px; }
+    .tab-btn.code-tab { grid-column: 1 / -1; }
+    .container { margin: 8px auto; padding: 0 8px 20px; }
+    .controls-bar { padding: 8px 10px; gap: 8px; }
+    .btn-row { width: 100%; justify-content: space-between; }
+    .ctrl-btn { flex: 1 1 auto; min-height: 40px; padding: 7px 8px; font-size: 0.8rem; text-align: center; }
+    select.speed-sel { flex: 1 1 auto; min-height: 40px; font-size: 0.8rem; }
+    .stage-card { padding: 8px 6px; }
+    .stage-headers { font-size: 0.75rem; gap: 8px; }
+    .subtitle-box { padding: 10px 12px; }
+    .sub-text { font-size: 0.94rem; }
+    .step-item { min-height: 42px; display: flex; align-items: center; }
+    pre.code-block { font-size: 0.76rem; padding: 10px 12px; -webkit-overflow-scrolling: touch; }
+  }
+  @keyframes voiceBeacon {
+    0%, 100% { stroke-opacity: 1; transform: scale(1); }
+    50% { stroke-opacity: 0.35; transform: scale(1.25); }
+  }
+  .voice-glow-ring {
+    animation: voiceBeacon 0.75s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .term-row.voice-active {
+    fill: #fef08a !important;
+    stroke: #f59e0b !important;
+    stroke-width: 2.2px !important;
+  }
+
+.panel-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  background: rgba(51, 65, 85, 0.75);
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.panel-collapse-btn:hover {
+  background: rgba(71, 85, 105, 0.95);
+  color: #ffffff;
+  border-color: #94a3b8;
+}
+.panel-collapse-btn.is-collapsed {
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+
+.side-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.side-drawer-toggle:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.side-drawer-toggle.light-theme {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+}
+.side-drawer-toggle.light-theme:hover {
+  background: #f1f5f9;
+  border-color: #475569;
+}
+.side-drawer-toggle.is-folded {
+  background: #0369a1;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+
+  /* ===== 深色藍灰主題（對齊 Y-Y / 冷凍庫控制樣式） ===== */
+  .stage-card {
+    background: #0b1220 !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  .stage-card .svg-wrap {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 6px;
+  }
+  .stage-headers { color: #38bdf8 !important; }
+  .stage-headers span:first-child { color: #fcd34d; }
+  .stage-headers span:nth-child(2) { color: #7dd3fc; }
+  .side-drawer-toggle.light-theme {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #64748b !important;
+  }
+  .side-drawer-toggle.light-theme:hover {
+    background: #334155 !important;
+    border-color: #94a3b8 !important;
+  }
+  .term-row.voice-active {
+    fill: #422006 !important;
+    stroke: #facc15 !important;
+    stroke-width: 2.2px !important;
+  }
+
+/* 響應式自動縮放與防橫向溢出 */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, canvas, video, table { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>勞動部勞動力發展署中彰投分署 冷凍空調職類｜乙二站三台箱型機・端子台接線步驟動畫展示</h1>
+    <p>依程式佈線配置順序逐條動畫連線，含繁體中文教學字幕與語音朗讀</p>
+  </div>
+  <div class="tabs" id="machineTabs">
+    <button type="button" class="tab-btn active" data-key="hitachi">1. 箱型機（日立）</button>
+    <button type="button" class="tab-btn" data-key="zixunjia">2. 箱型機（資訊家）</button>
+    <button type="button" class="tab-btn" data-key="tatung">3. 箱型機（大同）</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls-bar">
+    <div class="btn-row">
+      <button type="button" class="ctrl-btn play" id="btnPlay">▶ 自動播放</button>
+      <button type="button" class="ctrl-btn pause-btn" id="btnPause">⏸ 暫停</button>
+      <button type="button" class="ctrl-btn" id="btnPrev">⏮ 上一步</button>
+      <button type="button" class="ctrl-btn" id="btnNext">⏭ 下一步</button>
+      <button type="button" class="ctrl-btn" id="btnReplay">🔄 重新播放</button>
+    </div>
+    <div class="btn-row">
+      <label style="font-size:0.84rem;color:#cbd5e1;">速度：</label>
+      <select class="speed-sel" id="speedSel">
+        <option value="4500">慢速教學 (說明後隔 4.5 秒)</option>
+        <option value="3000" selected>標準教學 (說明後隔 3 秒)</option>
+        <option value="2000">快速複習 (說明後隔 2 秒)</option>
+      </select>
+      <button type="button" class="ctrl-btn voice on" id="btnVoice">🔊 語音字幕：開</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div>
+      <div class="stage-card">
+        <div class="stage-headers">
+          <span id="leftTitle">TB4</span>
+          <span id="rightTitle">TB5</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="animSvg" viewBox="0 0 880 780"></svg>
+        </div>
+      </div>
+
+      <div class="subtitle-box">
+        <div class="sub-step-tag" id="subTag">準備就緒</div>
+        <div class="sub-text" id="subText">點擊「▶ 自動播放」，每步驟將獨立顯示並播報中文說明，說明完成後隔 3 秒進入下一步，最後顯示全部接線圖示。</div>
+      </div>
+    </div>
+
+    <div class="step-sidebar">
+      <h2 id="sideTitle">接線步驟總覽</h2>
+      <ul class="step-list" id="stepList"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const MACHINES = {"hitachi": {"name": "箱型機（日立）", "subtitle": "TB4（現場端）↔ TB5（溫控器 PCB 端）", "leftTitle": "TB4（主機 / 保護開關側）", "rightTitle": "TB5（溫控器 PCB / 指示燈側）", "left": [{"id": "EF3", "label": "EF3", "desc": "電源 220Vac"}, {"id": "EF4", "label": "EF4", "desc": "電源 220Vac"}, {"id": "47C-7", "label": "47C-7", "desc": "相序保護 A接點"}, {"id": "47C-8", "label": "47C-8", "desc": "相序保護 A接點"}, {"id": "26TL-1", "label": "26TL-1", "desc": "吐出溫度開關 B接點"}, {"id": "26TL-2", "label": "26TL-2", "desc": "吐出溫度開關 B接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63D-1", "label": "63D-1", "desc": "高低壓保護 B接點"}, {"id": "63D-2", "label": "63D-2", "desc": "高低壓保護 B接點"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "MF-1", "label": "MF-1", "desc": "風扇馬達 (1)黑 COM"}, {"id": "MF-2", "label": "MF-2", "desc": "風扇馬達 (2)黃 HI"}, {"id": "MF-3", "label": "MF-3", "desc": "風扇馬達 (3)茶 LO"}, {"id": "49F-1", "label": "49F-1", "desc": "風扇溫度保護 B接點"}, {"id": "49F-2", "label": "49F-2", "desc": "風扇溫度保護 B接點"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "26W-1", "label": "26W-1", "desc": "防凍開關 B接點"}, {"id": "26W-2", "label": "26W-2", "desc": "防凍開關 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "52FRL-1", "label": "52FRL-1", "desc": "風扇 指示燈"}, {"id": "52FRL-2", "label": "52FRL-2", "desc": "風扇 指示燈"}, {"id": "R", "label": "R", "desc": "溫控器 AC電源"}, {"id": "S", "label": "S", "desc": "溫控器 AC電源"}, {"id": "PCN1-1", "label": "PCN1-1", "desc": "輸入-保護訊號共同點"}, {"id": "PCN1-3", "label": "PCN1-3", "desc": "輸入-26TL 保護訊號"}, {"id": "PCN1-5", "label": "PCN1-5", "desc": "輸入-51C 保護訊號"}, {"id": "PCN1-7", "label": "PCN1-7", "desc": "輸入-63H(63D) 保護訊號"}, {"id": "RY7-4", "label": "RY7-4", "desc": "輸入-電源(EF3)"}, {"id": "P5", "label": "P5", "desc": "輸出-風扇(HI)"}, {"id": "P6", "label": "P6", "desc": "輸出-風扇(LO)"}, {"id": "P7", "label": "P7", "desc": "輸入-電源(EF4)"}, {"id": "PCN7-1", "label": "PCN7-1", "desc": "輸出-MC 壓縮機"}, {"id": "PCN7-3", "label": "PCN7-3", "desc": "輸出-MC 壓縮機"}, {"id": "PCN6-1", "label": "PCN6-1", "desc": "輸入-49F 風扇溫度保護"}, {"id": "PCN6-3", "label": "PCN6-3", "desc": "輸入-49F 風扇溫度保護"}, {"id": "52FT-1", "label": "52FT-1", "desc": "輸入-88A 連鎖保護"}, {"id": "52FT-2", "label": "52FT-2", "desc": "輸入-88A 連鎖保護"}, {"id": "PCN4-3", "label": "PCN4-3", "desc": "輸入-26W 防凍保護"}, {"id": "PCN4-1", "label": "PCN4-1", "desc": "輸入-26W 防凍保護"}], "steps": [{"title": "步驟 1：主電源 L1 共同節點（EF3 / R / RY7-4）", "wires": [["EF3", "R", "#dc2626"], ["EF3", "RY7-4", "#dc2626"]], "sub": "【電源 L1 迴路】將 EF3 直接接至溫控器 R 端與 RY7-4，構成主電源 L1 共同節點。"}, {"title": "步驟 2：主電源 L2 共同線與相序輸出（47C-8 → S）", "wires": [["EF4", "47C-7", "#2563eb"], ["47C-7", "P7", "#2563eb"], ["EF4", "MF-1", "#2563eb"], ["MF-1", "52FRL-2", "#2563eb"], ["47C-8", "S", "#2563eb"]], "sub": "【電源 L2 迴路】由 EF4 接至 47C-7、P7、風扇共同端 MF-1(黑) 及風扇指示燈 52FRL-2，再由相序保護 47C-8 輸出接至溫控器 S 端。"}, {"title": "步驟 3：壓縮機 MC 與指示燈並聯", "wires": [["PCN7-1", "52C-1", "#ea580c"], ["52C-1", "52CRL-1", "#ea580c"], ["PCN7-3", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"]], "sub": "【壓縮機輸出】由 PCB 端 PCN7-1 與 PCN7-3 輸出 220Vac，並聯驅動壓縮機線圈 52C 與指示燈 52CRL。"}, {"title": "步驟 4：風扇高低速輸出與指示燈", "wires": [["P5", "MF-2", "#16a34a"], ["MF-2", "52FRL-1", "#16a34a"], ["P6", "MF-3", "#16a34a"]], "sub": "【送風機輸出】高速 P5 接至 MF-2(黃) 並聯風扇燈 52FRL-1；低速 P6 接至 MF-3(茶)。"}, {"title": "步驟 5：保護訊號共同端跨接", "wires": [["PCN1-1", "26TL-1", "#7c3aed"], ["26TL-1", "51C-1", "#7c3aed"], ["51C-1", "63D-1", "#7c3aed"]], "sub": "【保護共同點】將 PCN1-1 接至 TB4，把吐出溫度 26TL-1、過載 51C-1 與高低壓 63D-1 跨接成共同端。"}, {"title": "步驟 6：吐出 / 過載 / 高低壓獨立回授", "wires": [["26TL-2", "PCN1-3", "#7c3aed"], ["51C-2", "PCN1-5", "#7c3aed"], ["63D-2", "PCN1-7", "#7c3aed"]], "sub": "【保護回授】將 26TL-2 接回 PCN1-3、51C-2 接回 PCN1-5、63D-2 接回 PCN1-7，完成三組獨立偵測。"}, {"title": "步驟 7：風扇過溫 / 冷卻連鎖 / 防凍保護", "wires": [["49F-1", "PCN6-1", "#7c3aed"], ["49F-2", "PCN6-3", "#7c3aed"], ["88A-1", "52FT-1", "#7c3aed"], ["88A-2", "52FT-2", "#7c3aed"], ["26W-1", "PCN4-3", "#7c3aed"], ["26W-2", "PCN4-1", "#7c3aed"]], "sub": "【其餘安全接點】依序將 49F 接入 PCN6、88A 接入 52FT、防凍 26W 接入 PCN4，即完成日立主機全部接線！"}]}, "zixunjia": {"name": "箱型機（資訊家）", "subtitle": "TB5（現場端）↔ TB6（23M1 溫控器端）", "leftTitle": "TB5（主機 / 保護開關側）", "rightTitle": "TB6（23M1 溫控器 / 指示燈側）", "left": [{"id": "F-1", "label": "F-1", "desc": "電源 220Vac"}, {"id": "F-2", "label": "F-2", "desc": "電源 220Vac"}, {"id": "47R-1", "label": "47R-1", "desc": "相序保護 A接點"}, {"id": "47R-2", "label": "47R-2", "desc": "相序保護 A接點"}, {"id": "ML-1", "label": "ML-1", "desc": "風向馬達線圈"}, {"id": "ML-2", "label": "ML-2", "desc": "風向馬達線圈"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "52F-1", "label": "52F-1", "desc": "風扇MC 線圈"}, {"id": "52F-2", "label": "52F-2", "desc": "風扇MC 線圈"}, {"id": "49F-1", "label": "49F-1", "desc": "風扇溫度保護 B接點"}, {"id": "49F-2", "label": "49F-2", "desc": "風扇溫度保護 B接點"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63H-1", "label": "63H-1", "desc": "高壓保護 B接點"}, {"id": "63H-2", "label": "63H-2", "desc": "高壓保護 B接點"}, {"id": "63L-1", "label": "63L-1", "desc": "低壓保護 B接點"}, {"id": "63L-2", "label": "63L-2", "desc": "低壓保護 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "52FRL-1", "label": "52FRL-1", "desc": "風扇 指示燈"}, {"id": "52FRL-2", "label": "52FRL-2", "desc": "風扇 指示燈"}, {"id": "L", "label": "L", "desc": "溫控器 AC電源"}, {"id": "N", "label": "N", "desc": "溫控器 AC電源"}, {"id": "SWING", "label": "SWING", "desc": "輸出-風向馬達"}, {"id": "52C1", "label": "52C1", "desc": "輸出-壓縮機"}, {"id": "HI", "label": "HI", "desc": "輸出-風扇"}, {"id": "49F_A", "label": "49F", "desc": "輸入-49F 風扇溫度保護"}, {"id": "49F_B", "label": "49F", "desc": "輸入-49F 風扇溫度保護"}, {"id": "63PW_A", "label": "63PW", "desc": "輸入-88A 連鎖保護"}, {"id": "63PW_B", "label": "63PW", "desc": "輸入-88A 連鎖保護"}, {"id": "63H1_A", "label": "63H1", "desc": "輸入-63H 高壓保護"}, {"id": "63H1_B", "label": "63H1", "desc": "輸入-63H 高壓保護"}, {"id": "51C1_A", "label": "51C1", "desc": "輸入-51C 過載保護"}, {"id": "51C1_B", "label": "51C1", "desc": "輸入-51C 過載保護"}, {"id": "63L1_A", "label": "63L1", "desc": "輸入-63L 低壓保護"}, {"id": "63L1_B", "label": "63L1", "desc": "輸入-63L 低壓保護"}], "steps": [{"title": "步驟 1：主電源 F-1 經相序保護進 L 端", "wires": [["F-1", "47R-1", "#dc2626"], ["47R-2", "L", "#dc2626"]], "sub": "【電源 L1 迴路】將 F-1 接至相序保護 47R-1，再由常開接點 47R-2 送入 23M1 溫控器電源 L 端。"}, {"title": "步驟 2：F-2 共同電源母線配線", "wires": [["F-2", "N", "#2563eb"], ["F-2", "ML-1", "#2563eb"], ["ML-1", "52C-1", "#2563eb"], ["52C-1", "52F-1", "#2563eb"], ["N", "52CRL-1", "#2563eb"], ["52CRL-1", "52FRL-1", "#2563eb"]], "sub": "【電源 L2 共同線】由 F-2 同時供電至溫控器 N 端、風向馬達 ML-1、52CRL-1、52C-1、52FRL-1 與 52F-1。"}, {"title": "步驟 3：風向、壓縮機與風扇輸出控制", "wires": [["SWING", "ML-2", "#16a34a"], ["52C1", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"], ["HI", "52F-2", "#16a34a"], ["52F-2", "52FRL-2", "#16a34a"]], "sub": "【負載輸出】SWING 接風向馬達 ML-2；52C1 並聯驅動 52CRL-2 與 52C-2；HI 並聯驅動 52FRL-2 與 52F-2。"}, {"title": "步驟 4：風扇過溫與冷卻風扇連鎖接線", "wires": [["49F-1", "49F_A", "#7c3aed"], ["49F-2", "49F_B", "#7c3aed"], ["88A-1", "63PW_A", "#7c3aed"], ["88A-2", "63PW_B", "#7c3aed"]], "sub": "【保護與連鎖】將風扇溫度保護 49F 接入溫控器 49F，冷卻水塔/風扇連鎖 88A 接入 63PW。"}, {"title": "步驟 5：高壓、過載與低壓保護獨立回授", "wires": [["63H-1", "63H1_A", "#7c3aed"], ["63H-2", "63H1_B", "#7c3aed"], ["51C-1", "51C1_A", "#7c3aed"], ["51C-2", "51C1_B", "#7c3aed"], ["63L-1", "63L1_A", "#7c3aed"], ["63L-2", "63L1_B", "#7c3aed"]], "sub": "【壓力與過載保護】依序將高壓 63H 接 63H1、積熱電驛 51C 接 51C1、低壓 63L 接 63L1，完成資訊家全部接線！"}]}, "tatung": {"name": "箱型機（大同）", "subtitle": "TB4（現場端）↔ TB5（23M1 / 風扇電容端）", "leftTitle": "TB4（主機 / 保護開關側）", "rightTitle": "TB5（23M1 / 風扇 / 指示燈側）", "left": [{"id": "FuR", "label": "FuR", "desc": "電源 220Vac"}, {"id": "FuT", "label": "FuT", "desc": "電源 220Vac"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "52C-3", "label": "52C-3", "desc": "壓縮機MC B接點"}, {"id": "52C-4", "label": "52C-4", "desc": "壓縮機MC B接點"}, {"id": "CCH-1", "label": "CCH-1", "desc": "曲軸箱 加熱器"}, {"id": "CCH-2", "label": "CCH-2", "desc": "曲軸箱 加熱器"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "47C-1", "label": "47C-1", "desc": "相序保護 A接點"}, {"id": "47C-2", "label": "47C-2", "desc": "相序保護 A接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63H-1", "label": "63H-1", "desc": "高壓保護 B接點"}, {"id": "63H-2", "label": "63H-2", "desc": "高壓保護 B接點"}, {"id": "63L-1", "label": "63L-1", "desc": "低壓保護 B接點"}, {"id": "63L-2", "label": "63L-2", "desc": "低壓保護 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "MFRL-1", "label": "MFRL-1", "desc": "風扇 指示燈"}, {"id": "MFRL-2", "label": "MFRL-2", "desc": "風扇 指示燈"}, {"id": "MF-1", "label": "MF-1", "desc": "風扇馬達 (1)白 COM"}, {"id": "MF-2", "label": "MF-2", "desc": "風扇馬達 (2)褐"}, {"id": "MF-3", "label": "MF-3", "desc": "風扇馬達 (3)黑 HI"}, {"id": "C-1", "label": "C-1", "desc": "風扇電容器"}, {"id": "C-2", "label": "C-2", "desc": "風扇電容器"}, {"id": "ACL", "label": "ACL", "desc": "溫控器 AC電源"}, {"id": "ACN", "label": "ACN", "desc": "溫控器 AC電源"}, {"id": "MC1", "label": "MC1", "desc": "輸出-壓縮機"}, {"id": "52F", "label": "52F", "desc": "輸出-風扇"}, {"id": "FS-1", "label": "FS-1", "desc": "輸入-88A 連鎖保護"}, {"id": "FS-2", "label": "FS-2", "desc": "輸入-88A 連鎖保護"}, {"id": "EMG-1", "label": "EMG-1", "desc": "輸入-47C 連鎖保護"}, {"id": "EMG-2", "label": "EMG-2", "desc": "輸入-47C 連鎖保護"}, {"id": "DI1-1", "label": "DI1-1", "desc": "輸入-51C/63L/63H 連鎖"}, {"id": "DI1-2", "label": "DI1-2", "desc": "輸入-51C/63L/63H 連鎖"}], "steps": [{"title": "步驟 1：FuR 上端共同母線配置", "wires": [["FuR", "52C-1", "#dc2626"], ["52C-1", "52C-3", "#dc2626"], ["FuR", "ACN", "#dc2626"], ["ACN", "52CRL-1", "#dc2626"], ["52CRL-1", "MFRL-1", "#dc2626"], ["MFRL-1", "MF-1", "#dc2626"]], "sub": "【FuR 共同母線】由 FuR 跨接 52C-1、52C-3，並連接至右側溫控器 ACN、52CRL-1、MFRL-1 與風扇共同端 MF-1(白)。"}, {"title": "步驟 2：FuT 供電與曲軸箱加熱器連鎖", "wires": [["FuT", "ACL", "#2563eb"], ["FuT", "CCH-2", "#2563eb"], ["52C-4", "CCH-1", "#92400e"]], "sub": "【FuT 與 CCH 連鎖】FuT 接至溫控器 ACL 與 CCH-2；52C 常閉 B 接點 52C-4 接至 CCH-1（停機加熱、運轉斷電）。"}, {"title": "步驟 3：壓縮機 MC1 輸出與指示燈", "wires": [["MC1", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"]], "sub": "【壓縮機控制】由 23M1 的 MC1 輸出，並聯驅動壓縮機線圈 52C-2 與壓縮機指示燈 52CRL-2。"}, {"title": "步驟 4：風扇啟動電容與 52F 輸出", "wires": [["MF-2", "C-1", "#92400e"], ["52F", "MF-3", "#16a34a"], ["MF-3", "C-2", "#16a34a"], ["C-2", "MFRL-2", "#16a34a"]], "sub": "【風扇與電容】MF-2(褐) 接電容 C-1；52F 輸出同時接至 MF-3(黑)、電容 C-2 與風扇指示燈 MFRL-2。"}, {"title": "步驟 5：88A 水流連鎖與 47C 緊急停機", "wires": [["88A-1", "FS-1", "#7c3aed"], ["88A-2", "FS-2", "#7c3aed"], ["47C-1", "EMG-1", "#7c3aed"], ["47C-2", "EMG-2", "#7c3aed"]], "sub": "【FS / EMG 連鎖】將 88A 常開接點接入 FS-1/2，相序保護 47C 常開接點接入緊急停機 EMG-1/2。"}, {"title": "步驟 6：51C ─ 63H ─ 63L 全串聯保護迴路", "wires": [["DI1-1", "51C-1", "#7c3aed"], ["51C-2", "63H-2", "#7c3aed"], ["63H-1", "63L-2", "#7c3aed"], ["63L-1", "DI1-2", "#7c3aed"]], "sub": "【DI1 串聯保護】從 DI1-1 出發，依序串聯 51C(1→2)、63H(2→1) 與 63L(2→1) 三組常閉 B 接點後回到 DI1-2，完成大同主機全部接線！"}]}};
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("animSvg");
+
+let currentKey = "hitachi";
+let currentStep = -1; // -1 = 未開始
+let isPlaying = false;
+let timerId = null;
+let ttsFallbackId = null;
+let playSessionId = 0;
+let voiceOn = true;
+
+function el(tag, attrs, text) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function getPosMap(cfg) {
+  const ROW_H = 34, TOP_Y = 18;
+  const maxRows = Math.max(cfg.left.length, cfg.right.length);
+  svg.setAttribute("viewBox", "0 0 880 " + (TOP_Y * 2 + maxRows * ROW_H));
+  const map = {};
+  cfg.left.forEach((t, i) => map[t.id] = { side:"L", idx:i, x:245, y:TOP_Y + i*ROW_H + ROW_H/2, term:t });
+  cfg.right.forEach((t, i) => map[t.id] = { side:"R", idx:i, x:635, y:TOP_Y + i*ROW_H + ROW_H/2, term:t });
+  return { map, ROW_H, TOP_Y };
+}
+
+// 專用不重疊走線通道與高對比多色調色盤（依等電位節點分配：同節點同色、不同節點異色）
+const WIRE_PALETTE = [
+  "#f87171", "#60a5fa", "#fb923c", "#4ade80", "#c084fc",
+  "#22d3ee", "#f472b6", "#a3e635", "#d8b4fe", "#fbbf24",
+  "#38bdf8", "#fb7185", "#2dd4bf", "#818cf8", "#facc15",
+  "#ef4444", "#3b82f6", "#22c55e", "#a855f7", "#06b6d4"
+];
+
+function computeNodeColors(cfg, map) {
+  const parent = {};
+  Object.keys(map).forEach(k => parent[k] = k);
+  function find(x) {
+    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    return x;
+  }
+  function union(a, b) {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent[ra] = rb;
+  }
+  cfg.steps.forEach(st => st.wires.forEach(w => {
+    if (map[w[0]] && map[w[1]]) union(w[0], w[1]);
+  }));
+  const rootColor = {};
+  let colorIdx = 0;
+  cfg.steps.forEach(st => st.wires.forEach(w => {
+    if (!map[w[0]]) return;
+    const r = find(w[0]);
+    if (!rootColor[r]) {
+      rootColor[r] = WIRE_PALETTE[colorIdx % WIRE_PALETTE.length];
+      colorIdx++;
+    }
+  }));
+  return { find, rootColor };
+}
+
+function computeLanes(cfg, map) {
+  let lCount = 0, rCount = 0, lrCount = 0;
+  cfg.steps.forEach(st => st.wires.forEach(w => {
+    const p1 = map[w[0]], p2 = map[w[1]];
+    if (!p1 || !p2) return;
+    if (p1.side === "L" && p2.side === "L") lCount++;
+    else if (p1.side === "R" && p2.side === "R") rCount++;
+    else lrCount++;
+  }));
+  return { lCount, rCount, lrCount };
+}
+
+function routePathUnique(p1, p2, counters, totals) {
+  // 圓滑貝茲曲線走線模式（對齊冷凍庫 TB2/TB3 樣式）
+  if (p1.side === "L" && p2.side === "L") {
+    const idx = counters.l++;
+    const bulge = Math.min(252, 54 + (idx % 12) * 18);
+    return `M ${p1.x} ${p1.y} C ${(p1.x + bulge).toFixed(1)} ${p1.y}, ${(p2.x + bulge).toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
+  if (p1.side === "R" && p2.side === "R") {
+    const idx = counters.r++;
+    const bulge = Math.min(252, 54 + (idx % 12) * 18);
+    return `M ${p1.x} ${p1.y} C ${(p1.x - bulge).toFixed(1)} ${p1.y}, ${(p2.x - bulge).toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
+  const idx = counters.lr++;
+  const midX = (p1.x + p2.x) / 2 + ((idx % 5) - 2) * 20;
+  return `M ${p1.x} ${p1.y} C ${midX.toFixed(1)} ${p1.y}, ${midX.toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+}
+
+let lastPosMap = {};
+let voiceTimerId = null;
+
+function clearVoiceHighlight() {
+  if (voiceTimerId) { clearInterval(voiceTimerId); voiceTimerId = null; }
+  document.querySelectorAll(".term-row.voice-active").forEach(n => n.classList.remove("voice-active"));
+  const gl = document.getElementById("voiceGlowLayer");
+  if (gl) gl.innerHTML = "";
+}
+
+function setVoiceHighlight(termIds) {
+  document.querySelectorAll(".term-row.voice-active").forEach(n => n.classList.remove("voice-active"));
+  const gl = document.getElementById("voiceGlowLayer");
+  if (gl) gl.innerHTML = "";
+  if (!termIds || !termIds.length) return;
+  const seen = new Set();
+  termIds.forEach(id => {
+    if (seen.has(id) || !lastPosMap[id]) return;
+    seen.add(id);
+    const row = document.querySelector(`.term-row[data-term-id="${id}"]`);
+    if (row) row.classList.add("voice-active");
+    if (gl) {
+      const p = lastPosMap[id];
+      gl.appendChild(el("circle", { cx: p.x, cy: p.y, r: 17, fill: "rgba(250, 204, 21, 0.35)", stroke: "#ef4444", "stroke-width": "2.8", class: "voice-glow-ring" }));
+      gl.appendChild(el("circle", { cx: p.x, cy: p.y, r: 10, fill: "#facc15", stroke: "#b91c1c", "stroke-width": "2" }));
+      gl.appendChild(el("line", { x1: p.x - 5, y1: p.y, x2: p.x + 5, y2: p.y, stroke: "#b91c1c", "stroke-width": "1.6" }));
+      gl.appendChild(el("line", { x1: p.x, y1: p.y - 5, x2: p.x, y2: p.y + 5, stroke: "#b91c1c", "stroke-width": "1.6" }));
+    }
+  });
+}
+
+function buildVoiceCues(text, cfg, stepWires) {
+  const stepTermSet = new Set();
+  (stepWires || []).forEach(w => { stepTermSet.add(w[0]); stepTermSet.add(w[1]); });
+  const allTerms = [...cfg.left, ...cfg.right];
+
+  const patterns = [];
+  const addPat = (re, ids) => {
+    const valid = ids.filter(id => lastPosMap[id]);
+    if (valid.length) patterns.push({ re, ids: valid });
+  };
+  addPat(new RegExp("PCN1-3[、,/]5[、,/]7", "g"), ["PCN1-3", "PCN1-5", "PCN1-7"]);
+  addPat(new RegExp("52C-3/4", "g"), ["52C-3", "52C-4"]);
+  addPat(new RegExp("FS-1/2", "g"), ["FS-1", "FS-2"]);
+  addPat(new RegExp("EMG-1/2", "g"), ["EMG-1", "EMG-2"]);
+  addPat(new RegExp("DI1-1/2", "g"), ["DI1-1", "DI1-2"]);
+  addPat(new RegExp("51C\\(1→2\\)", "g"), ["51C-1", "51C-2"]);
+  addPat(new RegExp("63H\\(2→1\\)", "g"), ["63H-2", "63H-1"]);
+  addPat(new RegExp("63L\\(2→1\\)", "g"), ["63L-2", "63L-1"]);
+
+  allTerms.forEach(t => {
+    const esc = t.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    addPat(new RegExp(`(?<![A-Za-z0-9_-])${esc}(?![A-Za-z0-9_-])`, "g"), [t.id]);
+    if (t.label && t.label !== t.id) {
+      const escL = t.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const sameLabel = allTerms.filter(x => x.label === t.label).map(x => x.id);
+      addPat(new RegExp(`(?<![A-Za-z0-9_-])${escL}(?![A-Za-z0-9_-])`, "g"), sameLabel);
+    }
+  });
+
+  ["52C", "52F", "52CRL", "52FRL", "MFRL", "MF", "49F", "88A", "26W", "47C", "47R", "51C", "63H", "63L", "63D", "26TL", "CCH", "PCN6", "PCN4", "52FT", "63PW", "63H1", "51C1", "63L1", "DI1"].forEach(prefix => {
+    const matched = allTerms.filter(t => t.id.startsWith(prefix + "-") || t.id.startsWith(prefix + "_") || t.label === prefix).map(t => t.id);
+    if (matched.length) {
+      addPat(new RegExp(`(?<![A-Za-z0-9_-])${prefix}(?![A-Za-z0-9_-])`, "g"), matched);
+    }
+  });
+
+  const cues = [];
+  patterns.forEach(({ re, ids }) => {
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const filtered = stepTermSet.size ? ids.filter(id => stepTermSet.has(id)) : ids;
+      const finalIds = filtered.length ? filtered : ids;
+      cues.push({ start: m.index, end: m.index + m[0].length, ids: finalIds });
+    }
+  });
+  cues.sort((a, b) => a.start - b.start);
+  return cues;
+}
+
+function updateVoiceHighlightAt(charIndex, cues) {
+  if (!cues || !cues.length) return;
+  const active = [];
+  cues.forEach(c => {
+    if (charIndex >= c.start - 2 && charIndex <= c.end + 8) {
+      c.ids.forEach(id => active.push(id));
+    }
+  });
+  if (!active.length) {
+    let latest = null;
+    for (const c of cues) {
+      if (c.start <= charIndex) latest = c;
+    }
+    if (latest && charIndex - latest.end <= 18) {
+      latest.ids.forEach(id => active.push(id));
+    }
+  }
+  setVoiceHighlight(active);
+}
+
+function speakText(text, onDone) {
+  if (ttsFallbackId) { clearTimeout(ttsFallbackId); ttsFallbackId = null; }
+  clearVoiceHighlight();
+  const session = playSessionId;
+  const cfg = MACHINES[currentKey];
+  const stepWires = (currentStep >= 0 && currentStep < cfg.steps.length) ? cfg.steps[currentStep].wires : [];
+  const cues = buildVoiceCues(text, cfg, stepWires);
+
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (ttsFallbackId) { clearTimeout(ttsFallbackId); ttsFallbackId = null; }
+    clearVoiceHighlight();
+    if (session === playSessionId && typeof onDone === "function") onDone();
+  };
+
+  let gotBoundary = false;
+  const startTime = Date.now();
+  const estTotalMs = Math.max(1800, text.length * 145);
+  voiceTimerId = setInterval(() => {
+    if (finished || session !== playSessionId || gotBoundary) return;
+    const elapsed = Date.now() - startTime;
+    const idx = Math.min(text.length - 1, Math.floor((elapsed / estTotalMs) * text.length));
+    updateVoiceHighlightAt(idx, cues);
+  }, 150);
+
+  if (!voiceOn || !("speechSynthesis" in window)) {
+    const readMs = Math.max(1800, text.length * 95);
+    ttsFallbackId = setTimeout(finish, readMs);
+    return;
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-TW";
+    if ("getVoices" in window.speechSynthesis) {
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => /zh[-_]TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
+      if (zhVoice) u.voice = zhVoice;
+    }
+    u.rate = 1.0;
+    u.onboundary = (ev) => {
+      if (finished || session !== playSessionId) return;
+      if (typeof ev.charIndex === "number") {
+        gotBoundary = true;
+        updateVoiceHighlightAt(ev.charIndex, cues);
+      }
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    const maxWaitMs = Math.max(5000, text.length * 260);
+    ttsFallbackId = setTimeout(finish, maxWaitMs);
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    finish();
+  }
+}
+
+function render() {
+  const cfg = MACHINES[currentKey];
+  document.getElementById("leftTitle").textContent = cfg.leftTitle;
+  document.getElementById("rightTitle").textContent = cfg.rightTitle;
+  document.getElementById("sideTitle").textContent = cfg.name + "・接線步驟";
+
+  const { map, ROW_H, TOP_Y } = getPosMap(cfg);
+  lastPosMap = map;
+  svg.innerHTML = "";
+
+  // Draw left & right TBs
+  cfg.left.forEach((t, i) => {
+    const y = TOP_Y + i * ROW_H, cy = y + ROW_H / 2;
+    svg.appendChild(el("rect", { x:10, y:y, width:255, height:ROW_H, fill:i%2===0?"#0f172a":"#131c31", stroke:"#334155", class:"term-row", "data-term-id":t.id }));
+    svg.appendChild(el("text", { x:18, y:cy+5, "font-size":"12.5", "font-weight":"700", fill:"#f8fafc" }, t.label));
+    svg.appendChild(el("text", { x:86, y:cy+4, "font-size":"11", fill:"#94a3b8" }, t.desc));
+    svg.appendChild(el("circle", { cx:245, cy:cy, r:10, fill:"#334155", stroke:"#cbd5e1", "stroke-width":"1.5" }));
+    svg.appendChild(el("line", { x1:240, y1:cy, x2:250, y2:cy, stroke:"#e2e8f0", "stroke-width":"1.5" }));
+    svg.appendChild(el("line", { x1:245, y1:cy-5, x2:245, y2:cy+5, stroke:"#e2e8f0", "stroke-width":"1.5" }));
+  });
+  cfg.right.forEach((t, i) => {
+    const y = TOP_Y + i * ROW_H, cy = y + ROW_H / 2;
+    svg.appendChild(el("rect", { x:615, y:y, width:255, height:ROW_H, fill:i%2===0?"#0f172a":"#131c31", stroke:"#334155", class:"term-row", "data-term-id":t.id }));
+    svg.appendChild(el("text", { x:660, y:cy+5, "font-size":"12.5", "font-weight":"700", fill:"#fda4af" }, t.label));
+    svg.appendChild(el("text", { x:726, y:cy+4, "font-size":"10.5", fill:"#94a3b8" }, t.desc));
+    svg.appendChild(el("circle", { cx:635, cy:cy, r:10, fill:"#334155", stroke:"#cbd5e1", "stroke-width":"1.5" }));
+    svg.appendChild(el("line", { x1:630, y1:cy, x2:640, y2:cy, stroke:"#e2e8f0", "stroke-width":"1.5" }));
+    svg.appendChild(el("line", { x1:635, y1:cy-5, x2:635, y2:cy+5, stroke:"#e2e8f0", "stroke-width":"1.5" }));
+  });
+
+  // 依總線數分配完全不重疊的獨立 X 走線通道；同一等電位節點同色、不同節點異色
+  const totals = computeLanes(cfg, map);
+  const nodeColorInfo = computeNodeColors(cfg, map);
+  const counters = { l: 0, r: 0, lr: 0 };
+  const isOverview = (currentStep >= cfg.steps.length);
+
+  for (let s = 0; s < cfg.steps.length; s++) {
+    const st = cfg.steps[s];
+    const shouldDraw = isOverview || (s === currentStep);
+    st.wires.forEach((w) => {
+      const p1 = map[w[0]], p2 = map[w[1]];
+      if (!p1 || !p2) return;
+      // 固定計算每條線的專屬 X 通道（即使該步驟未顯示也遞增 counters，確保位置一致）
+      const d = routePathUnique(p1, p2, counters, totals);
+      if (!shouldDraw) return;
+
+      const col = nodeColorInfo.rootColor[nodeColorInfo.find(w[0])] || "#2563eb";
+      const halo = el("path", { d:d, fill:"none", stroke:"#ffffff", "stroke-width":"5.5", "stroke-linecap":"round", opacity: "0.95" });
+      const path = el("path", { d:d, fill:"none", stroke:col, "stroke-width": isOverview ? "3" : "4", "stroke-linecap":"round", opacity: "1" });
+      svg.appendChild(halo);
+      svg.appendChild(path);
+      if (!isOverview) {
+        const len = 1400;
+        path.setAttribute("stroke-dasharray", len);
+        path.setAttribute("stroke-dashoffset", len);
+        path.classList.add("wire-anim");
+        svg.appendChild(el("circle", { cx:p1.x, cy:p1.y, r:12, fill:"none", stroke:"#f59e0b", "stroke-width":"3", class:"pulse-screw" }));
+        svg.appendChild(el("circle", { cx:p2.x, cy:p2.y, r:12, fill:"none", stroke:"#f59e0b", "stroke-width":"3", class:"pulse-screw" }));
+      }
+      svg.appendChild(el("circle", { cx:p1.x, cy:p1.y, r:4, fill:col }));
+      svg.appendChild(el("circle", { cx:p2.x, cy:p2.y, r:4, fill:col }));
+    });
+  }
+
+  svg.appendChild(el("g", { id: "voiceGlowLayer", "pointer-events": "none" }));
+
+  // 更新字幕顯示
+  const subTag = document.getElementById("subTag");
+  const subText = document.getElementById("subText");
+  if (currentStep < 0) {
+    subTag.textContent = cfg.name + "｜準備開始";
+    subText.textContent = "點擊「▶ 自動播放」或右側任一步驟，每步驟將獨立顯示並等中文說明完成後隔 3 秒再進行下一步，最後顯示全部圖示。";
+  } else if (isOverview) {
+    subTag.textContent = `${cfg.name}｜全部步驟接線完成總覽（共 ${cfg.steps.length} 步驟）`;
+    subText.textContent = `【全部完成】以上為 ${cfg.name} 所有控制迴路完整接線總覽，同節點同色、各迴路清晰不重疊。`;
+  } else {
+    const st = cfg.steps[currentStep];
+    subTag.textContent = `${cfg.name}｜${st.title}（${currentStep + 1} / ${cfg.steps.length}）`;
+    subText.textContent = st.sub;
+  }
+
+  // 更新右側步驟清單（含最後的「全部步驟總覽」）
+  const ul = document.getElementById("stepList");
+  ul.innerHTML = "";
+  cfg.steps.forEach((st, idx) => {
+    const li = document.createElement("li");
+    li.className = "step-item" + (idx === currentStep ? " active" : (isOverview || idx < currentStep ? " done" : ""));
+    li.textContent = st.title;
+    li.addEventListener("click", () => {
+      stopPlay();
+      currentStep = idx;
+      render();
+      speakText(st.sub);
+    });
+    ul.appendChild(li);
+  });
+  const allLi = document.createElement("li");
+  allLi.className = "step-item" + (isOverview ? " active" : "");
+  allLi.textContent = "★ 全部步驟接線總覽";
+  allLi.addEventListener("click", () => {
+    stopPlay();
+    currentStep = cfg.steps.length;
+    render();
+    speakText(`以上為${cfg.name}全部步驟接線總覽。`);
+  });
+  ul.appendChild(allLi);
+}
+
+function stopPlay(keepSpeech = false, markPaused = false) {
+  clearVoiceHighlight();
+  isPlaying = false;
+  playSessionId++;
+  if (timerId) { clearTimeout(timerId); timerId = null; }
+  if (ttsFallbackId) { clearTimeout(ttsFallbackId); ttsFallbackId = null; }
+  if (!keepSpeech && ("speechSynthesis" in window)) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  const btn = document.getElementById("btnPlay");
+  btn.textContent = "▶ 自動播放";
+  btn.classList.remove("paused", "playing");
+  const pauseBtn = document.getElementById("btnPause");
+  if (pauseBtn) {
+    pauseBtn.classList.toggle("is-paused", markPaused);
+    pauseBtn.textContent = markPaused ? "⏸ 已暫停" : "⏸ 暫停";
+  }
+  if (markPaused) {
+    const subTag = document.getElementById("subTag");
+    if (subTag && !subTag.textContent.includes("已暫停")) {
+      subTag.textContent += " ｜ ⏸ 已暫停";
+    }
+  }
+}
+
+function scheduleNextAfterDelay(isFinalStep) {
+  if (!isPlaying) return;
+  const session = playSessionId;
+  const delay = parseInt(document.getElementById("speedSel").value, 10);
+  const sec = (delay / 1000).toFixed(delay % 1000 === 0 ? 0 : 1);
+  const subTag = document.getElementById("subTag");
+  if (subTag) {
+    subTag.textContent += isFinalStep
+      ? ` ｜ ⏳ 說明完成，${sec} 秒後顯示全部圖示`
+      : ` ｜ ⏳ 說明完成，${sec} 秒後下一步`;
+  }
+  timerId = setTimeout(() => {
+    if (!isPlaying || session !== playSessionId) return;
+    tickPlay();
+  }, delay);
+}
+
+function tickPlay() {
+  if (!isPlaying) return;
+  const cfg = MACHINES[currentKey];
+  const session = playSessionId;
+  if (currentStep < cfg.steps.length - 1) {
+    currentStep++;
+    render();
+    const isLast = (currentStep === cfg.steps.length - 1);
+    speakText(cfg.steps[currentStep].sub, () => {
+      if (!isPlaying || session !== playSessionId) return;
+      scheduleNextAfterDelay(isLast);
+    });
+  } else if (currentStep === cfg.steps.length - 1) {
+    // 最後一個步驟的中文說明完成並隔 3 秒後，顯示全部步驟圖示
+    currentStep = cfg.steps.length;
+    render();
+    stopPlay(true);
+    speakText(`以上為${cfg.name}全部步驟接線完成總覽。`);
+  } else {
+    stopPlay();
+  }
+}
+
+document.getElementById("btnPlay").addEventListener("click", () => {
+  if (isPlaying) return;
+  const cfg = MACHINES[currentKey];
+  if (currentStep >= cfg.steps.length) currentStep = -1;
+  isPlaying = true;
+  const btn = document.getElementById("btnPlay");
+  btn.textContent = "▶ 播放中";
+  btn.classList.add("playing");
+  const pauseBtn = document.getElementById("btnPause");
+  if (pauseBtn) {
+    pauseBtn.classList.remove("is-paused");
+    pauseBtn.textContent = "⏸ 暫停";
+  }
+  tickPlay();
+});
+
+document.getElementById("btnPause").addEventListener("click", () => {
+  if (isPlaying) {
+    stopPlay(false, true);
+  } else {
+    stopPlay(false, false);
+  }
+});
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  stopPlay();
+  const cfg = MACHINES[currentKey];
+  if (currentStep > -1) currentStep--;
+  render();
+  if (currentStep >= 0 && currentStep < cfg.steps.length) speakText(cfg.steps[currentStep].sub);
+});
+
+document.getElementById("btnNext").addEventListener("click", () => {
+  stopPlay();
+  const cfg = MACHINES[currentKey];
+  if (currentStep < cfg.steps.length) currentStep++;
+  render();
+  if (currentStep < cfg.steps.length) speakText(cfg.steps[currentStep].sub);
+  else speakText(`以上為${cfg.name}全部步驟接線完成總覽。`);
+});
+
+document.getElementById("btnReplay").addEventListener("click", () => {
+  stopPlay();
+  currentStep = -1;
+  render();
+  document.getElementById("btnPlay").click();
+});
+
+document.getElementById("btnVoice").addEventListener("click", (e) => {
+  voiceOn = !voiceOn;
+  e.target.classList.toggle("on", voiceOn);
+  e.target.textContent = voiceOn ? "🔊 語音字幕：開" : "🔇 語音字幕：關";
+  if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopPlay();
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentKey = btn.dataset.key;
+    currentStep = -1;
+    render();
+  });
+});
+
+render();
+
+window.addEventListener("pagehide", () => {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  clearVoiceHighlight();
+});
+
+
+function attachPanelCollapse(headerEl, bodyEl, defaultCollapsed = false) {
+  if (!headerEl || !bodyEl) return null;
+  if (headerEl.querySelector('.panel-collapse-btn')) return headerEl.querySelector('.panel-collapse-btn');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'panel-collapse-btn';
+  let collapsed = !!defaultCollapsed;
+
+  function applyState() {
+    bodyEl.style.display = collapsed ? 'none' : '';
+    btn.classList.toggle('is-collapsed', collapsed);
+    btn.textContent = collapsed ? '▸ 展開' : '▾ 收合';
+    btn.title = collapsed ? '展開此區塊' : '收合此區塊';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    collapsed = !collapsed;
+    applyState();
+  });
+
+  headerEl.appendChild(btn);
+  applyState();
+  return btn;
+}
+
+(function(){
+
+  const side = document.querySelector('.step-sidebar');
+  if (side) {
+    const h2 = side.querySelector('h2');
+    const rest = Array.from(side.children).slice(1);
+    if (h2 && rest.length > 0) {
+      const bodyWrap = document.createElement('div');
+      rest.forEach(el => bodyWrap.appendChild(el));
+      side.appendChild(bodyWrap);
+      h2.style.display = 'flex';
+      h2.style.alignItems = 'center';
+      h2.style.justifyContent = 'space-between';
+      h2.style.gap = '8px';
+      attachPanelCollapse(h2, bodyWrap, false);
+    }
+  }
+
+})();
+
+
+function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightTheme = false) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'side-drawer-toggle' + (lightTheme ? ' light-theme' : '') + (isFolded ? ' is-folded' : '');
+  btn.textContent = isFolded ? labelUnfold : labelFold;
+  btn.title = isFolded ? '展開側邊欄' : '收合側邊欄';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onToggle();
+  });
+  return btn;
+}
+
+(function(){
+
+  const mainGrid = document.querySelector('.main-grid');
+  const stepSidebar = document.querySelector('.step-sidebar');
+  const stageHeaders = document.querySelector('.stage-headers');
+  if (mainGrid && stepSidebar) {
+    let folded = false;
+    let btn = null;
+
+    function syncPkgDemoFold() {
+      stepSidebar.style.display = folded ? 'none' : '';
+      mainGrid.style.gridTemplateColumns = (folded && window.innerWidth > 960) ? '1fr' : (window.innerWidth > 960 ? '1fr 330px' : '');
+      if (btn) {
+        btn.textContent = folded ? '← 展開步驟欄' : '收合 →';
+        btn.classList.toggle('is-folded', folded);
+      }
+      if (typeof render === 'function') setTimeout(render, 40);
+    }
+
+    btn = createSideFoldButton('收合 →', '← 展開步驟欄', false, () => {
+      folded = !folded;
+      syncPkgDemoFold();
+    }, true);
+
+    if (stageHeaders) {
+      stageHeaders.appendChild(btn);
+    }
+    window.addEventListener('resize', syncPkgDemoFold);
+  }
+
+})();
+</script>
+
+<script>
+(function(){
+  function fitLayout() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    var mode = w < 640 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+    document.documentElement.setAttribute('data-device-mode', mode);
+    var iframes = document.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var f = iframes[i];
+      if (f.offsetParent !== null) {
+        var avail = Math.max(320, window.innerHeight - f.getBoundingClientRect().top - 12);
+        f.style.minHeight = Math.min(Math.max(540, avail), 1200) + 'px';
+      }
+    }
+  }
+  window.addEventListener('resize', fitLayout, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 180); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', fitLayout);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyDeviceFit(){
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth || 1024;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 768;
+    var tier = vw < 600 ? 'phone' : (vw < 1024 ? 'tablet' : 'desktop');
+    var docEl = document.documentElement;
+    docEl.setAttribute('data-layout-tier', tier);
+    docEl.style.setProperty('--vw', vw + 'px');
+    docEl.style.setProperty('--vh', vh + 'px');
+    if (tier === 'phone') {
+      docEl.style.fontSize = vw < 390 ? '13.5px' : '14.5px';
+    } else if (tier === 'tablet') {
+      docEl.style.fontSize = '15.5px';
+    } else {
+      docEl.style.fontSize = '16px';
+    }
+  }
+  applyDeviceFit();
+  window.addEventListener('resize', applyDeviceFit, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(applyDeviceFit, 150); }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', applyDeviceFit, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>

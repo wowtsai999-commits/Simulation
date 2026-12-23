@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
+  <title>乙級冷凍空調第一站 Y-Δ 主線路連連看配線模擬器</title>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #wiring-svg {
+      touch-action: pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .terminal-hit {
+      cursor: pointer;
+    }
+    .terminal-pad {
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .terminal-group:hover .terminal-pad {
+      filter: brightness(1.15);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.3s infinite;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .wire-energized {
+      stroke-dasharray: 10 4;
+      animation: flowDash 0.65s linear infinite;
+    }
+    .wire-path {
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    @keyframes errorGlow {
+      0%, 100% { opacity: 1; stroke-width: 11; }
+      50% { opacity: 0.45; stroke-width: 15; }
+    }
+    .wire-error-halo {
+      animation: errorGlow 0.9s ease-in-out infinite;
+    }
+  
+@media (min-width: 1024px) { .lg\:max-h-\[calc\(100vh-175px\)\] { max-height: calc(100vh - 175px); } }
+</style>
+<style id="offline-tailwind-css">
+
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: rgb(229 231 235); }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, ul, ol, pre, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; }
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+@keyframes tw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes tw-spin { to { transform: rotate(360deg); } }
+
+.accent-blue-500 { accent-color: rgb(59 130 246); }
+.backdrop-blur { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.bg-amber-500\/20 { background-color: rgb(245 158 11 / 0.2); }
+.bg-amber-600\/30 { background-color: rgb(217 119 6 / 0.3); }
+.bg-amber-950\/70 { background-color: rgb(69 26 3 / 0.7); }
+.bg-blue-500\/20 { background-color: rgb(59 130 246 / 0.2); }
+.bg-blue-600 { background-color: rgb(37 99 235); }
+.bg-blue-600\/30 { background-color: rgb(37 99 235 / 0.3); }
+.bg-cyan-500 { background-color: rgb(6 182 212); }
+.bg-emerald-100 { background-color: rgb(209 250 229); }
+.bg-emerald-600\/25 { background-color: rgb(5 150 105 / 0.25); }
+.bg-emerald-950\/40 { background-color: rgb(2 44 34 / 0.4); }
+.bg-emerald-950\/70 { background-color: rgb(2 44 34 / 0.7); }
+.bg-indigo-600\/30 { background-color: rgb(79 70 229 / 0.3); }
+.bg-orange-500 { background-color: rgb(249 115 22); }
+.bg-orange-600\/25 { background-color: rgb(234 88 12 / 0.25); }
+.bg-orange-600\/30 { background-color: rgb(234 88 12 / 0.3); }
+.bg-pink-500 { background-color: rgb(236 72 153); }
+.bg-purple-500 { background-color: rgb(168 85 247); }
+.bg-rose-100 { background-color: rgb(255 228 230); }
+.bg-rose-500 { background-color: rgb(244 63 94); }
+.bg-rose-600 { background-color: rgb(225 29 72); }
+.bg-rose-600\/20 { background-color: rgb(225 29 72 / 0.2); }
+.bg-rose-600\/25 { background-color: rgb(225 29 72 / 0.25); }
+.bg-rose-950\/70 { background-color: rgb(76 5 25 / 0.7); }
+.bg-sky-500\/20 { background-color: rgb(14 165 233 / 0.2); }
+.bg-slate-100 { background-color: rgb(241 245 249); }
+.bg-slate-200 { background-color: rgb(226 232 240); }
+.bg-slate-700 { background-color: rgb(51 65 85); }
+.bg-slate-800 { background-color: rgb(30 41 59); }
+.bg-slate-900 { background-color: rgb(15 23 42); }
+.bg-slate-900\/95 { background-color: rgb(15 23 42 / 0.95); }
+.bg-slate-950 { background-color: rgb(2 6 23); }
+.bg-slate-950\/60 { background-color: rgb(2 6 23 / 0.6); }
+.bg-slate-950\/70 { background-color: rgb(2 6 23 / 0.7); }
+.bg-slate-950\/80 { background-color: rgb(2 6 23 / 0.8); }
+.bg-white { background-color: rgb(255 255 255); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-amber-500 { border-color: rgb(245 158 11); }
+.border-amber-500\/30 { border-color: rgb(245 158 11 / 0.3); }
+.border-amber-500\/40 { border-color: rgb(245 158 11 / 0.4); }
+.border-amber-700 { border-color: rgb(180 83 9); }
+.border-b { border-bottom-width: 1px; }
+.border-blue-400\/50 { border-color: rgb(96 165 250 / 0.5); }
+.border-blue-500\/30 { border-color: rgb(59 130 246 / 0.3); }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-400 { border-color: rgb(34 211 238); }
+.border-emerald-300 { border-color: rgb(110 231 183); }
+.border-emerald-500\/40 { border-color: rgb(16 185 129 / 0.4); }
+.border-emerald-700 { border-color: rgb(4 120 87); }
+.border-emerald-800\/60 { border-color: rgb(6 95 70 / 0.6); }
+.border-indigo-500\/40 { border-color: rgb(99 102 241 / 0.4); }
+.border-orange-400 { border-color: rgb(251 146 60); }
+.border-orange-500\/40 { border-color: rgb(249 115 22 / 0.4); }
+.border-orange-500\/50 { border-color: rgb(249 115 22 / 0.5); }
+.border-pink-400 { border-color: rgb(244 114 182); }
+.border-purple-400 { border-color: rgb(192 132 252); }
+.border-rose-300 { border-color: rgb(253 164 175); }
+.border-rose-500\/40 { border-color: rgb(244 63 94 / 0.4); }
+.border-rose-700 { border-color: rgb(190 18 60); }
+.border-sky-500\/30 { border-color: rgb(14 165 233 / 0.3); }
+.border-slate-200 { border-color: rgb(226 232 240); }
+.border-slate-300 { border-color: rgb(203 213 225); }
+.border-slate-500 { border-color: rgb(100 116 139); }
+.border-slate-700 { border-color: rgb(51 65 85); }
+.border-slate-800 { border-color: rgb(30 41 59); }
+.border-t { border-top-width: 1px; }
+.border-white { border-color: rgb(255 255 255); }
+.bottom-0 { bottom: 0px; }
+.cursor-pointer { cursor: pointer; }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-semibold { font-weight: 600; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.h-2\.5 { height: 0.625rem; }
+.h-3 { height: 0.75rem; }
+.h-8 { height: 2rem; }
+.h-auto { height: auto; }
+.hidden { display: none; }
+.hover\:bg-amber-500\/30:hover { background-color: rgb(245 158 11 / 0.3); }
+.hover\:bg-blue-600\/45:hover { background-color: rgb(37 99 235 / 0.45); }
+.hover\:bg-emerald-200:hover { background-color: rgb(167 243 208); }
+.hover\:bg-emerald-600\/35:hover { background-color: rgb(5 150 105 / 0.35); }
+.hover\:bg-indigo-600\/40:hover { background-color: rgb(79 70 229 / 0.4); }
+.hover\:bg-orange-600\/40:hover { background-color: rgb(234 88 12 / 0.4); }
+.hover\:bg-rose-200:hover { background-color: rgb(254 205 211); }
+.hover\:bg-rose-600\/30:hover { background-color: rgb(225 29 72 / 0.3); }
+.hover\:bg-rose-600\/35:hover { background-color: rgb(225 29 72 / 0.35); }
+.hover\:bg-slate-300:hover { background-color: rgb(203 213 225); }
+.hover\:bg-slate-700:hover { background-color: rgb(51 65 85); }
+.hover\:border-slate-600:hover { border-color: rgb(71 85 105); }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.leading-relaxed { line-height: 1.625; }
+.list-disc { list-style-type: disc; }
+.max-h-60 { max-height: 15rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pr-1 { padding-right: 0.25rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.ring-2 { box-shadow: 0 0 0 2px var(--tw-ring-color, rgb(59 130 246 / 0.5)); }
+.ring-white\/30 { --tw-ring-color: rgb(255 255 255 / 0.3); }
+.ring-white\/40 { --tw-ring-color: rgb(255 255 255 / 0.4); }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.select-none { user-select: none; }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.sticky { position: sticky; }
+.text-\[11px\] { font-size: 11px; }
+.text-amber-200 { color: rgb(253 230 138); }
+.text-amber-300 { color: rgb(252 211 77); }
+.text-blue-100 { color: rgb(219 234 254); }
+.text-blue-300 { color: rgb(147 197 253); }
+.text-blue-400 { color: rgb(96 165 250); }
+.text-blue-700 { color: rgb(29 78 216); }
+.text-cyan-200 { color: rgb(165 243 252); }
+.text-emerald-200 { color: rgb(167 243 208); }
+.text-emerald-300 { color: rgb(110 231 183); }
+.text-emerald-800 { color: rgb(6 95 70); }
+.text-green-400 { color: rgb(74 222 128); }
+.text-indigo-200 { color: rgb(199 210 254); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-orange-200 { color: rgb(254 215 170); }
+.text-pink-200 { color: rgb(251 207 232); }
+.text-purple-200 { color: rgb(233 213 255); }
+.text-red-400 { color: rgb(248 113 113); }
+.text-rose-200 { color: rgb(254 205 211); }
+.text-rose-800 { color: rgb(159 18 57); }
+.text-sky-300 { color: rgb(125 211 252); }
+.text-slate-100 { color: rgb(241 245 249); }
+.text-slate-200 { color: rgb(226 232 240); }
+.text-slate-300 { color: rgb(203 213 225); }
+.text-slate-400 { color: rgb(148 163 184); }
+.text-slate-700 { color: rgb(51 65 85); }
+.text-slate-800 { color: rgb(30 41 59); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-white { color: rgb(255 255 255); }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.top-0 { top: 0px; }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-2\.5 { width: 0.625rem; }
+.w-3 { width: 0.75rem; }
+.w-8 { width: 2rem; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+@media (min-width: 640px) {
+.sm\:gap-2 { gap: 0.5rem; }
+.sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sm\:p-4 { padding: 1rem; }
+.sm\:p-6 { padding: 1.5rem; }
+.sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+.sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+}
+@media (min-width: 768px) {
+.md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+.lg\:flex-row { flex-direction: row; }
+.lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lg\:hidden { display: none; }
+.lg\:pb-4 { padding-bottom: 1rem; }
+.lg\:w-72 { width: 18rem; }
+.lg\:w-auto { width: auto; }
+}
+
+.panel-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  background: rgba(51, 65, 85, 0.75);
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.panel-collapse-btn:hover {
+  background: rgba(71, 85, 105, 0.95);
+  color: #ffffff;
+  border-color: #94a3b8;
+}
+.panel-collapse-btn.is-collapsed {
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+
+.side-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.side-drawer-toggle:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.side-drawer-toggle.light-theme {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+}
+.side-drawer-toggle.light-theme:hover {
+  background: #f1f5f9;
+  border-color: #475569;
+}
+.side-drawer-toggle.is-folded {
+  background: #0369a1;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+
+    /* 離線環境補強：運轉指示燈顏色與發光效果 */
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    #ind-52c .dot, #ind-6c .dot, #ind-42c .dot {
+      display: inline-block;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+/* 響應式自動縮放與防橫向溢出 */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, canvas, video, table { max-width: 100%; height: auto; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0">勞動部勞動力發展署中彰投分署  冷凍空調職類</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">乙級冷凍空調 第一站</span>
+          <h1 class="text-sm sm:text-base font-bold truncate text-white">冰水主機 Y-Δ 主線路連連看配線模擬</h1>
+        </div>
+        <p class="text-[11px] text-slate-400 truncate mt-0.5">3Φ 220V 60Hz · 25HP 70A · 含設備接地線(綠) · 不疊元件上方 · 同節點同色</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-sound" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200" title="音效開關">🔊 音效</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-3 pb-2 flex gap-1.5 overflow-x-auto">
+      <button id="tab-sim" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm shrink-0">⚡ 連連看配線</button>
+      <button id="tab-run" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">🔄 靜態測試與 Y-Δ 運轉</button>
+      <button id="tab-analysis" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">📐 電路解析</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 pb-24 lg:pb-4 flex flex-col gap-3">
+
+    <!-- Toast / Feedback Banner -->
+    <div id="feedback-bar" class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center justify-between gap-2">
+      <span id="feedback-text">👆 點選或拖曳任一端點至目標端點即可連線（含 21 條主電源線 + 1 條綠色接地線，共 22 條）。</span>
+      <span id="progress-badge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 font-bold text-xs shrink-0">0 / 22</span>
+    </div>
+
+    <!-- VIEW 1 & 2: Wiring Canvas + Controls -->
+    <section id="panel-workspace" class="flex flex-col lg:flex-row gap-3 items-start">
+
+      <!-- Left / Top Control Strip -->
+      <div class="w-full lg:w-72 shrink-0 flex flex-col gap-2.5 order-2 lg:order-1">
+
+        <!-- Wiring Controls (Shown in Sim tab) -->
+        <div id="controls-sim" class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+          <div>
+            <div class="text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
+              <span>🎨 練習線色 (判斷後轉標準色)</span>
+              <label class="inline-flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
+                <input id="chk-autocolor" type="checkbox" checked class="rounded accent-blue-500" />
+                自動同節點同色
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5">
+              <button type="button" data-color="C1" class="color-btn py-2 px-2 rounded-lg text-xs font-bold border-2 border-orange-400 bg-orange-600/25 text-orange-200 flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span> 練習色 1 (橙)
+              </button>
+              <button type="button" data-color="C2" class="color-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-purple-200 flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> 練習色 2 (紫)
+              </button>
+              <button type="button" data-color="C3" class="color-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-cyan-200 flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span> 練習色 3 (青)
+              </button>
+              <button type="button" data-color="C4" class="color-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-pink-200 flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-pink-500 inline-block"></span> 練習色 4 (粉)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-hint" type="button" class="py-2 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold">💡 提示下一條</button>
+            <button id="btn-undo" type="button" class="py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold">↩️ 復原一條</button>
+            <button id="btn-judge" type="button" class="py-2 px-2.5 rounded-lg bg-blue-600/30 hover:bg-blue-600/45 border border-blue-400/50 text-blue-100 text-xs font-bold">🔍 完成線路判斷</button>
+            <button id="btn-del-err" type="button" class="py-2 px-2.5 rounded-lg bg-orange-600/25 hover:bg-orange-600/40 border border-orange-500/40 text-orange-200 text-xs font-bold">🧹 刪除錯誤</button>
+            <button id="btn-solve" type="button" class="py-2 px-2.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-200 text-xs font-semibold">✅ 一鍵完成配線</button>
+            <button id="btn-reset" type="button" class="py-2 px-2.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-200 text-xs font-semibold">🗑️ 全部清除</button>
+          </div>
+
+          <!-- Wire Length Inventory -->
+          <div class="border-t border-slate-800 pt-2.5">
+            <div class="text-xs font-semibold text-slate-300 mb-1.5">📏 配線線材清點 (5.5Y×42 · 5.5O×2)</div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between items-center bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span class="text-slate-300"><b class="text-amber-300">1號線</b> (25 cm)</span>
+                <span id="cnt-len1" class="font-mono font-bold text-slate-200">0 / 9 條</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span class="text-slate-300"><b class="text-sky-300">2號線</b> (35 cm)</span>
+                <span id="cnt-len2" class="font-mono font-bold text-slate-200">0 / 6 條</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span class="text-slate-300"><b class="text-emerald-300">3號線</b> (12 cm)</span>
+                <span id="cnt-len3" class="font-mono font-bold text-slate-200">0 / 6 條</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <span class="text-slate-300"><b class="text-green-400">接地線</b> (綠色 O型)</span>
+                <span id="cnt-lenG" class="font-mono font-bold text-slate-200">0 / 1 條</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Run & Test Controls (Shown in Run tab) -->
+        <div id="controls-run" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+          <div class="text-xs font-semibold text-slate-300">🧪 送電前靜態測試與運轉流程</div>
+          <button id="btn-static-test" type="button" class="w-full py-2.5 px-3 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-200 text-xs font-semibold text-left">
+            1. 靜態測試 (L1-L2 電阻 &gt; 100Ω、無短路)
+          </button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-nfb" type="button" class="py-2.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold">
+              2. NFB: OFF
+            </button>
+            <button id="btn-start" type="button" class="py-2.5 px-2.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-200 text-xs font-semibold">
+              3. 按下 ON 啟動
+            </button>
+          </div>
+          <button id="btn-stop" type="button" class="w-full py-2 px-3 rounded-lg bg-rose-600/25 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 text-xs font-semibold">
+            ⏹️ 壓下 OFF / 保護跳脫復歸
+          </button>
+
+          <!-- Live Status Indicators -->
+          <div class="border-t border-slate-800 pt-2.5 space-y-2">
+            <div class="text-xs font-semibold text-slate-300">💡 盤面指示燈與電磁接觸器狀態</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <div id="ind-52c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <span>52C 主線圈</span><span class="dot w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <div id="ind-6c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <span>6C (Y 啟動)</span><span class="dot w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <div id="ind-42c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <span>42C (Δ 運轉)</span><span class="dot w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <div id="ind-2c1" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <span>2C1 計時</span><span id="timer-val" class="font-mono text-slate-400">4.0s</span>
+              </div>
+            </div>
+            <div id="run-status-desc" class="text-[11px] leading-relaxed text-slate-300 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800">
+              請先完成 21 條主線路配線（或按「一鍵完成配線」），再進行靜態測試與 Y-Δ 送電運轉。
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist of remaining connections -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-300">📋 主線路接線清單 (點項目可高亮度提示)</span>
+            <button id="btn-toggle-list" type="button" class="text-[11px] text-blue-400 lg:hidden">展開/收合</button>
+          </div>
+          <div id="wire-checklist" class="space-y-1 max-h-60 overflow-y-auto pr-1 text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- Right / Main SVG Interactive Board -->
+      <div class="w-full flex-1 bg-white rounded-2xl border-2 border-slate-700 shadow-2xl overflow-hidden order-1 lg:order-2">
+        <div class="bg-slate-100 border-b border-slate-200 px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-700">
+          <div class="flex items-center gap-2 flex-wrap"><span class="font-bold">主線路配線盤面 (R紅 / S白 / T藍 / G綠 · 配線不疊元件)</span><button id="btn-std-wiring" type="button" class="px-2 py-0.5 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold border border-emerald-300">📐 標準佈線</button>
+            <button id="btn-erase-mode" type="button" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold border border-slate-300">✂️ 點線刪除: 關</button>
+            <button id="btn-rewire" type="button" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold border border-rose-300">🔄 重新配線</button></div>
+          <span id="selected-node-label" class="font-semibold text-blue-700">未選取端點</span>
+        </div>
+        <div class="w-full overflow-hidden bg-slate-700">
+          <svg id="wiring-svg" viewBox="0 0 920 910" class="w-full h-auto lg:max-h-[calc(100vh-175px)] lg:w-auto mx-auto block select-none">
+            <defs>
+              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#475569" stroke-width="0.8" />
+              </pattern>
+            </defs>
+            <rect width="920" height="910" fill="#334155" />
+            <rect width="920" height="910" fill="url(#grid)" opacity="0.6" />
+
+            <!-- Layer 1: Wires (Drawn strictly in gutters, NEVER over components) -->
+            <g id="layer-standard-wires" class="hidden"></g>
+            <g id="layer-completed-wires"></g>
+            <g id="layer-hint-wire"></g>
+            <g id="layer-drag-preview"></g>
+
+            <!-- Layer 2: Components (Opaque white fill so components stay crisp) -->
+            <g id="layer-components"></g>
+
+            <!-- Layer 3: Terminals (Large touch targets on top) -->
+            <g id="layer-terminals"></g>
+          </svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 3: 30+ Year Engineer Analysis -->
+    <section id="panel-analysis" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 class="text-lg font-bold text-white">📐 電路解析 — 乙級冷凍空調第一站主線路技術說明</h2>
+        <p class="text-xs text-slate-400 mt-1">依據《乙級第一站_Y-Δ啟動控制線路》與《00100_乙1_1-2a_修》施工圖面彙整</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-amber-300 text-sm">1. 配線兩大核心原則</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><b class="text-white">不疊元件上方：</b>所有 5.5mm² 主導線一律走元件之間的配線槽道（上下通道與側邊通道），嚴禁跨壓在 NFB、51C、52C、42C、6C 本體上方，避免維修拆裝困難與絕緣磨損。</li>
+            <li><b class="text-white">同一節點顏色一樣：</b>採用標準三相色碼 <span class="text-red-400 font-bold">R 相=紅</span>、<span class="text-white font-bold">S 相=白</span>、<span class="text-blue-400 font-bold">T 相=藍</span>。凡屬於同一電氣節點之導線（包含 51C 反壓分接至 42C、42C 經端子臺連至 6C 與 6C 閉合短接迴路），皆維持同色以利查線。</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-sky-300 text-sm">2. 關鍵元件接線與防呆細節</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><b class="text-white">CT1 / CT3 貫穿式比流器：</b>NFB 下方 R 相與 T 相須先穿過 CT1、CT3 鐵心再進 51C，S 相不經過 CT。</li>
+            <li><b class="text-white">51C 上方端子「反壓」：</b>51C 上方 R/S/T 同時承接 NFB 來線（1號線）與分接至 42C 上方之引線（2號線），須將 Y 型端子反壓疊合，確保鎖緊力矩一致不鬆脫。</li>
+            <li><b class="text-white">42C 下方端子順序 Z-X-Y：</b>42C 上接 R-S-T、下出 Z-X-Y，使 Δ 運轉時形成 <code class="text-emerald-300">U-X(R-S)</code>、<code class="text-emerald-300">V-Y(S-T)</code>、<code class="text-emerald-300">W-Z(T-R)</code> 三組 220V 相位差 120° 繞組電壓。</li>
+            <li><b class="text-white">6C 交叉短接法：</b>6C 上方為 X-Y-Z、下方為 Z-X-Y，並以 2號線將上 X 接下 X、上 Y 接下 Y、上 Z 接下 Z。6C 未激磁時 X/Y/Z 彼此絕緣；6C 激磁閉合時立即將 X-Y-Z 三點並聯短接成 Y 型中性點。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+        <h3 class="font-bold text-emerald-300 text-sm mb-2">3. 21 條主導線與靜態測試標準</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 pr-3">線號 / 長度</th>
+                <th class="py-2 pr-3">數量</th>
+                <th class="py-2 pr-3">起點 → 終點</th>
+                <th class="py-2">工程備註</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-slate-300">
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-amber-300">1 號線 (25 cm)</td>
+                <td class="py-2 pr-3">9 條</td>
+                <td class="py-2 pr-3">NFB→51C (3)、51C→52C (3)、42C(Z,X,Y)→6C上(Z,X,Y) (3)</td>
+                <td class="py-2">R/T 須穿過 CT1/CT3；42C→6C 走通道不疊元件</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-sky-300">2 號線 (35 cm)</td>
+                <td class="py-2 pr-3">6 條</td>
+                <td class="py-2 pr-3">51C上(反壓)→42C上 (3)、6C上(X,Y,Z)→6C下(X,Y,Z) (3)</td>
+                <td class="py-2">51C 上方需使用 5.5Y 端子反壓</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-emerald-300">3 號線 (12 cm)</td>
+                <td class="py-2 pr-3">6 條</td>
+                <td class="py-2 pr-3">52C(U,V,W)→端子臺(U,V,W) (3)、42C(Z,X,Y)→端子臺(Z,X,Y) (3)</td>
+                <td class="py-2">合計 21 條主電源線 (42 個 5.5Y 端子) + 1 條綠色設備接地線 (2 個 5.5O 端子)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400 mt-3">
+          ⚠️ <b class="text-slate-200">送電前檢驗：</b>接線完成後以三用電表量測 L1–L2 靜態電阻須達 <b class="text-white">100 Ω 以上</b>（確認控制與主電路無短路），夾妥勾錶與相序表後始得報備送電。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Sticky Quick-Action Bar (Phones & Tablets < lg) -->
+  <div id="mobile-dock" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-700 px-2.5 py-2 shadow-2xl">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1">
+        <button type="button" data-mob-color="C1" class="mob-color-btn w-8 h-8 rounded-full bg-orange-500 text-white text-xs font-bold border-2 border-white shadow">1</button>
+        <button type="button" data-mob-color="C2" class="mob-color-btn w-8 h-8 rounded-full bg-purple-500 text-white text-xs font-bold border border-slate-500">2</button>
+        <button type="button" data-mob-color="C3" class="mob-color-btn w-8 h-8 rounded-full bg-cyan-500 text-white text-xs font-bold border border-slate-500">3</button>
+        <button type="button" data-mob-color="C4" class="mob-color-btn w-8 h-8 rounded-full bg-pink-500 text-white text-xs font-bold border border-slate-500">4</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="mob-btn-undo" type="button" class="px-2.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold">↩️ 復原</button>
+        <button id="mob-btn-del-err" type="button" class="px-2.5 py-2 rounded-lg bg-orange-600/30 border border-orange-500/50 text-orange-200 text-xs font-bold">🧹 刪錯</button>
+        <button id="mob-btn-judge" type="button" class="px-3 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold shadow">🔍 判斷</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA MODEL: Components, Terminals, and 21 Grounded Wires
+    // =========================================================
+    const PHASE_COLORS = {
+      R: { stroke: '#ef4444', label: 'R (紅)' },
+      S: { stroke: '#ffffff', label: 'S (白)' },
+      T: { stroke: '#3b82f6', label: 'T (藍)' },
+      G: { stroke: '#22c55e', label: 'G 接地 (綠)' }
+    };
+
+    const PRACTICE_COLORS = {
+      C1: { stroke: '#f97316', label: '練習色 1 (橙)' },
+      C2: { stroke: '#a855f7', label: '練習色 2 (紫)' },
+      C3: { stroke: '#06b6d4', label: '練習色 3 (青)' },
+      C4: { stroke: '#ec4899', label: '練習色 4 (粉)' }
+    };
+
+    const NODE_TO_PRACTICE = { R: 'C1', S: 'C2', T: 'C3', G: 'C4' };
+
+    const COMPONENTS = [
+      { id: 'G_TOP', title: 'G', sub: '盤面接地', x: 10, y: 40, w: 52, h: 72, isGround: true, termPos: 'bot' },
+      { id: 'G_BOT', title: 'E', sub: '馬達接地', x: 10, y: 790, w: 52, h: 90, isGround: true, termPos: 'top' },
+      { id: 'NFB', title: 'NFB', sub: '無熔絲開關', x: 70, y: 30, w: 210, h: 110,
+        topLabels: ['R', 'S', 'T'], botLabels: ['R', 'S', 'T'] },
+      { id: 'CT1', title: 'CT1', sub: '比流器(R)', x: 75, y: 195, w: 60, h: 36, isCT: true },
+      { id: 'CT3', title: 'CT3', sub: '比流器(T)', x: 215, y: 195, w: 60, h: 36, isCT: true },
+      { id: '51C', title: '51C', sub: '積熱電驛 (O.L)', x: 70, y: 330, w: 210, h: 110,
+        topLabels: ['R', 'S', 'T'], botLabels: ['R', 'S', 'T'], hasReverse: true },
+      { id: '52C', title: '52C', sub: '主電磁接觸器', x: 70, y: 540, w: 210, h: 120,
+        topLabels: ['R', 'S', 'T'], botLabels: ['U', 'V', 'W'] },
+      { id: 'TB_UVW', title: '端子臺', sub: '馬達 U V W', x: 70, y: 790, w: 210, h: 90,
+        topLabels: ['U', 'V', 'W'], botLabels: ['U', 'V', 'W'] },
+      { id: '42C', title: '42C', sub: 'Δ 運轉接觸器', x: 350, y: 540, w: 210, h: 120,
+        topLabels: ['R', 'S', 'T'], botLabels: ['Z', 'X', 'Y'] },
+      { id: 'TB_XYZ', title: '端子臺', sub: '馬達 X Y Z', x: 350, y: 790, w: 210, h: 90,
+        topLabels: ['X', 'Y', 'Z'], botLabels: ['X', 'Y', 'Z'] },
+      { id: '6C', title: '6C', sub: 'Y 啟動接觸器', x: 635, y: 540, w: 210, h: 120,
+        topLabels: ['X', 'Y', 'Z'], botLabels: ['Z', 'X', 'Y'] }
+    ];
+
+    const TERMINALS = {
+      G_SRC: { x: 36, y: 112, label: '盤面接地 G', phase: 'G', nodeId: 'N_G' },
+      G_DST: { x: 36, y: 790, label: '馬達接地 E(G)', phase: 'G', nodeId: 'N_G' },
+      NFB_R_OUT: { x: 105, y: 140, label: 'NFB-R(下)', phase: 'R', nodeId: 'N_R_TOP' },
+      NFB_S_OUT: { x: 175, y: 140, label: 'NFB-S(下)', phase: 'S', nodeId: 'N_S_TOP' },
+      NFB_T_OUT: { x: 245, y: 140, label: 'NFB-T(下)', phase: 'T', nodeId: 'N_T_TOP' },
+
+      C51_R_IN:  { x: 105, y: 330, label: '51C-R(上/反)', phase: 'R', nodeId: 'N_R_TOP' },
+      C51_S_IN:  { x: 175, y: 330, label: '51C-S(上/反)', phase: 'S', nodeId: 'N_S_TOP' },
+      C51_T_IN:  { x: 245, y: 330, label: '51C-T(上/反)', phase: 'T', nodeId: 'N_T_TOP' },
+      C51_R_OUT: { x: 105, y: 440, label: '51C-R(下)', phase: 'R', nodeId: 'N_51_52_R' },
+      C51_S_OUT: { x: 175, y: 440, label: '51C-S(下)', phase: 'S', nodeId: 'N_51_52_S' },
+      C51_T_OUT: { x: 245, y: 440, label: '51C-T(下)', phase: 'T', nodeId: 'N_51_52_T' },
+
+      C52_R_IN:  { x: 105, y: 540, label: '52C-R(上)', phase: 'R', nodeId: 'N_51_52_R' },
+      C52_S_IN:  { x: 175, y: 540, label: '52C-S(上)', phase: 'S', nodeId: 'N_51_52_S' },
+      C52_T_IN:  { x: 245, y: 540, label: '52C-T(上)', phase: 'T', nodeId: 'N_51_52_T' },
+      C52_U_OUT: { x: 105, y: 660, label: '52C-U(下)', phase: 'R', nodeId: 'N_U' },
+      C52_V_OUT: { x: 175, y: 660, label: '52C-V(下)', phase: 'S', nodeId: 'N_V' },
+      C52_W_OUT: { x: 245, y: 660, label: '52C-W(下)', phase: 'T', nodeId: 'N_W' },
+
+      TB_U: { x: 105, y: 790, label: '端子臺-U', phase: 'R', nodeId: 'N_U' },
+      TB_V: { x: 175, y: 790, label: '端子臺-V', phase: 'S', nodeId: 'N_V' },
+      TB_W: { x: 245, y: 790, label: '端子臺-W', phase: 'T', nodeId: 'N_W' },
+
+      C42_R_IN:  { x: 385, y: 540, label: '42C-R(上)', phase: 'R', nodeId: 'N_R_TOP' },
+      C42_S_IN:  { x: 455, y: 540, label: '42C-S(上)', phase: 'S', nodeId: 'N_S_TOP' },
+      C42_T_IN:  { x: 525, y: 540, label: '42C-T(上)', phase: 'T', nodeId: 'N_T_TOP' },
+      C42_Z_OUT: { x: 385, y: 660, label: '42C-Z(下)', phase: 'R', nodeId: 'N_Z' },
+      C42_X_OUT: { x: 455, y: 660, label: '42C-X(下)', phase: 'S', nodeId: 'N_X' },
+      C42_Y_OUT: { x: 525, y: 660, label: '42C-Y(下)', phase: 'T', nodeId: 'N_Y' },
+
+      TB_X: { x: 385, y: 790, label: '端子臺-X', phase: 'S', nodeId: 'N_X' },
+      TB_Y: { x: 455, y: 790, label: '端子臺-Y', phase: 'T', nodeId: 'N_Y' },
+      TB_Z: { x: 525, y: 790, label: '端子臺-Z', phase: 'R', nodeId: 'N_Z' },
+
+      C6_X_IN:  { x: 670, y: 540, label: '6C-X(上)', phase: 'S', nodeId: 'N_X' },
+      C6_Y_IN:  { x: 740, y: 540, label: '6C-Y(上)', phase: 'T', nodeId: 'N_Y' },
+      C6_Z_IN:  { x: 810, y: 540, label: '6C-Z(上)', phase: 'R', nodeId: 'N_Z' },
+      C6_Z_OUT: { x: 670, y: 660, label: '6C-Z(下)', phase: 'R', nodeId: 'N_Z' },
+      C6_X_OUT: { x: 740, y: 660, label: '6C-X(下)', phase: 'S', nodeId: 'N_X' },
+      C6_Y_OUT: { x: 810, y: 660, label: '6C-Y(下)', phase: 'T', nodeId: 'N_Y' }
+    };
+
+    // All 21 wires with orthogonal non-overlapping paths (never crossing component boxes)
+    const WIRES = [
+      // Length 1 (25cm, 9 wires)
+      { id: 'W01', a: 'NFB_R_OUT', b: 'C51_R_IN', phase: 'R', len: 1, title: 'NFB-R → CT1 → 51C-R(上)', pts: [[105,140],[105,330]] },
+      { id: 'W02', a: 'NFB_S_OUT', b: 'C51_S_IN', phase: 'S', len: 1, title: 'NFB-S → 51C-S(上)', pts: [[175,140],[175,330]] },
+      { id: 'W03', a: 'NFB_T_OUT', b: 'C51_T_IN', phase: 'T', len: 1, title: 'NFB-T → CT3 → 51C-T(上)', pts: [[245,140],[245,330]] },
+
+      { id: 'W04', a: 'C51_R_OUT', b: 'C52_R_IN', phase: 'R', len: 1, title: '51C-R(下) → 52C-R(上)', pts: [[105,440],[105,540]] },
+      { id: 'W05', a: 'C51_S_OUT', b: 'C52_S_IN', phase: 'S', len: 1, title: '51C-S(下) → 52C-S(上)', pts: [[175,440],[175,540]] },
+      { id: 'W06', a: 'C51_T_OUT', b: 'C52_T_IN', phase: 'T', len: 1, title: '51C-T(下) → 52C-T(上)', pts: [[245,440],[245,540]] },
+
+      { id: 'W07', a: 'C42_Z_OUT', b: 'C6_Z_IN', phase: 'R', len: 1, title: '42C-Z(下) → 6C-Z(上)', pts: [[385,660],[397,676],[397,738],[604,738],[604,442],[798,442],[798,526],[810,540]] },
+      { id: 'W08', a: 'C42_X_OUT', b: 'C6_X_IN', phase: 'S', len: 1, title: '42C-X(下) → 6C-X(上)', pts: [[455,660],[467,676],[467,716],[588,716],[588,468],[658,468],[658,526],[670,540]] },
+      { id: 'W09', a: 'C42_Y_OUT', b: 'C6_Y_IN', phase: 'T', len: 1, title: '42C-Y(下) → 6C-Y(上)', pts: [[525,660],[537,676],[537,694],[572,694],[572,455],[728,455],[728,526],[740,540]] },
+
+      // Length 2 (35cm, 6 wires) - offset at 51C top & 6C top so wires never stack
+      { id: 'W10', a: 'C51_R_IN', b: 'C42_R_IN', phase: 'R', len: 2, title: '51C-R(反壓) → 42C-R(上)', pts: [[105,330],[119,316],[119,304],[385,304],[385,540]] },
+      { id: 'W11', a: 'C51_S_IN', b: 'C42_S_IN', phase: 'S', len: 2, title: '51C-S(反壓) → 42C-S(上)', pts: [[175,330],[189,316],[189,284],[455,284],[455,540]] },
+      { id: 'W12', a: 'C51_T_IN', b: 'C42_T_IN', phase: 'T', len: 2, title: '51C-T(反壓) → 42C-T(上)', pts: [[245,330],[259,316],[259,264],[525,264],[525,540]] },
+
+      { id: 'W13', a: 'C6_Z_IN', b: 'C6_Z_OUT', phase: 'R', len: 2, title: '6C-Z(上) → 6C-Z(下) 短接環', pts: [[810,540],[822,526],[822,516],[864,516],[864,692],[670,692],[670,660]] },
+      { id: 'W14', a: 'C6_X_IN', b: 'C6_X_OUT', phase: 'S', len: 2, title: '6C-X(上) → 6C-X(下) 短接環', pts: [[670,540],[682,526],[682,500],[882,500],[882,716],[740,716],[740,660]] },
+      { id: 'W15', a: 'C6_Y_IN', b: 'C6_Y_OUT', phase: 'T', len: 2, title: '6C-Y(上) → 6C-Y(下) 短接環', pts: [[740,540],[752,526],[752,484],[900,484],[900,740],[810,740],[810,660]] },
+
+      // Length 3 (12cm, 6 wires)
+      { id: 'W16', a: 'C52_U_OUT', b: 'TB_U', phase: 'R', len: 3, title: '52C-U(下) → 端子臺-U', pts: [[105,660],[105,790]] },
+      { id: 'W17', a: 'C52_V_OUT', b: 'TB_V', phase: 'S', len: 3, title: '52C-V(下) → 端子臺-V', pts: [[175,660],[175,790]] },
+      { id: 'W18', a: 'C52_W_OUT', b: 'TB_W', phase: 'T', len: 3, title: '52C-W(下) → 端子臺-W', pts: [[245,660],[245,790]] },
+
+      { id: 'W19', a: 'C42_Z_OUT', b: 'TB_Z', phase: 'R', len: 3, title: '42C-Z(下) → 端子臺-Z', pts: [[385,660],[373,676],[373,758],[525,758],[525,790]] },
+      { id: 'W20', a: 'C42_X_OUT', b: 'TB_X', phase: 'S', len: 3, title: '42C-X(下) → 端子臺-X', pts: [[455,660],[443,676],[443,705],[385,705],[385,790]] },
+      { id: 'W21', a: 'C42_Y_OUT', b: 'TB_Y', phase: 'T', len: 3, title: '42C-Y(下) → 端子臺-Y', pts: [[525,660],[513,676],[513,730],[455,730],[455,790]] },
+      { id: 'W22', a: 'G_SRC', b: 'G_DST', phase: 'G', len: 'G', title: '盤面接地 G → 馬達接地 E (5.5 O型端子)', pts: [[36,112],[36,790]] }
+    ];
+
+    // =========================================================
+    // 2. STATE & AUDIO
+    // =========================================================
+    const state = {
+      userWires: [],        // array of { uid, a, b, phase, matchedWireId, pts, isErrorHighlighted }
+      judged: false,
+      allCorrect: false,
+      selectedTerminal: null,
+      selectedColor: 'C1',
+      autoColor: true,
+      soundOn: true,
+      showStandard: false,
+      eraseMode: false,
+      hintWireId: null,
+      activeTab: 'sim',
+      dragStartId: null,
+      staticTested: false,
+      nfbOn: false,
+      runStage: 'OFF',      // 'OFF' | 'Y' | 'DELTA'
+      timerVal: 4.0,
+      runInterval: null
+    };
+
+    let audioCtx = null;
+    function playTone(freq, dur, type = 'sine') {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 3. SVG RENDERING
+    // =========================================================
+    const svgEl = document.getElementById('wiring-svg');
+    const layerStandard = document.getElementById('layer-standard-wires');
+    const layerCompleted = document.getElementById('layer-completed-wires');
+    const layerHint = document.getElementById('layer-hint-wire');
+    const layerDrag = document.getElementById('layer-drag-preview');
+    const layerComps = document.getElementById('layer-components');
+    const layerTerms = document.getElementById('layer-terminals');
+
+    function svgCreate(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function ptsToStr(pts) {
+      return pts.map(p => p.join(',')).join(' ');
+    }
+
+    function renderComponents() {
+      layerComps.innerHTML = '';
+
+      // Realistic gray PVC slotted wire ducts (配線槽) matching 照片.jpg (drawn behind wires/components)
+      const ducts = [
+        { x: 66, y: 158, w: 220, h: 24, labels: [[105, 'CT1'], [245, 'CT3']] },
+        { x: 66, y: 472, w: 785, h: 24, labels: [[175, '52C'], [455, '42C'], [740, '6C']] }
+      ];
+      ducts.forEach(d => {
+        layerComps.appendChild(svgCreate('rect', {
+          x: d.x, y: d.y, width: d.w, height: d.h, rx: 3,
+          fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 1.2, opacity: '0.65'
+        }));
+        d.labels.forEach(([lx, txt]) => {
+          layerComps.appendChild(svgCreate('rect', {
+            x: lx - 20, y: d.y + 4, width: 40, height: 16, rx: 2,
+            fill: '#f8fafc', stroke: '#94a3b8', 'stroke-width': 0.8
+          }));
+          const t = svgCreate('text', {
+            x: lx, y: d.y + 15.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#334155'
+          });
+          t.textContent = txt;
+          layerComps.appendChild(t);
+        });
+      });
+
+      // Draw incoming R, S, T power lines at top of NFB (from TB1)
+      const topXs = [105, 175, 245];
+      const topPhases = ['R', 'S', 'T'];
+      topXs.forEach((tx, idx) => {
+        layerComps.appendChild(svgCreate('line', {
+          x1: tx, y1: 4, x2: tx, y2: 30,
+          stroke: PHASE_COLORS[topPhases[idx]].stroke, 'stroke-width': 4.5
+        }));
+      });
+
+      COMPONENTS.forEach(c => {
+        const g = svgCreate('g');
+        if (c.isGround) {
+          // Brass copper grounding bar (銅排) matching 照片.jpg
+          g.appendChild(svgCreate('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 5,
+            fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 2.2
+          }));
+          g.appendChild(svgCreate('rect', {
+            x: c.x + 5, y: c.y + 5, width: c.w - 10, height: 10, rx: 2,
+            fill: '#f59e0b', opacity: '0.35'
+          }));
+          const cx = c.x + c.w / 2;
+          const cy = c.termPos === 'bot' ? c.y + 24 : c.y + 44;
+          const ty = c.termPos === 'bot' ? c.y + 48 : c.y + 74;
+          g.appendChild(svgCreate('line', { x1: cx, y1: cy - 10, x2: cx, y2: cy, stroke: '#15803d', 'stroke-width': 2.2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 10, y1: cy, x2: cx + 10, y2: cy, stroke: '#15803d', 'stroke-width': 2.2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 6, y1: cy + 5, x2: cx + 6, y2: cy + 5, stroke: '#15803d', 'stroke-width': 2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 2.5, y1: cy + 10, x2: cx + 2.5, y2: cy + 10, stroke: '#15803d', 'stroke-width': 2 }));
+          const gt = svgCreate('text', {
+            x: cx, y: ty, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#166534'
+          });
+          gt.textContent = c.sub;
+          g.appendChild(gt);
+        } else if (c.isCT) {
+          // Yellow toroidal ring CT (黃色環形比流器) matching 照片.jpg
+          const cx = c.x + c.w / 2;
+          const cy = c.y + c.h / 2;
+          g.appendChild(svgCreate('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 14,
+            fill: '#facc15', stroke: '#a16207', 'stroke-width': 2.4
+          }));
+          g.appendChild(svgCreate('rect', {
+            x: cx - 10, y: cy - 8, width: 20, height: 16, rx: 4,
+            fill: '#334155', stroke: '#ca8a04', 'stroke-width': 1.4
+          }));
+          const txt = svgCreate('text', {
+            x: cx, y: cy + 3.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '800', fill: '#713f12'
+          });
+          txt.textContent = c.title;
+          g.appendChild(txt);
+        } else if (c.id === 'NFB') {
+          // Realistic NFB MCCB: light-grey casing, blue sticker, center toggle switch
+          g.appendChild(svgCreate('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#f8fafc', stroke: '#334155', 'stroke-width': 2.5
+          }));
+          // Blue NFB nameplate
+          g.appendChild(svgCreate('rect', {
+            x: c.x + 12, y: c.y + 30, width: c.w - 24, height: 50, rx: 4,
+            fill: '#dbeafe', stroke: '#3b82f6', 'stroke-width': 1.5
+          }));
+          // Center toggle switch
+          g.appendChild(svgCreate('rect', {
+            x: c.x + c.w / 2 - 14, y: c.y + 38, width: 28, height: 34, rx: 4,
+            fill: '#1e293b'
+          }));
+          g.appendChild(svgCreate('rect', {
+            x: c.x + c.w / 2 - 9, y: c.y + 42, width: 18, height: 14, rx: 2,
+            fill: '#16a34a'
+          }));
+          const bt = svgCreate('text', {
+            x: c.x + 44, y: c.y + 53, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '800', fill: '#1e3a8a'
+          });
+          bt.textContent = 'NFB';
+          g.appendChild(bt);
+          const st = svgCreate('text', {
+            x: c.x + c.w - 44, y: c.y + 53, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#1e40af'
+          });
+          st.textContent = '無熔絲開關';
+          g.appendChild(st);
+          const colW = c.w / 3;
+
+        } else if (c.id === '51C' || c.id.startsWith('TB_')) {
+          // Black molded body (51C thermal overload / TB barrier terminal block) matching 照片.jpg
+          g.appendChild(svgCreate('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#1e293b', stroke: '#64748b', 'stroke-width': 2.5
+          }));
+          const cellH = 26, colW = c.w / 3;
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + 2, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          if (!c.id.startsWith('TB_')) {
+            g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + c.h - cellH, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          } else {
+            g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + c.h - cellH, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f1f5f9' }));
+          }
+          for (let i = 1; i < 3; i++) {
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y, x2: c.x + colW * i, y2: c.y + cellH, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y + c.h - cellH, x2: c.x + colW * i, y2: c.y + c.h, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+          }
+
+          const bt = svgCreate('text', {
+            x: c.x + c.w / 2, y: c.y + c.h / 2 + 2, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '800', fill: '#f8fafc'
+          });
+          bt.textContent = `${c.title} · ${c.sub}`;
+          g.appendChild(bt);
+
+
+        } else {
+          // Magnetic Contactors 52C, 42C, 6C: Black body + white center arc-chute window + black plunger square (照片.jpg)
+          g.appendChild(svgCreate('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#1e293b', stroke: '#64748b', 'stroke-width': 2.5
+          }));
+          const cellH = 26, colW = c.w / 3;
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + 2, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + c.h - cellH, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          for (let i = 1; i < 3; i++) {
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y, x2: c.x + colW * i, y2: c.y + cellH, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y + c.h - cellH, x2: c.x + colW * i, y2: c.y + c.h, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+          }
+
+          // White center nameplate/window with black plunger square
+          g.appendChild(svgCreate('rect', {
+            x: c.x + 22, y: c.y + 34, width: c.w - 44, height: 52, rx: 4,
+            fill: '#f1f5f9', stroke: '#475569', 'stroke-width': 1.2
+          }));
+          g.appendChild(svgCreate('rect', {
+            x: c.x + c.w / 2 - 12, y: c.y + 42, width: 24, height: 22, rx: 2,
+            fill: '#0f172a'
+          }));
+          const bt = svgCreate('text', {
+            x: c.x + c.w / 2, y: c.y + 57, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': '800', fill: '#ffffff'
+          });
+          bt.textContent = c.title;
+          g.appendChild(bt);
+          const st = svgCreate('text', {
+            x: c.x + c.w / 2, y: c.y + 79, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#334155'
+          });
+          st.textContent = c.sub;
+          g.appendChild(st);
+        }
+        layerComps.appendChild(g);
+      });
+
+      // Standard completed wiring reference diagram (hidden by default; shown via "標準佈線" button)
+      layerStandard.innerHTML = '';
+      WIRES.forEach(w => {
+        layerStandard.appendChild(svgCreate('polyline', {
+          points: ptsToStr(w.pts), fill: 'none',
+          stroke: PHASE_COLORS[w.phase].stroke, 'stroke-width': 4,
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          opacity: '0.88'
+        }));
+        const mid = w.pts[Math.floor(w.pts.length / 2)];
+        const lbl = svgCreate('text', {
+          x: mid[0] + 6, y: mid[1] - 5,
+          'font-size': 10, 'font-weight': '700', fill: PHASE_COLORS[w.phase].stroke
+        });
+        lbl.textContent = w.len;
+        layerStandard.appendChild(lbl);
+      });
+    }
+
+    function getTerminalWireCount(tId) {
+      return state.userWires.filter(u => u.a === tId || u.b === tId).length;
+    }
+
+    function isSameEquipotentialNode(a, b) {
+      return TERMINALS[a] && TERMINALS[b] && TERMINALS[a].nodeId === TERMINALS[b].nodeId;
+    }
+
+    function getNodeExpectedPracticeColor(phase) {
+      const wiresForPhase = state.userWires.filter(u =>
+        isSameEquipotentialNode(u.a, u.b) && TERMINALS[u.a].phase === phase
+      );
+      if (wiresForPhase.length === 0) return NODE_TO_PRACTICE[phase];
+      const counts = {};
+      wiresForPhase.forEach(u => { counts[u.practiceColor] = (counts[u.practiceColor] || 0) + 1; });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+    }
+
+    function isUserWireCorrect(u) {
+      if (!isSameEquipotentialNode(u.a, u.b)) return false;
+      if (getTerminalWireCount(u.a) > 2 || getTerminalWireCount(u.b) > 2) return false;
+      if (!state.autoColor) return true;
+      const phase = TERMINALS[u.a].phase;
+      const expectedPractice = getNodeExpectedPracticeColor(phase);
+      const otherPhaseUsingSame = ['R', 'S', 'T', 'G'].some(p => {
+        if (p === phase) return false;
+        const hasOther = state.userWires.some(x =>
+          isSameEquipotentialNode(x.a, x.b) && TERMINALS[x.a].phase === p
+        );
+        return hasOther && getNodeExpectedPracticeColor(p) === expectedPractice;
+      });
+      return u.practiceColor === expectedPractice && !otherPhaseUsingSame;
+    }
+
+    function areAllNodesFullyConnected() {
+      const nodeGroups = {};
+      Object.entries(TERMINALS).forEach(([id, t]) => {
+        if (!nodeGroups[t.nodeId]) nodeGroups[t.nodeId] = [];
+        nodeGroups[t.nodeId].push(id);
+      });
+      for (const [nodeId, members] of Object.entries(nodeGroups)) {
+        const adj = {};
+        members.forEach(m => { adj[m] = []; });
+        const validEdges = state.userWires.filter(u =>
+          isUserWireCorrect(u) && TERMINALS[u.a].nodeId === nodeId
+        );
+        // Spanning tree requires exactly members.length - 1 non-redundant edges
+        if (validEdges.length !== members.length - 1) return false;
+        validEdges.forEach(e => {
+          adj[e.a].push(e.b);
+          adj[e.b].push(e.a);
+        });
+        // BFS connectivity check
+        const visited = new Set([members[0]]);
+        const q = [members[0]];
+        while (q.length) {
+          const cur = q.shift();
+          for (const nxt of adj[cur]) {
+            if (!visited.has(nxt)) {
+              visited.add(nxt);
+              q.push(nxt);
+            }
+          }
+        }
+        if (visited.size !== members.length) return false;
+      }
+      return true;
+    }
+
+    function getCompletedValidIds() {
+      return state.userWires
+        .filter(u => u.matchedWireId && isUserWireCorrect(u))
+        .map(u => u.matchedWireId);
+    }
+
+    function isTopTerm(tId) {
+      return tId.endsWith('_IN') || tId.startsWith('TB_') || tId === 'G_DST';
+    }
+
+    function routeCustomWire(a, b) {
+      const t1 = TERMINALS[a], t2 = TERMINALS[b];
+      const slot = (state.userWires.length % 7) - 3;
+      const dx = slot * 4;
+      const dy = slot * 5;
+      const y1 = (isTopTerm(a) ? t1.y - 26 : t1.y + 26) + dy;
+      const y2 = (isTopTerm(b) ? t2.y - 26 : t2.y + 26) + dy;
+      if (Math.abs(y1 - y2) < 8) {
+        return [[t1.x, t1.y], [t1.x + dx, y1], [t2.x + dx, y1], [t2.x, t2.y]];
+      }
+      const gutters = [52, 312, 596, 874];
+      const avgX = (t1.x + t2.x) / 2;
+      let midX = gutters[0], bestD = Infinity;
+      gutters.forEach(gx => {
+        const d = Math.abs(gx - avgX);
+        if (d < bestD) { bestD = d; midX = gx; }
+      });
+      midX += dx;
+      return [[t1.x, t1.y], [t1.x + dx, y1], [midX, y1], [midX, y2], [t2.x + dx, y2], [t2.x, t2.y]];
+    }
+
+    function isWireEnergized(w) {
+      if (!state.nfbOn) return false;
+      if (state.runStage === 'OFF') {
+        return ['W01','W02','W03','W04','W05','W06','W10','W11','W12'].includes(w.id);
+      }
+      if (state.runStage === 'Y') {
+        return ['W01','W02','W03','W04','W05','W06','W16','W17','W18','W07','W08','W09','W13','W14','W15'].includes(w.id);
+      }
+      if (state.runStage === 'DELTA') {
+        return ['W01','W02','W03','W04','W05','W06','W10','W11','W12','W16','W17','W18','W19','W20','W21'].includes(w.id);
+      }
+      return false;
+    }
+
+    function renderWires() {
+      layerCompleted.innerHTML = '';
+      const validIds = getCompletedValidIds();
+      state.userWires.forEach(u => {
+        const refW = u.matchedWireId ? WIRES.find(item => item.id === u.matchedWireId) : null;
+        const isCorrect = isUserWireCorrect(u);
+        const energized = isCorrect && TERMINALS[u.a].phase !== 'G' && (refW ? isWireEnergized(refW) : (state.nfbOn && state.runStage !== 'OFF'));
+        const wirePhase = TERMINALS[u.a].phase;
+        const wireStroke = u.isErrorHighlighted
+          ? '#e11d48'
+          : (state.allCorrect && isCorrect
+              ? PHASE_COLORS[wirePhase].stroke
+              : PRACTICE_COLORS[u.practiceColor].stroke);
+
+        if (u.isErrorHighlighted) {
+          layerCompleted.appendChild(svgCreate('polyline', {
+            points: ptsToStr(u.pts), fill: 'none',
+            stroke: '#facc15',
+            'stroke-width': 12,
+            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+            class: 'wire-error-halo'
+          }));
+        }
+
+        const poly = svgCreate('polyline', {
+          points: ptsToStr(u.pts), fill: 'none',
+          stroke: wireStroke,
+          'stroke-width': u.isErrorHighlighted ? 5.5 : (energized ? 5.5 : 4.2),
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          class: energized ? 'wire-path wire-energized' : 'wire-path'
+        });
+        layerCompleted.appendChild(poly);
+
+        if (state.eraseMode) {
+          const hitWire = svgCreate('polyline', {
+            points: ptsToStr(u.pts), fill: 'none',
+            stroke: 'transparent', 'stroke-width': 22,
+            style: 'cursor: pointer;'
+          });
+          hitWire.addEventListener('click', ev => {
+            ev.stopPropagation();
+            state.userWires = state.userWires.filter(item => item.uid !== u.uid);
+            state.judged = false;
+            state.allCorrect = false;
+            playTone(420, 0.08);
+            setFeedback(`✂️ 已刪除連線：${TERMINALS[u.a].label} ↔ ${TERMINALS[u.b].label}`, 'info');
+            updateUI();
+          });
+          layerCompleted.appendChild(hitWire);
+        }
+
+        if (state.allCorrect && refW && isCorrect) {
+          const mid = u.pts[Math.floor(u.pts.length / 2)];
+          const lbl = svgCreate('text', {
+            x: mid[0] + 6, y: mid[1] - 5,
+            'font-size': 10, 'font-weight': '700', fill: wireStroke
+          });
+          lbl.textContent = refW.len;
+          layerCompleted.appendChild(lbl);
+        }
+      });
+
+      // Hint wire
+      layerHint.innerHTML = '';
+      if (state.hintWireId && !validIds.includes(state.hintWireId)) {
+        const hw = WIRES.find(item => item.id === state.hintWireId);
+        if (hw) {
+          layerHint.appendChild(svgCreate('polyline', {
+            points: ptsToStr(hw.pts), fill: 'none',
+            stroke: '#f59e0b', 'stroke-width': 6,
+            'stroke-dasharray': '8 6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+          }));
+        }
+      }
+    }
+
+    function getTerminalPendingCount(tId) {
+      const validIds = getCompletedValidIds();
+      return WIRES.filter(w => !validIds.includes(w.id) && (w.a === tId || w.b === tId)).length;
+    }
+
+    function renderTerminals() {
+      layerTerms.innerHTML = '';
+      Object.entries(TERMINALS).forEach(([tId, t]) => {
+        const pending = getTerminalPendingCount(tId);
+        const isSelected = state.selectedTerminal === tId;
+        const isHintTarget = state.hintWireId && (() => {
+          const hw = WIRES.find(w => w.id === state.hintWireId);
+          return hw && (hw.a === tId || hw.b === tId);
+        })();
+
+        const g = svgCreate('g', { class: 'terminal-group', 'data-tid': tId });
+
+        const padR = 15;
+        const hitR = 32;
+        const crossArm = 7.5;
+
+        if (isSelected || isHintTarget) {
+          g.appendChild(svgCreate('circle', {
+            cx: t.x, cy: t.y, r: padR + 5,
+            fill: 'none', stroke: isSelected ? '#2563eb' : '#f59e0b',
+            'stroke-width': 2.5, class: 'pulse-ring'
+          }));
+        }
+
+        const hasAnyWire = state.userWires.some(u => u.a === tId || u.b === tId);
+        const nodeColor = PHASE_COLORS[t.phase].stroke;
+        const fillCol = state.allCorrect
+          ? (pending === 0 ? nodeColor : '#ffffff')
+          : (hasAnyWire ? '#cbd5e1' : '#ffffff');
+        const strokeCol = isSelected
+          ? '#2563eb'
+          : (isHintTarget ? '#f59e0b' : (state.allCorrect ? (t.phase === 'S' ? '#475569' : nodeColor) : '#475569'));
+        const crossCol = state.allCorrect
+          ? (t.phase === 'S' ? '#1e293b' : (pending === 0 ? '#ffffff' : nodeColor))
+          : '#334155';
+
+        g.appendChild(svgCreate('circle', {
+          cx: t.x, cy: t.y, r: padR,
+          fill: fillCol, stroke: strokeCol, 'stroke-width': isSelected ? 3.5 : 2.5,
+          class: 'terminal-pad'
+        }));
+
+        // Phillips screw cross (+) mark inside terminal
+        g.appendChild(svgCreate('line', {
+          x1: t.x - crossArm, y1: t.y, x2: t.x + crossArm, y2: t.y,
+          stroke: crossCol, 'stroke-width': 2.4, 'stroke-linecap': 'round',
+          'pointer-events': 'none'
+        }));
+        g.appendChild(svgCreate('line', {
+          x1: t.x, y1: t.y - crossArm, x2: t.x, y2: t.y + crossArm,
+          stroke: crossCol, 'stroke-width': 2.4, 'stroke-linecap': 'round',
+          'pointer-events': 'none'
+        }));
+
+        // Invisible touch target for mobile phones
+        const hit = svgCreate('circle', {
+          cx: t.x, cy: t.y, r: hitR, fill: 'transparent',
+          class: 'terminal-hit', 'data-tid': tId
+        });
+        g.appendChild(hit);
+        layerTerms.appendChild(g);
+      });
+    }
+
+    // =========================================================
+    // 4. INTERACTION: Tap-to-Connect & Drag-to-Connect
+    // =========================================================
+    function setFeedback(msg, tone = 'info') {
+      const bar = document.getElementById('feedback-bar');
+      const txt = document.getElementById('feedback-text');
+      txt.textContent = msg;
+      bar.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border flex items-center justify-between gap-2 ';
+      if (tone === 'ok') bar.className += 'bg-emerald-950/70 border-emerald-700 text-emerald-200';
+      else if (tone === 'err') bar.className += 'bg-rose-950/70 border-rose-700 text-rose-200';
+      else if (tone === 'warn') bar.className += 'bg-amber-950/70 border-amber-700 text-amber-200';
+      else bar.className += 'bg-slate-900 border-slate-800 text-slate-200';
+    }
+
+    function attemptConnect(t1, t2) {
+      if (t1 === t2) return;
+      const dup = state.userWires.find(u =>
+        (u.a === t1 && u.b === t2) || (u.a === t2 && u.b === t1)
+      );
+      if (dup) {
+        setFeedback(`ℹ️ ${TERMINALS[t1].label} 與 ${TERMINALS[t2].label} 之間已經有連線了。`, 'info');
+        return;
+      }
+      if (getTerminalWireCount(t1) >= 2) {
+        playTone(220, 0.12, 'triangle');
+        setFeedback(`⚠️ 配線原則：1 個端子最多接 2 條線（${TERMINALS[t1].label} 已接滿 2 條）！`, 'warn');
+        return;
+      }
+      if (getTerminalWireCount(t2) >= 2) {
+        playTone(220, 0.12, 'triangle');
+        setFeedback(`⚠️ 配線原則：1 個端子最多接 2 條線（${TERMINALS[t2].label} 已接滿 2 條）！`, 'warn');
+        return;
+      }
+
+      const match = WIRES.find(w =>
+        (w.a === t1 && w.b === t2) || (w.a === t2 && w.b === t1)
+      );
+      const chosenPractice = state.autoColor ? NODE_TO_PRACTICE[TERMINALS[t1].phase] : state.selectedColor;
+      const pts = match ? match.pts : routeCustomWire(t1, t2);
+
+      state.userWires.push({
+        uid: 'U_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        a: t1,
+        b: t2,
+        practiceColor: chosenPractice,
+        matchedWireId: match ? match.id : null,
+        pts,
+        isErrorHighlighted: false
+      });
+
+      state.judged = false;
+      state.allCorrect = false;
+      if (match && state.hintWireId === match.id) state.hintWireId = null;
+      playTone(540, 0.08, 'sine');
+      setFeedback(`🔗 已連接：${TERMINALS[t1].label} ↔ ${TERMINALS[t2].label}（目前共 ${state.userWires.length} 條線，完成後請按「完成線路判斷」）`, 'info');
+      updateUI();
+    }
+
+    function getSvgPoint(clientX, clientY) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      return pt.matrixTransform(svgEl.getScreenCTM().inverse());
+    }
+
+    function findClosestTerminal(svgPt, maxDist = 28) {
+      let bestId = null, bestD = maxDist;
+      for (const [id, t] of Object.entries(TERMINALS)) {
+        const d = Math.hypot(t.x - svgPt.x, t.y - svgPt.y);
+        if (d < bestD) { bestD = d; bestId = id; }
+      }
+      return bestId;
+    }
+
+    let pointerDownPt = null;
+    let isDragging = false;
+
+    svgEl.addEventListener('pointerdown', e => {
+      const target = e.target.closest('.terminal-hit');
+      if (!target) {
+        state.selectedTerminal = null;
+        updateSelectedLabel();
+        renderTerminals();
+        return;
+      }
+      const tid = target.getAttribute('data-tid');
+      pointerDownPt = { x: e.clientX, y: e.clientY };
+      state.dragStartId = tid;
+      isDragging = false;
+      svgEl.setPointerCapture(e.pointerId);
+    });
+
+    svgEl.addEventListener('pointermove', e => {
+      if (!state.dragStartId || !pointerDownPt) return;
+      const dist = Math.hypot(e.clientX - pointerDownPt.x, e.clientY - pointerDownPt.y);
+      if (dist > 8) isDragging = true;
+      if (!isDragging) return;
+
+      const startT = TERMINALS[state.dragStartId];
+      const pt = getSvgPoint(e.clientX, e.clientY);
+      const col = state.autoColor ? PRACTICE_COLORS[NODE_TO_PRACTICE[startT.phase]].stroke : PRACTICE_COLORS[state.selectedColor].stroke;
+      layerDrag.innerHTML = '';
+      layerDrag.appendChild(svgCreate('line', {
+        x1: startT.x, y1: startT.y, x2: pt.x, y2: pt.y,
+        stroke: col, 'stroke-width': 4, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round'
+      }));
+    });
+
+    svgEl.addEventListener('pointerup', e => {
+      layerDrag.innerHTML = '';
+      if (!state.dragStartId) return;
+      const startId = state.dragStartId;
+      state.dragStartId = null;
+
+      if (isDragging) {
+        const pt = getSvgPoint(e.clientX, e.clientY);
+        const endId = findClosestTerminal(pt, 32);
+        if (endId && endId !== startId) {
+          state.selectedTerminal = null;
+          attemptConnect(startId, endId);
+        }
+      } else {
+        // Tap mode
+        if (!state.selectedTerminal) {
+          state.selectedTerminal = startId;
+          playTone(440, 0.06);
+          setFeedback(`已選取 ${TERMINALS[startId].label}，請再點選目標端點完成連線。`);
+        } else if (state.selectedTerminal === startId) {
+          state.selectedTerminal = null;
+        } else {
+          const prev = state.selectedTerminal;
+          state.selectedTerminal = null;
+          attemptConnect(prev, startId);
+        }
+      }
+      isDragging = false;
+      updateSelectedLabel();
+      renderTerminals();
+    });
+
+    // =========================================================
+    // 5. UI UPDATES & CONTROLS
+    // =========================================================
+    function updateSelectedLabel() {
+      const el = document.getElementById('selected-node-label');
+      el.textContent = state.selectedTerminal ? `已選：${TERMINALS[state.selectedTerminal].label}` : '未選取端點';
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById('wire-checklist');
+      box.innerHTML = '';
+      const validIds = getCompletedValidIds();
+      WIRES.forEach(w => {
+        const done = validIds.includes(w.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left px-2.5 py-1.5 rounded-lg border flex items-center justify-between gap-2 transition ${
+          done
+            ? 'bg-emerald-950/40 border-emerald-800/60 text-emerald-300'
+            : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-600'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${done ? '✅' : '⬜'} <b>[${w.len === 'G' ? '接地' : w.len + '號'}]</b> ${w.title}</span>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${state.allCorrect ? PHASE_COLORS[w.phase].stroke : '#64748b'}"></span>
+        `;
+        btn.addEventListener('click', () => {
+          if (!done) {
+            state.hintWireId = w.id;
+            renderWires();
+            renderTerminals();
+            setFeedback(`💡 提示：${w.title}（${w.len}號線，${PHASE_COLORS[w.phase].label}）`, 'warn');
+          }
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function updateCounters() {
+      const validIds = getCompletedValidIds();
+      document.getElementById('progress-badge').textContent = `${state.userWires.length} / ${WIRES.length}`;
+      const c1 = WIRES.filter(w => w.len === 1 && validIds.includes(w.id)).length;
+      const c2 = WIRES.filter(w => w.len === 2 && validIds.includes(w.id)).length;
+      const c3 = WIRES.filter(w => w.len === 3 && validIds.includes(w.id)).length;
+      document.getElementById('cnt-len1').textContent = `${c1} / 9 條`;
+      document.getElementById('cnt-len2').textContent = `${c2} / 6 條`;
+      const cG = WIRES.filter(w => w.len === 'G' && validIds.includes(w.id)).length;
+      document.getElementById('cnt-len3').textContent = `${c3} / 6 條`;
+      document.getElementById('cnt-lenG').textContent = `${cG} / 1 條`;
+    }
+
+    function updateUI() {
+      renderWires();
+      renderTerminals();
+      renderChecklist();
+      updateCounters();
+      updateSelectedLabel();
+      updateRunIndicators();
+    }
+
+    // Color buttons
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedColor = btn.getAttribute('data-color');
+        document.getElementById('chk-autocolor').checked = false;
+        state.autoColor = false;
+        document.querySelectorAll('.color-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-orange-400', 'border-purple-400', 'border-cyan-400', 'border-pink-400', 'border-white', 'ring-2', 'ring-white/30');
+          b.classList.add('border', 'border-slate-700');
+        });
+        btn.classList.add('border-2', 'ring-2', 'ring-white/30');
+      });
+    });
+
+    document.getElementById('chk-autocolor').addEventListener('change', e => {
+      state.autoColor = e.target.checked;
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('btn-sound').textContent = state.soundOn ? '🔊 音效' : '🔇 靜音';
+    });
+
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      const validIds = getCompletedValidIds();
+      const next = WIRES.find(w => !validIds.includes(w.id));
+      if (!next) {
+        setFeedback('🎉 全部 21 條線都已完成！', 'ok');
+        return;
+      }
+      state.hintWireId = next.id;
+      playTone(520, 0.1);
+      setFeedback(`💡 下一步建議：${next.title}（${next.len}號線 · ${PHASE_COLORS[next.phase].label}）`, 'warn');
+      updateUI();
+    });
+
+    document.getElementById('btn-undo').addEventListener('click', () => {
+      if (state.userWires.length === 0) return;
+      const removed = state.userWires.pop();
+      state.judged = false;
+      state.allCorrect = false;
+      state.runStage = 'OFF';
+      state.nfbOn = false;
+      clearInterval(state.runInterval);
+      setFeedback(`↩️ 已復原：${TERMINALS[removed.a].label} ↔ ${TERMINALS[removed.b].label}`);
+      updateUI();
+    });
+
+    document.getElementById('btn-judge').addEventListener('click', () => {
+      state.judged = true;
+      let errCount = 0;
+      state.userWires.forEach(u => {
+        const ok = isUserWireCorrect(u);
+        u.isErrorHighlighted = !ok;
+        if (!ok) errCount++;
+      });
+      const validCorrectWires = state.userWires.filter(u => isUserWireCorrect(u)).length;
+      const missingCount = Math.max(0, WIRES.length - validCorrectWires);
+      if (errCount === 0 && areAllNodesFullyConnected()) {
+        state.allCorrect = true;
+        playTone(880, 0.25, 'sine');
+        setFeedback('🎉 完成線路判斷：全部 22 條主線路完全正確！已轉為標準配色（R紅 / S白 / T藍 / G綠），可進行靜態測試與 Y-Δ 運轉！', 'ok');
+      } else {
+        state.allCorrect = false;
+        playTone(220, 0.2, 'sawtooth');
+        setFeedback(`⚠️ 線路判斷結果：發現 ${errCount} 條錯誤連線（已黃紅閃爍警示）、尚缺 ${missingCount} 條線未接。請點「刪除錯誤」後繼續配線！`, 'err');
+      }
+      updateUI();
+    });
+
+    document.getElementById('btn-del-err').addEventListener('click', () => {
+      const before = state.userWires.length;
+      state.userWires = state.userWires.filter(u => isUserWireCorrect(u));
+      state.judged = false;
+      state.allCorrect = false;
+      const removedCount = before - state.userWires.length;
+      if (removedCount > 0) {
+        playTone(500, 0.12);
+        setFeedback(`🧹 已刪除 ${removedCount} 條錯誤連線，請直接繼續配線補足剩餘線路！`, 'warn');
+      } else {
+        setFeedback('✨ 目前畫面上沒有錯誤的連線，可直接繼續配線！', 'ok');
+      }
+      updateUI();
+    });
+
+    document.getElementById('btn-solve').addEventListener('click', () => {
+      state.judged = true;
+      state.allCorrect = true;
+      state.userWires = WIRES.map(w => ({
+        uid: w.id, a: w.a, b: w.b, practiceColor: NODE_TO_PRACTICE[w.phase], matchedWireId: w.id, pts: w.pts, isErrorHighlighted: false
+      }));
+      state.hintWireId = null;
+      state.selectedTerminal = null;
+      playTone(780, 0.2);
+      setFeedback('✅ 已完成全部 22 條主線路示範配線（含綠色設備接地線）！所有導線均繞行元件外圍槽道且同節點同色。', 'ok');
+      updateUI();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.judged = false;
+      state.allCorrect = false;
+      state.userWires = [];
+      state.hintWireId = null;
+      state.selectedTerminal = null;
+      state.staticTested = false;
+      state.nfbOn = false;
+      state.runStage = 'OFF';
+      clearInterval(state.runInterval);
+      setFeedback('🗑️ 已清除所有配線，請重新開始連連看練習。');
+      updateUI();
+    });
+
+    document.getElementById('btn-std-wiring').addEventListener('click', () => {
+      state.judged = true;
+      state.allCorrect = true;
+      state.userWires = WIRES.map(w => ({
+        uid: w.id, a: w.a, b: w.b, practiceColor: NODE_TO_PRACTICE[w.phase], matchedWireId: w.id, pts: w.pts, isErrorHighlighted: false
+      }));
+      state.hintWireId = null;
+      state.selectedTerminal = null;
+      layerStandard.classList.add('hidden');
+      playTone(780, 0.2);
+      setFeedback('📐 已依標準佈線完成全部 22 條主線路（含綠色接地線），可直接切換至「靜態測試與 Y-Δ 運轉」進行測試！', 'ok');
+      updateUI();
+    });
+
+    document.getElementById('btn-rewire').addEventListener('click', () => {
+      document.getElementById('btn-reset').click();
+      setFeedback('🔄 已重置盤面為空白狀態，請重新開始連連看配線！', 'info');
+    });
+
+    document.getElementById('btn-erase-mode').addEventListener('click', () => {
+      state.eraseMode = !state.eraseMode;
+      const btn = document.getElementById('btn-erase-mode');
+      if (state.eraseMode) {
+        btn.className = 'px-2 py-0.5 rounded bg-rose-600 text-white font-semibold border border-rose-700 shadow-sm';
+        btn.textContent = '✂️ 點線刪除: 開';
+        setFeedback('✂️ 已開啟「點線刪除模式」：點擊畫面上任一條已接導線即可單條移除。', 'warn');
+      } else {
+        btn.className = 'px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold border border-slate-300';
+        btn.textContent = '✂️ 點線刪除: 關';
+        setFeedback('已關閉點線刪除模式，可繼續點選端點連線。', 'info');
+      }
+      renderWires();
+    });
+
+    // Mobile dock bindings
+    document.querySelectorAll('.mob-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const col = btn.getAttribute('data-mob-color');
+        const desktopBtn = document.querySelector(`.color-btn[data-color="${col}"]`);
+        if (desktopBtn) desktopBtn.click();
+        document.querySelectorAll('.mob-color-btn').forEach(b => b.classList.remove('border-2', 'border-white', 'ring-2', 'ring-white/40'));
+        btn.classList.add('border-2', 'border-white', 'ring-2', 'ring-white/40');
+      });
+    });
+    document.getElementById('mob-btn-undo').addEventListener('click', () => document.getElementById('btn-undo').click());
+    document.getElementById('mob-btn-del-err').addEventListener('click', () => document.getElementById('btn-del-err').click());
+    document.getElementById('mob-btn-judge').addEventListener('click', () => document.getElementById('btn-judge').click());
+
+    // Desktop keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        state.selectedTerminal = null;
+        updateSelectedLabel();
+        renderTerminals();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        document.getElementById('btn-undo').click();
+      }
+    });
+
+
+
+    document.getElementById('btn-toggle-list').addEventListener('click', () => {
+      document.getElementById('wire-checklist').classList.toggle('hidden');
+    });
+
+    // =========================================================
+    // 6. TABS & Y-DELTA SIMULATION
+    // =========================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const ws = document.getElementById('panel-workspace');
+      const an = document.getElementById('panel-analysis');
+      const cSim = document.getElementById('controls-sim');
+      const cRun = document.getElementById('controls-run');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0';
+      });
+      document.getElementById(`tab-${tab}`).className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm shrink-0';
+
+      if (tab === 'analysis') {
+        ws.classList.add('hidden');
+        an.classList.remove('hidden');
+      } else {
+        ws.classList.remove('hidden');
+        an.classList.add('hidden');
+        if (tab === 'sim') {
+          cSim.classList.remove('hidden');
+          cRun.classList.add('hidden');
+        } else {
+          cSim.classList.add('hidden');
+          cRun.classList.remove('hidden');
+        }
+      }
+    }
+
+    document.getElementById('tab-sim').addEventListener('click', () => switchTab('sim'));
+    document.getElementById('tab-run').addEventListener('click', () => switchTab('run'));
+    document.getElementById('tab-analysis').addEventListener('click', () => switchTab('analysis'));
+
+    function updateRunIndicators() {
+      const setDot = (id, on, colorClass, bgHex, glowHex) => {
+        const dot = document.querySelector(`#${id} .dot`);
+        if (!dot) return;
+        dot.className = `dot w-2.5 h-2.5 rounded-full ${on ? colorClass : 'bg-slate-700'}`;
+        dot.style.backgroundColor = on ? bgHex : '#334155';
+        dot.style.boxShadow = on ? `0 0 8px 1px ${glowHex}` : 'none';
+      };
+      setDot('ind-52c', state.runStage === 'Y' || state.runStage === 'DELTA', 'bg-amber-400 shadow-[0_0_8px_#fbbf24]', '#fbbf24', 'rgba(251,191,36,0.9)');
+      setDot('ind-6c', state.runStage === 'Y', 'bg-emerald-400 shadow-[0_0_8px_#34d399]', '#34d399', 'rgba(52,211,153,0.9)');
+      setDot('ind-42c', state.runStage === 'DELTA', 'bg-rose-500 shadow-[0_0_8px_#f43f5e]', '#f43f5e', 'rgba(244,63,94,0.9)');
+      document.getElementById('timer-val').textContent = `${state.timerVal.toFixed(1)}s`;
+      document.getElementById('btn-nfb').textContent = state.nfbOn ? '2. NFB: ON (已送電)' : '2. NFB: OFF';
+      document.getElementById('btn-nfb').className = `py-2.5 px-2.5 rounded-lg border text-xs font-semibold ${
+        state.nfbOn ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-slate-800 border-slate-700 text-slate-200'
+      }`;
+    }
+
+    document.getElementById('btn-static-test').addEventListener('click', () => {
+      const hasErr = state.userWires.some(u => !isUserWireCorrect(u));
+      if (hasErr || !areAllNodesFullyConnected()) {
+        playTone(200, 0.15, 'sawtooth');
+        document.getElementById('run-status-desc').textContent = hasErr
+          ? '⚠️ 偵測到錯誤接線或短路風險！請先回「連連看配線」按「完成線路判斷」並「刪除錯誤」。'
+          : '⚠️ 尚有主線路節點未接妥，無法通過靜態測試！';
+        return;
+      }
+      state.staticTested = true;
+      playTone(700, 0.15);
+      document.getElementById('run-status-desc').textContent = '✅ 靜態測試通過：L1–L2 電阻 > 100Ω，控制電路與主電路均無短路，相序 R-S-T 正相序確認，可推上 NFB 送電。';
+      setFeedback('✅ 靜態測試通過 (> 100Ω 無短路)，可開啟 NFB 並按下 ON 啟動！', 'ok');
+    });
+
+    document.getElementById('btn-nfb').addEventListener('click', () => {
+      const hasErr = state.userWires.some(u => !isUserWireCorrect(u));
+      if (hasErr || !areAllNodesFullyConnected()) {
+        setFeedback('⚠️ 請先完成 22 條正確主線路配線並通過「完成線路判斷」再送電！', 'warn');
+        return;
+      }
+      state.nfbOn = !state.nfbOn;
+      if (!state.nfbOn) {
+        clearInterval(state.runInterval);
+        state.runStage = 'OFF';
+        state.timerVal = 4.0;
+        document.getElementById('run-status-desc').textContent = 'NFB 已切離 OFF，主電源中斷。';
+      } else {
+        playTone(540, 0.1);
+        document.getElementById('run-status-desc').textContent = 'NFB 已送電 ON：曲軸箱加熱器指示燈 (GL) 亮，電源已待機至 52C 與 42C 上端。';
+      }
+      updateUI();
+    });
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      if (!state.nfbOn) {
+        setFeedback('⚠️ 請先將「2. NFB」切至 ON 送電！', 'warn');
+        return;
+      }
+      if (state.runStage === 'Y' || state.runStage === 'DELTA') {
+        return;
+      }
+      clearInterval(state.runInterval);
+      state.runStage = 'Y';
+      state.timerVal = 4.0;
+      playTone(620, 0.15);
+      document.getElementById('run-status-desc').textContent = '⚡ Y 啟動階段 (0~4秒)：52C 與 6C 激磁，6C 將 X-Y-Z 交叉短接成中性點，壓縮機降壓啟動中...';
+      updateUI();
+
+      state.runInterval = setInterval(() => {
+        state.timerVal = Math.max(0, state.timerVal - 0.5);
+        if (state.timerVal <= 0) {
+          clearInterval(state.runInterval);
+          state.runStage = 'DELTA';
+          playTone(820, 0.2);
+          document.getElementById('run-status-desc').textContent = '🔥 Δ 全壓運轉階段：2C1 計時完成，6C 跳脫、42C 激磁投入，U-X / V-Y / W-Z 跨接 220V 三相全壓運轉！';
+        }
+        updateUI();
+      }, 500);
+    });
+
+    document.getElementById('btn-stop').addEventListener('click', () => {
+      clearInterval(state.runInterval);
+      state.runStage = 'OFF';
+      state.timerVal = 4.0;
+      playTone(300, 0.12);
+      document.getElementById('run-status-desc').textContent = '⏹️ 已按 OFF 停止或保護接點跳脫：52C、42C、6C 全數釋放，壓縮機停止運轉。';
+      updateUI();
+    });
+
+    // Init
+    renderComponents();
+    updateUI();
+  
+
+function attachPanelCollapse(headerEl, bodyEl, defaultCollapsed = false) {
+  if (!headerEl || !bodyEl) return null;
+  if (headerEl.querySelector('.panel-collapse-btn')) return headerEl.querySelector('.panel-collapse-btn');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'panel-collapse-btn';
+  let collapsed = !!defaultCollapsed;
+
+  function applyState() {
+    bodyEl.style.display = collapsed ? 'none' : '';
+    btn.classList.toggle('is-collapsed', collapsed);
+    btn.textContent = collapsed ? '▸ 展開' : '▾ 收合';
+    btn.title = collapsed ? '展開此區塊' : '收合此區塊';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    collapsed = !collapsed;
+    applyState();
+  });
+
+  headerEl.appendChild(btn);
+  applyState();
+  return btn;
+}
+
+(function(){
+
+  document.querySelectorAll('#controls-sim > div').forEach((sec) => {
+    const labelDiv = sec.querySelector(':scope > div.text-xs.font-semibold');
+    const items = Array.from(sec.children).slice(1);
+    if (labelDiv && items.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col gap-2';
+      items.forEach(it => wrap.appendChild(it));
+      sec.appendChild(wrap);
+      labelDiv.classList.add('flex', 'items-center', 'justify-between', 'gap-2');
+      attachPanelCollapse(labelDiv, wrap, false);
+    }
+  });
+
+  const checklistContainer = document.getElementById('wire-checklist');
+  if (checklistContainer) {
+    const listCard = checklistContainer.parentElement;
+    const hdr = listCard ? listCard.firstElementChild : null;
+    if (hdr) {
+      const oldToggle = document.getElementById('btn-toggle-list');
+      if (oldToggle) oldToggle.remove();
+      hdr.classList.add('flex', 'items-center', 'justify-between', 'gap-2');
+      attachPanelCollapse(hdr, checklistContainer, false);
+    }
+  }
+
+})();
+
+
+function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightTheme = false) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'side-drawer-toggle' + (lightTheme ? ' light-theme' : '') + (isFolded ? ' is-folded' : '');
+  btn.textContent = isFolded ? labelUnfold : labelFold;
+  btn.title = isFolded ? '展開側邊欄' : '收合側邊欄';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onToggle();
+  });
+  return btn;
+}
+
+(function(){
+
+  const workspace = document.getElementById('panel-workspace');
+  const leftCol = workspace ? workspace.firstElementChild : null;
+  const boardHeader = workspace && workspace.children[1] ? workspace.children[1].firstElementChild : null;
+  if (workspace && leftCol && boardHeader) {
+    let folded = false;
+    const btn = createSideFoldButton('← 收合左側', '展開左側 →', false, () => {
+      folded = !folded;
+      leftCol.style.display = folded ? 'none' : '';
+      btn.textContent = folded ? '展開左側 →' : '← 收合左側';
+      btn.classList.toggle('is-folded', folded);
+      window.dispatchEvent(new Event('resize'));
+    }, true);
+    boardHeader.insertBefore(btn, boardHeader.firstChild);
+  }
+
+})();
+</script>
+
+<script>
+(function(){
+  function fitLayout() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    var mode = w < 640 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+    document.documentElement.setAttribute('data-device-mode', mode);
+    var iframes = document.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var f = iframes[i];
+      if (f.offsetParent !== null) {
+        var avail = Math.max(320, window.innerHeight - f.getBoundingClientRect().top - 12);
+        f.style.minHeight = Math.min(Math.max(540, avail), 1200) + 'px';
+      }
+    }
+  }
+  window.addEventListener('resize', fitLayout, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 180); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', fitLayout);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyDeviceFit(){
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth || 1024;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 768;
+    var tier = vw < 600 ? 'phone' : (vw < 1024 ? 'tablet' : 'desktop');
+    var docEl = document.documentElement;
+    docEl.setAttribute('data-layout-tier', tier);
+    docEl.style.setProperty('--vw', vw + 'px');
+    docEl.style.setProperty('--vh', vh + 'px');
+    if (tier === 'phone') {
+      docEl.style.fontSize = vw < 390 ? '13.5px' : '14.5px';
+    } else if (tier === 'tablet') {
+      docEl.style.fontSize = '15.5px';
+    } else {
+      docEl.style.fontSize = '16px';
+    }
+  }
+  applyDeviceFit();
+  window.addEventListener('resize', applyDeviceFit, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(applyDeviceFit, 150); }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', applyDeviceFit, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>

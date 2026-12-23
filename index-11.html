@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
+  <title>展示程式｜勞動部勞動力發展署中彰投分署 冷凍空調職類 Y-Δ 主線路教學展示</title>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .wire-energized {
+      stroke-dasharray: 10 4;
+      animation: flowDash 0.65s linear infinite;
+    }
+    @keyframes activePulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.9)); }
+      50% { filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.5)); }
+    }
+    .wire-spotlight {
+      animation: activePulse 1.1s ease-in-out infinite;
+    }
+  
+@media (min-width: 1024px) { .lg\:max-h-\[calc\(100vh-145px\)\] { max-height: calc(100vh - 145px); } }
+</style>
+<style id="offline-tailwind-css">
+
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: rgb(229 231 235); }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, ul, ol, pre, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; }
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+@keyframes tw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes tw-spin { to { transform: rotate(360deg); } }
+
+.backdrop-blur { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.bg-amber-500\/20 { background-color: rgb(245 158 11 / 0.2); }
+.bg-amber-600\/30 { background-color: rgb(217 119 6 / 0.3); }
+.bg-blue-500\/20 { background-color: rgb(59 130 246 / 0.2); }
+.bg-blue-600 { background-color: rgb(37 99 235); }
+.bg-blue-600\/30 { background-color: rgb(37 99 235 / 0.3); }
+.bg-emerald-100 { background-color: rgb(209 250 229); }
+.bg-emerald-500\/20 { background-color: rgb(16 185 129 / 0.2); }
+.bg-emerald-600 { background-color: rgb(5 150 105); }
+.bg-emerald-600\/30 { background-color: rgb(5 150 105 / 0.3); }
+.bg-emerald-700\/40 { background-color: rgb(4 120 87 / 0.4); }
+.bg-rose-500\/20 { background-color: rgb(244 63 94 / 0.2); }
+.bg-rose-700\/40 { background-color: rgb(190 18 60 / 0.4); }
+.bg-sky-500\/20 { background-color: rgb(14 165 233 / 0.2); }
+.bg-sky-600\/25 { background-color: rgb(2 132 199 / 0.25); }
+.bg-slate-100 { background-color: rgb(241 245 249); }
+.bg-slate-700 { background-color: rgb(51 65 85); }
+.bg-slate-800 { background-color: rgb(30 41 59); }
+.bg-slate-900 { background-color: rgb(15 23 42); }
+.bg-slate-900\/95 { background-color: rgb(15 23 42 / 0.95); }
+.bg-slate-950 { background-color: rgb(2 6 23); }
+.bg-slate-950\/70 { background-color: rgb(2 6 23 / 0.7); }
+.bg-slate-950\/80 { background-color: rgb(2 6 23 / 0.8); }
+.bg-white { background-color: rgb(255 255 255); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-amber-500 { border-color: rgb(245 158 11); }
+.border-amber-500\/40 { border-color: rgb(245 158 11 / 0.4); }
+.border-amber-500\/50 { border-color: rgb(245 158 11 / 0.5); }
+.border-b { border-bottom-width: 1px; }
+.border-blue-400 { border-color: rgb(96 165 250); }
+.border-blue-500\/30 { border-color: rgb(59 130 246 / 0.3); }
+.border-emerald-400 { border-color: rgb(52 211 153); }
+.border-emerald-500 { border-color: rgb(16 185 129); }
+.border-emerald-500\/30 { border-color: rgb(16 185 129 / 0.3); }
+.border-emerald-500\/40 { border-color: rgb(16 185 129 / 0.4); }
+.border-rose-400 { border-color: rgb(251 113 133); }
+.border-rose-500 { border-color: rgb(244 63 94); }
+.border-sky-400 { border-color: rgb(56 189 248); }
+.border-sky-500\/30 { border-color: rgb(14 165 233 / 0.3); }
+.border-slate-200 { border-color: rgb(226 232 240); }
+.border-slate-400 { border-color: rgb(148 163 184); }
+.border-slate-700 { border-color: rgb(51 65 85); }
+.border-slate-800 { border-color: rgb(30 41 59); }
+.border-t { border-top-width: 1px; }
+.bottom-0 { bottom: 0px; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.font-bold { font-weight: 700; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-semibold { font-weight: 600; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h-auto { height: auto; }
+.hover\:bg-amber-500\/30:hover { background-color: rgb(245 158 11 / 0.3); }
+.hover\:bg-blue-500:hover { background-color: rgb(59 130 246); }
+.hover\:bg-emerald-500:hover { background-color: rgb(16 185 129); }
+.hover\:bg-emerald-600\/45:hover { background-color: rgb(5 150 105 / 0.45); }
+.hover\:bg-slate-700:hover { background-color: rgb(51 65 85); }
+.inline-flex { display: inline-flex; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.leading-relaxed { line-height: 1.625; }
+.max-w-7xl { max-width: 80rem; }
+.max-w-xl { max-width: 36rem; }
+.min-h-\[56px\] { min-height: 56px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.overflow-hidden { overflow: hidden; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3\.5 { padding: 0.875rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.select-none { user-select: none; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.sticky { position: sticky; }
+.text-\[11px\] { font-size: 11px; }
+.text-amber-200 { color: rgb(253 230 138); }
+.text-amber-300 { color: rgb(252 211 77); }
+.text-blue-300 { color: rgb(147 197 253); }
+.text-center { text-align: center; }
+.text-emerald-200 { color: rgb(167 243 208); }
+.text-emerald-300 { color: rgb(110 231 183); }
+.text-emerald-800 { color: rgb(6 95 70); }
+.text-green-400 { color: rgb(74 222 128); }
+.text-red-300 { color: rgb(252 165 165); }
+.text-rose-300 { color: rgb(253 164 175); }
+.text-sky-300 { color: rgb(125 211 252); }
+.text-slate-100 { color: rgb(241 245 249); }
+.text-slate-200 { color: rgb(226 232 240); }
+.text-slate-300 { color: rgb(203 213 225); }
+.text-slate-400 { color: rgb(148 163 184); }
+.text-slate-700 { color: rgb(51 65 85); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-white { color: rgb(255 255 255); }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.top-0 { top: 0px; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+@media (min-width: 640px) {
+.sm\:gap-2 { gap: 0.5rem; }
+.sm\:p-4 { padding: 1rem; }
+.sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+}
+@media (min-width: 1024px) {
+.lg\:flex-row { flex-direction: row; }
+.lg\:hidden { display: none; }
+.lg\:pb-4 { padding-bottom: 1rem; }
+.lg\:w-80 { width: 20rem; }
+.lg\:w-auto { width: auto; }
+}
+
+.panel-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  background: rgba(51, 65, 85, 0.75);
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.panel-collapse-btn:hover {
+  background: rgba(71, 85, 105, 0.95);
+  color: #ffffff;
+  border-color: #94a3b8;
+}
+.panel-collapse-btn.is-collapsed {
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+
+.side-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.side-drawer-toggle:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.side-drawer-toggle.light-theme {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+}
+.side-drawer-toggle.light-theme:hover {
+  background: #f1f5f9;
+  border-color: #475569;
+}
+.side-drawer-toggle.is-folded {
+  background: #0369a1;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+
+button, .btn, .tab-btn, .ctrl-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* 響應式自動縮放與防橫向溢出 */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, canvas, video, table { max-width: 100%; height: auto; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0">勞動部勞動力發展署中彰投分署  冷凍空調職類</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">教學展示程式</span>
+          <h1 class="text-sm sm:text-base font-bold truncate text-white">乙級第一站 冰水主機 Y-Δ 主線路佈線與運轉展示</h1>
+        </div>
+        <p class="text-[11px] text-slate-400 truncate mt-0.5">3Φ 220V 60Hz · 25HP 70A · 22條標準配線（含綠色接地線）· 不疊元件 · 不疊線 · 同節點同色</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-voice" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">🔇 語音說明: 關</button>
+        <span id="step-badge" class="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 font-bold text-xs">22 / 22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 pb-24 lg:pb-4 flex flex-col lg:flex-row gap-3 items-start">
+
+    <!-- Left Control & Narration Panel -->
+    <aside class="w-full lg:w-80 shrink-0 flex flex-col gap-3 order-2 lg:order-1">
+
+      <!-- Mode 1: Step-by-Step Wiring Playback -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+        <div class="text-xs font-bold text-amber-300 flex items-center justify-between">
+          <span>🎬 步驟配線教學演示</span>
+          <span id="step-group-tag" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">全線完成圖</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button id="btn-prev" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold">⏮ 上一步</button>
+          <button id="btn-play" type="button" class="py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">▶ 自動播放</button>
+          <button id="btn-next" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold">下一步 ⏭</button>
+          <button id="btn-show-all" type="button" class="py-2 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/45 border border-emerald-500/40 text-emerald-200 text-xs font-bold">全圖顯示</button>
+        </div>
+        <div class="flex items-center justify-between gap-1.5 pt-0.5">
+          <span class="text-[11px] text-slate-400 font-semibold shrink-0">⏱️ 展示速度</span>
+          <div class="grid grid-cols-4 gap-1 flex-1">
+            <button type="button" data-speed="1800" class="speed-btn py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">0.5x</button>
+            <button type="button" data-speed="1000" class="speed-btn py-1 rounded bg-blue-600/30 border-2 border-blue-400 text-[11px] font-bold text-white">1x</button>
+            <button type="button" data-speed="650" class="speed-btn py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">1.5x</button>
+            <button type="button" data-speed="400" class="speed-btn py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">2x</button>
+          </div>
+        </div>
+        <div id="narration-box" class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 text-xs leading-relaxed text-slate-200 min-h-[56px]">
+          目前顯示完整 22 條標準主線路（21 條電源線 + 1 條綠色設備接地線），所有導線均走外圍槽道且零重疊。
+        </div>
+      </div>
+
+      <!-- Mode 2: Equipotential Node Highlight -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2">
+        <div class="text-xs font-bold text-sky-300">🎨 同節點同色透視（點選單獨亮顯）</div>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <button type="button" data-phase="ALL" class="phase-filter-btn py-1.5 px-2 rounded-lg border-2 border-sky-400 bg-sky-600/25 text-white font-bold">全部節點</button>
+          <button type="button" data-phase="R" class="phase-filter-btn py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-800 text-red-300 font-bold">● R 相 (紅)</button>
+          <button type="button" data-phase="S" class="phase-filter-btn py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 font-bold">● S 相 (白)</button>
+          <button type="button" data-phase="T" class="phase-filter-btn py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-800 text-blue-300 font-bold">● T 相 (藍)</button>
+          <button type="button" data-phase="G" class="phase-filter-btn col-span-2 py-1.5 px-2 rounded-lg border border-slate-700 bg-slate-800 text-green-400 font-bold">● G 設備接地線 (綠 / 5.5 O型端子)</button>
+        </div>
+      </div>
+
+      <!-- Mode 3: Y-Delta Live Operation Demo -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+        <div class="text-xs font-bold text-emerald-300">⚡ Y-Δ 啟動與全壓運轉展示</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="demo-off" type="button" class="demo-btn py-2 px-1.5 rounded-lg bg-slate-700 border-2 border-slate-400 text-white text-xs font-bold">待機 OFF</button>
+          <button id="demo-y" type="button" class="demo-btn py-2 px-1.5 rounded-lg bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-bold">Y 啟動 (4s)</button>
+          <button id="demo-delta" type="button" class="demo-btn py-2 px-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 text-xs font-bold">Δ 全壓運轉</button>
+        </div>
+        <button id="demo-auto-seq" type="button" class="w-full py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-bold">
+          🔄 自動演示：NFB送電 → Y啟動(4秒) → Δ運轉
+        </button>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+          <div id="st-52c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold">52C 釋放</div>
+          <div id="st-6c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold">6C 釋放</div>
+          <div id="st-42c" class="px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold">42C 釋放</div>
+        </div>
+        <div id="demo-desc" class="text-[11px] leading-relaxed text-slate-300 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
+          點選上方運轉階段，即可觀察主接觸器 (52C)、星形接觸器 (6C) 與三角形接觸器 (42C) 之電流路徑動畫。
+        </div>
+      </div>
+
+      <!-- Summary Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5">
+        <div class="font-bold text-slate-200">📋 線材與檢定基準</div>
+        <div class="flex justify-between text-slate-300"><span>1號線 (25 cm)</span><span class="font-mono font-bold text-amber-300">9 條</span></div>
+        <div class="flex justify-between text-slate-300"><span>2號線 (35 cm)</span><span class="font-mono font-bold text-sky-300">6 條</span></div>
+        <div class="flex justify-between text-slate-300"><span>3號線 (12 cm)</span><span class="font-mono font-bold text-emerald-300">6 條</span></div>
+        <div class="flex justify-between text-slate-300"><span>設備接地線 (綠色)</span><span class="font-mono font-bold text-green-400">1 條</span></div>
+        <div class="border-t border-slate-800 pt-1.5 text-[11px] text-slate-400">
+          壓接端子：5.5Y 型 42 個 + 5.5O 型 2 個｜靜態電阻 L1–L2 &gt; 100Ω
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Showcase SVG Board -->
+    <section class="w-full flex-1 bg-white rounded-2xl border-2 border-slate-700 shadow-2xl overflow-hidden order-1 lg:order-2">
+      <div class="bg-slate-100 border-b border-slate-200 px-3 py-2 flex items-center justify-between text-xs text-slate-700">
+        <span class="font-bold">標準佈線完成圖示（R紅 / S白 / T藍 / G綠）</span>
+        <span id="board-status-pill" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[11px]">標準全圖展示</span>
+      </div>
+      <div class="w-full overflow-hidden bg-slate-700">
+        <svg id="showcase-svg" viewBox="0 0 920 910" class="w-full h-auto lg:max-h-[calc(100vh-145px)] lg:w-auto mx-auto block select-none">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#475569" stroke-width="0.8" />
+            </pattern>
+          </defs>
+          <rect width="920" height="910" fill="#334155" />
+          <rect width="920" height="910" fill="url(#grid)" opacity="0.6" />
+          <g id="layer-wires"></g>
+          <g id="layer-components"></g>
+          <g id="layer-terminals"></g>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Quick Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-700 px-3 py-2 shadow-2xl">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <button id="mob-prev" type="button" class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">⏮ 上步</button>
+      <button id="mob-play" type="button" class="px-3 py-2 rounded-lg bg-blue-600 text-xs font-bold text-white">▶ 播放配線</button>
+      <button id="mob-next" type="button" class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">下步 ⏭</button>
+      <button id="mob-ydelta" type="button" class="px-3 py-2 rounded-lg bg-amber-600/30 border border-amber-500/50 text-xs font-bold text-amber-200">⚡ Y-Δ演示</button>
+    </div>
+  </div>
+
+  <script>
+    const PHASE_COLORS = {
+      R: { stroke: '#ef4444', label: 'R (紅)' },
+      S: { stroke: '#ffffff', label: 'S (白)' },
+      T: { stroke: '#3b82f6', label: 'T (藍)' },
+      G: { stroke: '#22c55e', label: 'G 接地 (綠)' }
+    };
+
+    const COMPONENTS = [
+      { id: 'G_TOP', title: 'G', sub: '盤面接地', x: 10, y: 40, w: 52, h: 72, isGround: true, termPos: 'bot' },
+      { id: 'G_BOT', title: 'E', sub: '馬達接地', x: 10, y: 790, w: 52, h: 90, isGround: true, termPos: 'top' },
+      { id: 'NFB', title: 'NFB', sub: '無熔絲開關', x: 70, y: 30, w: 210, h: 110, topLabels: ['R', 'S', 'T'], botLabels: ['R', 'S', 'T'] },
+      { id: 'CT1', title: 'CT1', sub: '比流器(R)', x: 75, y: 195, w: 60, h: 36, isCT: true },
+      { id: 'CT3', title: 'CT3', sub: '比流器(T)', x: 215, y: 195, w: 60, h: 36, isCT: true },
+      { id: '51C', title: '51C', sub: '積熱電驛 (O.L)', x: 70, y: 330, w: 210, h: 110, topLabels: ['R', 'S', 'T'], botLabels: ['R', 'S', 'T'], hasReverse: true },
+      { id: '52C', title: '52C', sub: '主電磁接觸器', x: 70, y: 540, w: 210, h: 120, topLabels: ['R', 'S', 'T'], botLabels: ['U', 'V', 'W'] },
+      { id: 'TB_UVW', title: '端子臺', sub: '馬達 U V W', x: 70, y: 790, w: 210, h: 90, topLabels: ['U', 'V', 'W'], botLabels: ['U', 'V', 'W'] },
+      { id: '42C', title: '42C', sub: 'Δ 運轉接觸器', x: 350, y: 540, w: 210, h: 120, topLabels: ['R', 'S', 'T'], botLabels: ['Z', 'X', 'Y'] },
+      { id: 'TB_XYZ', title: '端子臺', sub: '馬達 X Y Z', x: 350, y: 790, w: 210, h: 90, topLabels: ['X', 'Y', 'Z'], botLabels: ['X', 'Y', 'Z'] },
+      { id: '6C', title: '6C', sub: 'Y 啟動接觸器', x: 635, y: 540, w: 210, h: 120, topLabels: ['X', 'Y', 'Z'], botLabels: ['Z', 'X', 'Y'] }
+    ];
+
+    const TERMINALS = {
+      G_SRC: { x: 36, y: 112, phase: 'G' },
+      G_DST: { x: 36, y: 790, phase: 'G' },
+      NFB_R_OUT: { x: 105, y: 140, phase: 'R' },
+      NFB_S_OUT: { x: 175, y: 140, phase: 'S' },
+      NFB_T_OUT: { x: 245, y: 140, phase: 'T' },
+      C51_R_IN:  { x: 105, y: 330, phase: 'R' },
+      C51_S_IN:  { x: 175, y: 330, phase: 'S' },
+      C51_T_IN:  { x: 245, y: 330, phase: 'T' },
+      C51_R_OUT: { x: 105, y: 440, phase: 'R' },
+      C51_S_OUT: { x: 175, y: 440, phase: 'S' },
+      C51_T_OUT: { x: 245, y: 440, phase: 'T' },
+      C52_R_IN:  { x: 105, y: 540, phase: 'R' },
+      C52_S_IN:  { x: 175, y: 540, phase: 'S' },
+      C52_T_IN:  { x: 245, y: 540, phase: 'T' },
+      C52_U_OUT: { x: 105, y: 660, phase: 'R' },
+      C52_V_OUT: { x: 175, y: 660, phase: 'S' },
+      C52_W_OUT: { x: 245, y: 660, phase: 'T' },
+      TB_U: { x: 105, y: 790, phase: 'R' },
+      TB_V: { x: 175, y: 790, phase: 'S' },
+      TB_W: { x: 245, y: 790, phase: 'T' },
+      C42_R_IN:  { x: 385, y: 540, phase: 'R' },
+      C42_S_IN:  { x: 455, y: 540, phase: 'S' },
+      C42_T_IN:  { x: 525, y: 540, phase: 'T' },
+      C42_Z_OUT: { x: 385, y: 660, phase: 'R' },
+      C42_X_OUT: { x: 455, y: 660, phase: 'S' },
+      C42_Y_OUT: { x: 525, y: 660, phase: 'T' },
+      TB_X: { x: 385, y: 790, phase: 'S' },
+      TB_Y: { x: 455, y: 790, phase: 'T' },
+      TB_Z: { x: 525, y: 790, phase: 'R' },
+      C6_X_IN:  { x: 670, y: 540, phase: 'S' },
+      C6_Y_IN:  { x: 740, y: 540, phase: 'T' },
+      C6_Z_IN:  { x: 810, y: 540, phase: 'R' },
+      C6_Z_OUT: { x: 670, y: 660, phase: 'R' },
+      C6_X_OUT: { x: 740, y: 660, phase: 'S' },
+      C6_Y_OUT: { x: 810, y: 660, phase: 'T' }
+    };
+
+    const WIRES = [
+      { id: 'W01', phase: 'R', len: 1, title: 'NFB-R → CT1 → 51C-R(上)', note: '1號線 (25cm)：R 相須先貫穿 CT1 比流器再進入 51C 上方。', pts: [[105,140],[105,330]] },
+      { id: 'W02', phase: 'S', len: 1, title: 'NFB-S → 51C-S(上)', note: '1號線 (25cm)：S 相不經過 CT，直接垂直接入 51C-S。', pts: [[175,140],[175,330]] },
+      { id: 'W03', phase: 'T', len: 1, title: 'NFB-T → CT3 → 51C-T(上)', note: '1號線 (25cm)：T 相須先貫穿 CT3 比流器再進入 51C 上方。', pts: [[245,140],[245,330]] },
+
+      { id: 'W10', phase: 'R', len: 2, title: '51C-R(反壓) → 42C-R(上)', note: '2號線 (35cm)：51C-R 上方端子反壓分接至 42C-R，走上方槽道不疊元件。', pts: [[105,330],[119,316],[119,304],[385,304],[385,540]] },
+      { id: 'W11', phase: 'S', len: 2, title: '51C-S(反壓) → 42C-S(上)', note: '2號線 (35cm)：51C-S 上方端子反壓分接至 42C-S，走上方槽道不疊元件。', pts: [[175,330],[189,316],[189,284],[455,284],[455,540]] },
+      { id: 'W12', phase: 'T', len: 2, title: '51C-T(反壓) → 42C-T(上)', note: '2號線 (35cm)：51C-T 上方端子反壓分接至 42C-T，走上方槽道不疊元件。', pts: [[245,330],[259,316],[259,264],[525,264],[525,540]] },
+
+      { id: 'W04', phase: 'R', len: 1, title: '51C-R(下) → 52C-R(上)', note: '1號線 (25cm)：過載保護後 R 相送入主接觸器 52C。', pts: [[105,440],[105,540]] },
+      { id: 'W05', phase: 'S', len: 1, title: '51C-S(下) → 52C-S(上)', note: '1號線 (25cm)：過載保護後 S 相送入主接觸器 52C。', pts: [[175,440],[175,540]] },
+      { id: 'W06', phase: 'T', len: 1, title: '51C-T(下) → 52C-T(上)', note: '1號線 (25cm)：過載保護後 T 相送入主接觸器 52C。', pts: [[245,440],[245,540]] },
+
+      { id: 'W16', phase: 'R', len: 3, title: '52C-U(下) → 端子臺-U', note: '3號線 (12cm)：52C 出線端 U 連接至馬達端子臺 U。', pts: [[105,660],[105,790]] },
+      { id: 'W17', phase: 'S', len: 3, title: '52C-V(下) → 端子臺-V', note: '3號線 (12cm)：52C 出線端 V 連接至馬達端子臺 V。', pts: [[175,660],[175,790]] },
+      { id: 'W18', phase: 'T', len: 3, title: '52C-W(下) → 端子臺-W', note: '3號線 (12cm)：52C 出線端 W 連接至馬達端子臺 W。', pts: [[245,660],[245,790]] },
+
+      { id: 'W19', phase: 'R', len: 3, title: '42C-Z(下) → 端子臺-Z', note: '3號線 (12cm)：42C 下方左側為 Z 端，對應 R 相連至端子臺 Z。', pts: [[385,660],[373,676],[373,758],[525,758],[525,790]] },
+      { id: 'W20', phase: 'S', len: 3, title: '42C-X(下) → 端子臺-X', note: '3號線 (12cm)：42C 下方中間為 X 端，對應 S 相連至端子臺 X。', pts: [[455,660],[443,676],[443,705],[385,705],[385,790]] },
+      { id: 'W21', phase: 'T', len: 3, title: '42C-Y(下) → 端子臺-Y', note: '3號線 (12cm)：42C 下方右側為 Y 端，對應 T 相連至端子臺 Y。', pts: [[525,660],[513,676],[513,730],[455,730],[455,790]] },
+
+      { id: 'W07', phase: 'R', len: 1, title: '42C-Z(下) → 6C-Z(上)', note: '1號線 (25cm)：從 42C-Z 分接經中線槽道連至 6C-Z(上)，與往端子臺線錯開不疊線。', pts: [[385,660],[397,676],[397,738],[604,738],[604,442],[798,442],[798,526],[810,540]] },
+      { id: 'W08', phase: 'S', len: 1, title: '42C-X(下) → 6C-X(上)', note: '1號線 (25cm)：從 42C-X 分接經中線槽道連至 6C-X(上)。', pts: [[455,660],[467,676],[467,716],[588,716],[588,468],[658,468],[658,526],[670,540]] },
+      { id: 'W09', phase: 'T', len: 1, title: '42C-Y(下) → 6C-Y(上)', note: '1號線 (25cm)：從 42C-Y 分接經中線槽道連至 6C-Y(上)。', pts: [[525,660],[537,676],[537,694],[572,694],[572,455],[728,455],[728,526],[740,540]] },
+
+      { id: 'W13', phase: 'R', len: 2, title: '6C-Z(上) → 6C-Z(下) 短接環', note: '2號線 (35cm)：繞行 6C 右側外圍槽道，使 6C 閉合時 Z-X-Y 三點並聯短接成 Y 中性點。', pts: [[810,540],[822,526],[822,516],[864,516],[864,692],[670,692],[670,660]] },
+      { id: 'W14', phase: 'S', len: 2, title: '6C-X(上) → 6C-X(下) 短接環', note: '2號線 (35cm)：繞行 6C 右側外圍槽道形成 S(X) 短接環。', pts: [[670,540],[682,526],[682,500],[882,500],[882,716],[740,716],[740,660]] },
+      { id: 'W15', phase: 'T', len: 2, title: '6C-Y(上) → 6C-Y(下) 短接環', note: '2號線 (35cm)：繞行 6C 右側外圍槽道形成 T(Y) 短接環。', pts: [[740,540],[752,526],[752,484],[900,484],[900,740],[810,740],[810,660]] },
+
+      { id: 'W22', phase: 'G', len: 'G', title: '盤面接地 G → 馬達接地 E', note: '設備接地線 (綠色，5.5 O型端子 ×2)：沿最左側獨立槽道連接盤面接地排與壓縮機外殼。', pts: [[36,112],[36,790]] }
+    ];
+
+    const state = {
+      stepCount: WIRES.length,
+      phaseFilter: 'ALL',
+      demoMode: 'OFF', // 'OFF' | 'Y' | 'DELTA'
+      playTimer: null,
+      seqTimer: null,
+      voiceOn: false,
+      speedMs: 1000
+    };
+
+    const layerWires = document.getElementById('layer-wires');
+    const layerComps = document.getElementById('layer-components');
+    const layerTerms = document.getElementById('layer-terminals');
+
+    function svgCreate(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function speakText(text) {
+      if (!state.voiceOn) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'zh-TW';
+          u.rate = state.speedMs <= 500 ? 1.25 : 1.05;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function renderComponents() {
+      layerComps.innerHTML = '';
+
+      // Realistic gray PVC slotted wire ducts (配線槽) matching 照片.jpg
+      const ducts = [
+        { x: 66, y: 158, w: 220, h: 24, labels: [[105, 'CT1'], [245, 'CT3']] },
+        { x: 66, y: 472, w: 785, h: 24, labels: [[175, '52C'], [455, '42C'], [740, '6C']] }
+      ];
+      ducts.forEach(d => {
+        layerComps.appendChild(svgCreate('rect', {
+          x: d.x, y: d.y, width: d.w, height: d.h, rx: 3,
+          fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 1.2, opacity: '0.65'
+        }));
+        d.labels.forEach(([lx, txt]) => {
+          layerComps.appendChild(svgCreate('rect', {
+            x: lx - 20, y: d.y + 4, width: 40, height: 16, rx: 2,
+            fill: '#f8fafc', stroke: '#94a3b8', 'stroke-width': 0.8
+          }));
+          const t = svgCreate('text', {
+            x: lx, y: d.y + 15.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#334155'
+          });
+          t.textContent = txt;
+          layerComps.appendChild(t);
+        });
+      });
+
+      [[105,'R'],[175,'S'],[245,'T']].forEach(([tx, ph]) => {
+        layerComps.appendChild(svgCreate('line', {
+          x1: tx, y1: 4, x2: tx, y2: 30, stroke: PHASE_COLORS[ph].stroke, 'stroke-width': 4.5
+        }));
+      });
+
+      COMPONENTS.forEach(c => {
+        const g = svgCreate('g');
+        if (c.isGround) {
+          g.appendChild(svgCreate('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 5, fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 2.2 }));
+          g.appendChild(svgCreate('rect', { x: c.x + 5, y: c.y + 5, width: c.w - 10, height: 10, rx: 2, fill: '#f59e0b', opacity: '0.35' }));
+          const cx = c.x + c.w / 2;
+          const cy = c.termPos === 'bot' ? c.y + 24 : c.y + 44;
+          const ty = c.termPos === 'bot' ? c.y + 48 : c.y + 74;
+          g.appendChild(svgCreate('line', { x1: cx, y1: cy - 10, x2: cx, y2: cy, stroke: '#15803d', 'stroke-width': 2.2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 10, y1: cy, x2: cx + 10, y2: cy, stroke: '#15803d', 'stroke-width': 2.2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 6, y1: cy + 5, x2: cx + 6, y2: cy + 5, stroke: '#15803d', 'stroke-width': 2 }));
+          g.appendChild(svgCreate('line', { x1: cx - 2.5, y1: cy + 10, x2: cx + 2.5, y2: cy + 10, stroke: '#15803d', 'stroke-width': 2 }));
+          const gt = svgCreate('text', { x: cx, y: ty, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#166534' });
+          gt.textContent = c.sub;
+          g.appendChild(gt);
+        } else if (c.isCT) {
+          const cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+          g.appendChild(svgCreate('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 14, fill: '#facc15', stroke: '#a16207', 'stroke-width': 2.4 }));
+          g.appendChild(svgCreate('rect', { x: cx - 10, y: cy - 8, width: 20, height: 16, rx: 4, fill: '#334155', stroke: '#ca8a04', 'stroke-width': 1.4 }));
+          const txt = svgCreate('text', { x: cx, y: cy + 3.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '800', fill: '#713f12' });
+          txt.textContent = c.title;
+          g.appendChild(txt);
+        } else if (c.id === 'NFB') {
+          g.appendChild(svgCreate('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 6, fill: '#f8fafc', stroke: '#334155', 'stroke-width': 2.5 }));
+          g.appendChild(svgCreate('rect', { x: c.x + 12, y: c.y + 30, width: c.w - 24, height: 50, rx: 4, fill: '#dbeafe', stroke: '#3b82f6', 'stroke-width': 1.5 }));
+          g.appendChild(svgCreate('rect', { x: c.x + c.w / 2 - 14, y: c.y + 38, width: 28, height: 34, rx: 4, fill: '#1e293b' }));
+          g.appendChild(svgCreate('rect', { x: c.x + c.w / 2 - 9, y: c.y + 42, width: 18, height: 14, rx: 2, fill: '#16a34a' }));
+          const bt = svgCreate('text', { x: c.x + 44, y: c.y + 53, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '800', fill: '#1e3a8a' });
+          bt.textContent = 'NFB';
+          g.appendChild(bt);
+          const st = svgCreate('text', { x: c.x + c.w - 44, y: c.y + 53, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#1e40af' });
+          st.textContent = '無熔絲開關';
+          g.appendChild(st);
+        } else if (c.id === '51C' || c.id.startsWith('TB_')) {
+          g.appendChild(svgCreate('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 6, fill: '#1e293b', stroke: '#64748b', 'stroke-width': 2.5 }));
+          const cellH = 26, colW = c.w / 3;
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + 2, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + c.h - cellH, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          for (let i = 1; i < 3; i++) {
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y, x2: c.x + colW * i, y2: c.y + cellH, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y + c.h - cellH, x2: c.x + colW * i, y2: c.y + c.h, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+          }
+          const bt = svgCreate('text', { x: c.x + c.w / 2, y: c.y + c.h / 2 + 2, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '800', fill: '#f8fafc' });
+          bt.textContent = `${c.title} · ${c.sub}`;
+          g.appendChild(bt);
+        } else {
+          g.appendChild(svgCreate('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 6, fill: '#1e293b', stroke: '#64748b', 'stroke-width': 2.5 }));
+          const cellH = 26, colW = c.w / 3;
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + 2, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          g.appendChild(svgCreate('rect', { x: c.x + 2, y: c.y + c.h - cellH, width: c.w - 4, height: cellH - 2, rx: 3, fill: '#f8fafc' }));
+          for (let i = 1; i < 3; i++) {
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y, x2: c.x + colW * i, y2: c.y + cellH, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+            g.appendChild(svgCreate('line', { x1: c.x + colW * i, y1: c.y + c.h - cellH, x2: c.x + colW * i, y2: c.y + c.h, stroke: '#94a3b8', 'stroke-width': 1.2 }));
+          }
+          g.appendChild(svgCreate('rect', { x: c.x + 22, y: c.y + 34, width: c.w - 44, height: 52, rx: 4, fill: '#f1f5f9', stroke: '#475569', 'stroke-width': 1.2 }));
+          g.appendChild(svgCreate('rect', { x: c.x + c.w / 2 - 12, y: c.y + 42, width: 24, height: 22, rx: 2, fill: '#0f172a' }));
+          const bt = svgCreate('text', { x: c.x + c.w / 2, y: c.y + 57, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': '800', fill: '#ffffff' });
+          bt.textContent = c.title;
+          g.appendChild(bt);
+          const st = svgCreate('text', { x: c.x + c.w / 2, y: c.y + 79, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': '700', fill: '#334155' });
+          st.textContent = c.sub;
+          g.appendChild(st);
+        }
+        layerComps.appendChild(g);
+      });
+    }
+
+    function isWireEnergized(w) {
+      if (state.demoMode === 'OFF') return false;
+      if (state.demoMode === 'Y') {
+        return ['W01','W02','W03','W04','W05','W06','W16','W17','W18','W07','W08','W09','W13','W14','W15'].includes(w.id);
+      }
+      if (state.demoMode === 'DELTA') {
+        return ['W01','W02','W03','W04','W05','W06','W10','W11','W12','W16','W17','W18','W19','W20','W21'].includes(w.id);
+      }
+      return false;
+    }
+
+    function renderWiresAndTerminals() {
+      layerWires.innerHTML = '';
+      const visible = WIRES.slice(0, state.stepCount);
+      visible.forEach((w, idx) => {
+        const isDimmed = state.phaseFilter !== 'ALL' && w.phase !== state.phaseFilter;
+        const isLatest = state.stepCount < WIRES.length && idx === state.stepCount - 1;
+        const energized = isWireEnergized(w);
+
+        const poly = svgCreate('polyline', {
+          points: w.pts.map(p => p.join(',')).join(' '),
+          fill: 'none',
+          stroke: PHASE_COLORS[w.phase].stroke,
+          'stroke-width': isLatest ? 6 : (energized ? 5.5 : 4.2),
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          opacity: isDimmed ? 0.14 : 1,
+          class: (energized ? 'wire-energized ' : '') + (isLatest ? 'wire-spotlight' : '')
+        });
+        layerWires.appendChild(poly);
+
+        if (!isDimmed) {
+          const mid = w.pts[Math.floor(w.pts.length / 2)];
+          const lbl = svgCreate('text', {
+            x: mid[0] + 6, y: mid[1] - 5,
+            'font-size': 10, 'font-weight': '700', fill: PHASE_COLORS[w.phase].stroke
+          });
+          lbl.textContent = w.len;
+          layerWires.appendChild(lbl);
+        }
+      });
+
+      layerTerms.innerHTML = '';
+      Object.values(TERMINALS).forEach(t => {
+        const isDimmed = state.phaseFilter !== 'ALL' && t.phase !== state.phaseFilter;
+        const col = PHASE_COLORS[t.phase].stroke;
+        const g = svgCreate('g', { opacity: isDimmed ? 0.2 : 1 });
+        const termStroke = t.phase === 'S' ? '#475569' : col;
+        const crossCol = t.phase === 'S' ? '#1e293b' : '#ffffff';
+        g.appendChild(svgCreate('circle', { cx: t.x, cy: t.y, r: 15, fill: col, stroke: termStroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgCreate('line', { x1: t.x - 7.5, y1: t.y, x2: t.x + 7.5, y2: t.y, stroke: crossCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+        g.appendChild(svgCreate('line', { x1: t.x, y1: t.y - 7.5, x2: t.x, y2: t.y + 7.5, stroke: crossCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+        layerTerms.appendChild(g);
+      });
+
+      // Update badges & narration
+      document.getElementById('step-badge').textContent = `${state.stepCount} / ${WIRES.length}`;
+      const narr = document.getElementById('narration-box');
+      const tag = document.getElementById('step-group-tag');
+      if (state.stepCount === 0) {
+        tag.textContent = '空白盤面';
+        narr.textContent = '請點選「下一步」或「自動播放」，依序展示 22 條主線路標準配線。';
+      } else if (state.stepCount === WIRES.length) {
+        tag.textContent = '全線完成圖';
+        narr.textContent = '已完成全部 22 條標準配線（21 條電源線 + 1 條綠色設備接地線），所有導線均繞行槽道、零疊線、同節點同色。';
+      } else {
+        const cur = WIRES[state.stepCount - 1];
+        tag.textContent = `步驟 ${state.stepCount} · ${cur.len === 'G' ? '接地線' : cur.len + '號線'}`;
+        narr.innerHTML = `<b class="text-white">${cur.title}</b><br><span class="text-slate-300">${cur.note}</span>`;
+        speakText(cur.note);
+      }
+    }
+
+    function stopPlay() {
+      clearInterval(state.playTimer);
+      state.playTimer = null;
+      document.getElementById('btn-play').textContent = '▶ 自動播放';
+      document.getElementById('mob-play').textContent = '▶ 播放配線';
+    }
+
+    function setDemoMode(mode) {
+      state.demoMode = mode;
+      state.stepCount = WIRES.length;
+      stopPlay();
+      const s52 = document.getElementById('st-52c');
+      const s6 = document.getElementById('st-6c');
+      const s42 = document.getElementById('st-42c');
+      const desc = document.getElementById('demo-desc');
+      const pill = document.getElementById('board-status-pill');
+
+      ['demo-off', 'demo-y', 'demo-delta'].forEach(id => {
+        const b = document.getElementById(id);
+        b.classList.remove('border-2', 'border-slate-400', 'border-emerald-400', 'border-rose-400', 'bg-slate-700', 'bg-emerald-700/40', 'bg-rose-700/40');
+        b.classList.add('border', 'border-slate-700', 'bg-slate-800');
+      });
+
+      if (mode === 'OFF') {
+        document.getElementById('demo-off').classList.add('border-2', 'border-slate-400', 'bg-slate-700');
+        s52.className = 'px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold'; s52.textContent = '52C 釋放';
+        s6.className = 'px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold'; s6.textContent = '6C 釋放';
+        s42.className = 'px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold'; s42.textContent = '42C 釋放';
+        desc.textContent = '待機狀態：NFB 送電後 GL 燈亮，52C、6C、42C 均尚未激磁，馬達靜止。';
+        pill.textContent = '標準全圖展示';
+      } else if (mode === 'Y') {
+        document.getElementById('demo-y').classList.add('border-2', 'border-emerald-400', 'bg-emerald-700/40');
+        s52.className = 'px-2 py-1.5 rounded bg-amber-500/20 border border-amber-500 text-center text-amber-300 font-bold'; s52.textContent = '52C 激磁';
+        s6.className = 'px-2 py-1.5 rounded bg-emerald-500/20 border border-emerald-500 text-center text-emerald-300 font-bold'; s6.textContent = '6C 激磁';
+        s42.className = 'px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold'; s42.textContent = '42C 釋放';
+        desc.textContent = '⚡ Y 啟動階段 (0~4秒)：52C 與 6C 閉合，6C 將 X-Y-Z 三點交叉短接成中性點，每相繞組承受 220V/√3 ≈ 127V，啟動電流降為 Δ 啟動的 1/3！';
+        speakText('Y啟動階段，52C與6C激磁閉合，啟動電流降為三分之一。');
+        pill.textContent = '⚡ Y 啟動電流動畫';
+      } else {
+        document.getElementById('demo-delta').classList.add('border-2', 'border-rose-400', 'bg-rose-700/40');
+        s52.className = 'px-2 py-1.5 rounded bg-amber-500/20 border border-amber-500 text-center text-amber-300 font-bold'; s52.textContent = '52C 激磁';
+        s6.className = 'px-2 py-1.5 rounded bg-slate-950 border border-slate-800 text-center text-slate-400 font-semibold'; s6.textContent = '6C 跳脫';
+        s42.className = 'px-2 py-1.5 rounded bg-rose-500/20 border border-rose-500 text-center text-rose-300 font-bold'; s42.textContent = '42C 激磁';
+        desc.textContent = '🔥 Δ 全壓運轉：2C1 計時 4 秒後 6C 跳脫、42C 投入，繞組 U-X(R-S)、V-Y(S-T)、W-Z(T-R) 承受 220V 額定線電壓全速運轉！';
+        speakText('三角形全壓運轉，6C跳脫、42C投入，壓縮機全速運轉。');
+        pill.textContent = '🔥 Δ 全壓運轉動畫';
+      }
+      renderWiresAndTerminals();
+    }
+
+    // Event bindings
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      stopPlay();
+      state.demoMode = 'OFF';
+      state.stepCount = Math.max(0, state.stepCount - 1);
+      renderWiresAndTerminals();
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      stopPlay();
+      state.demoMode = 'OFF';
+      if (state.stepCount >= WIRES.length) state.stepCount = 0;
+      state.stepCount = Math.min(WIRES.length, state.stepCount + 1);
+      renderWiresAndTerminals();
+    });
+    document.getElementById('btn-show-all').addEventListener('click', () => {
+      stopPlay();
+      state.stepCount = WIRES.length;
+      renderWiresAndTerminals();
+    });
+    function togglePlay() {
+      if (state.playTimer) {
+        stopPlay();
+        return;
+      }
+      state.demoMode = 'OFF';
+      if (state.stepCount >= WIRES.length) state.stepCount = 0;
+      document.getElementById('btn-play').textContent = '⏸ 暫停';
+      document.getElementById('mob-play').textContent = '⏸ 暫停';
+      state.playTimer = setInterval(() => {
+        if (state.stepCount >= WIRES.length) {
+          stopPlay();
+          return;
+        }
+        state.stepCount++;
+        renderWiresAndTerminals();
+      }, state.speedMs);
+    }
+    document.getElementById('btn-voice').addEventListener('click', () => {
+      state.voiceOn = !state.voiceOn;
+      const btn = document.getElementById('btn-voice');
+      if (state.voiceOn) {
+        btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-xs font-bold text-white';
+        btn.textContent = '🗣️ 語音說明: 開';
+        speakText('語音說明已開啟');
+      } else {
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        btn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200';
+        btn.textContent = '🔇 語音說明: 關';
+      }
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.speedMs = parseInt(btn.getAttribute('data-speed'), 10);
+        document.querySelectorAll('.speed-btn').forEach(b => {
+          b.className = 'speed-btn py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300';
+        });
+        btn.className = 'speed-btn py-1 rounded bg-blue-600/30 border-2 border-blue-400 text-[11px] font-bold text-white';
+        if (state.playTimer) {
+          stopPlay();
+          togglePlay();
+        }
+      });
+    });
+
+    document.getElementById('btn-play').addEventListener('click', togglePlay);
+    document.getElementById('mob-prev').addEventListener('click', () => document.getElementById('btn-prev').click());
+    document.getElementById('mob-next').addEventListener('click', () => document.getElementById('btn-next').click());
+    document.getElementById('mob-play').addEventListener('click', togglePlay);
+
+    document.querySelectorAll('.phase-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.phaseFilter = btn.getAttribute('data-phase');
+        document.querySelectorAll('.phase-filter-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-sky-400', 'bg-sky-600/25');
+          b.classList.add('border', 'border-slate-700', 'bg-slate-800');
+        });
+        btn.classList.remove('border', 'border-slate-700', 'bg-slate-800');
+        btn.classList.add('border-2', 'border-sky-400', 'bg-sky-600/25');
+        renderWiresAndTerminals();
+      });
+    });
+
+    document.getElementById('demo-off').addEventListener('click', () => { clearTimeout(state.seqTimer); setDemoMode('OFF'); });
+    document.getElementById('demo-y').addEventListener('click', () => { clearTimeout(state.seqTimer); setDemoMode('Y'); });
+    document.getElementById('demo-delta').addEventListener('click', () => { clearTimeout(state.seqTimer); setDemoMode('DELTA'); });
+    function runAutoSequence() {
+      clearTimeout(state.seqTimer);
+      setDemoMode('Y');
+      state.seqTimer = setTimeout(() => setDemoMode('DELTA'), 4000);
+    }
+    document.getElementById('demo-auto-seq').addEventListener('click', runAutoSequence);
+    document.getElementById('mob-ydelta').addEventListener('click', runAutoSequence);
+
+    renderComponents();
+    renderWiresAndTerminals();
+  
+
+function attachPanelCollapse(headerEl, bodyEl, defaultCollapsed = false) {
+  if (!headerEl || !bodyEl) return null;
+  if (headerEl.querySelector('.panel-collapse-btn')) return headerEl.querySelector('.panel-collapse-btn');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'panel-collapse-btn';
+  let collapsed = !!defaultCollapsed;
+
+  function applyState() {
+    bodyEl.style.display = collapsed ? 'none' : '';
+    btn.classList.toggle('is-collapsed', collapsed);
+    btn.textContent = collapsed ? '▸ 展開' : '▾ 收合';
+    btn.title = collapsed ? '展開此區塊' : '收合此區塊';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    collapsed = !collapsed;
+    applyState();
+  });
+
+  headerEl.appendChild(btn);
+  applyState();
+  return btn;
+}
+
+(function(){
+
+  document.querySelectorAll('aside > div.bg-slate-900.border.border-slate-800.rounded-xl').forEach((card) => {
+    const firstChild = card.firstElementChild;
+    const rest = Array.from(card.children).slice(1);
+    if (firstChild && rest.length > 0) {
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'space-y-2';
+      rest.forEach(el => bodyWrap.appendChild(el));
+      card.appendChild(bodyWrap);
+      firstChild.classList.add('flex', 'items-center', 'justify-between', 'gap-2');
+      attachPanelCollapse(firstChild, bodyWrap, false);
+    }
+  });
+
+})();
+
+
+function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightTheme = false) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'side-drawer-toggle' + (lightTheme ? ' light-theme' : '') + (isFolded ? ' is-folded' : '');
+  btn.textContent = isFolded ? labelUnfold : labelFold;
+  btn.title = isFolded ? '展開側邊欄' : '收合側邊欄';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onToggle();
+  });
+  return btn;
+}
+
+(function(){
+
+  const mainEl = document.querySelector('main');
+  const asideEl = mainEl ? mainEl.querySelector('aside') : null;
+  const boardHdr = mainEl && mainEl.querySelector('section') ? mainEl.querySelector('section').firstElementChild : null;
+  if (asideEl && boardHdr) {
+    let folded = false;
+    const btn = createSideFoldButton('← 收合左側', '展開左側 →', false, () => {
+      folded = !folded;
+      asideEl.style.display = folded ? 'none' : '';
+      btn.textContent = folded ? '展開左側 →' : '← 收合左側';
+      btn.classList.toggle('is-folded', folded);
+      window.dispatchEvent(new Event('resize'));
+    }, true);
+    boardHdr.insertBefore(btn, boardHdr.firstChild);
+  }
+
+})();
+</script>
+
+<script>
+(function(){
+  function fitLayout() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    var mode = w < 640 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+    document.documentElement.setAttribute('data-device-mode', mode);
+    var iframes = document.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var f = iframes[i];
+      if (f.offsetParent !== null) {
+        var avail = Math.max(320, window.innerHeight - f.getBoundingClientRect().top - 12);
+        f.style.minHeight = Math.min(Math.max(540, avail), 1200) + 'px';
+      }
+    }
+  }
+  window.addEventListener('resize', fitLayout, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 180); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', fitLayout);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyDeviceFit(){
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth || 1024;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 768;
+    var tier = vw < 600 ? 'phone' : (vw < 1024 ? 'tablet' : 'desktop');
+    var docEl = document.documentElement;
+    docEl.setAttribute('data-layout-tier', tier);
+    docEl.style.setProperty('--vw', vw + 'px');
+    docEl.style.setProperty('--vh', vh + 'px');
+    if (tier === 'phone') {
+      docEl.style.fontSize = vw < 390 ? '13.5px' : '14.5px';
+    } else if (tier === 'tablet') {
+      docEl.style.fontSize = '15.5px';
+    } else {
+      docEl.style.fontSize = '16px';
+    }
+  }
+  applyDeviceFit();
+  window.addEventListener('resize', applyDeviceFit, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(applyDeviceFit, 150); }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', applyDeviceFit, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>

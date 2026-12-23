@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>勞動部勞動力發展署中彰投分署 冷凍空調職類｜乙二站三台箱型機整合配線模擬測試程式（純模擬測試版）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #16a34a;
+    --err: #dc2626;
+    --warn: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tab-btn {
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: #334155; }
+  .tab-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .tab-btn.code-tab {
+    background: #0f766e;
+    border-color: #2dd4bf;
+    color: #fff;
+  }
+  .tab-btn.code-tab.active {
+    background: #14b8a6;
+    border-color: #99f6e4;
+    color: #042f2e;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 14px auto;
+    padding: 0 14px 28px;
+  }
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .color-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .color-btn {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f8fafc;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .color-btn.active {
+    border-color: var(--primary);
+    background: #e2e8f0;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-danger { color: var(--err); border-color: #fecaca; }
+  .btn-danger:hover { background: #fef2f2; }
+  .btn-answer.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .board-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .board-headers {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    min-width: 0; width: 100%;
+  }
+  .svg-wrap {
+    min-width: 0; width: 100%;
+    position: relative;
+  }
+  svg#boardSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .panel-card h2 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .status-banner {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+  .status-banner.pass { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .status-banner.fail { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .diag-list, .wire-list, .notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.84rem;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+  .diag-list li {
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    border-left: 3px solid transparent;
+  }
+  .diag-list li.ok { background: #f0fdf4; border-left-color: var(--ok); color: #166534; }
+  .diag-list li.err { background: #fef2f2; border-left-color: var(--err); color: #991b1b; }
+  .wire-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .wire-del {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .notes-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    color: #334155;
+  }
+  .term-node { cursor: pointer; }
+  .term-node:hover .screw-ring { stroke: #2563eb; stroke-width: 2.5; }
+  .term-node.selected .screw-ring { stroke: #f59e0b; stroke-width: 3.5; fill: #fef3c7; }
+  .wire-path { cursor: pointer; transition: stroke-width 0.12s; }
+  .wire-path:hover { stroke-width: 5; }
+
+  @keyframes errPulse {
+    0%, 100% { stroke-opacity: 1; }
+    50% { stroke-opacity: 0.35; }
+  }
+  .wire-err { animation: errPulse 0.9s ease-in-out infinite; }
+  .btn-clear-err { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+  .btn-clear-err:hover:not(:disabled) { background: #fee2e2; }
+  .btn-clear-err:disabled { opacity: 0.45; cursor: not-allowed; }
+  .wire-list li.err-item { background: #fef2f2; border-left: 3px solid #dc2626; color: #991b1b; }
+
+
+  .ans-legend {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    font-size: 0.82rem;
+    color: #92400e;
+    display: none;
+  }
+  .ans-legend.show { display: block; }
+
+  /* 程式碼與繁體中文說明面板（語法字型顏色區分） */
+  .code-view { display: none; }
+  .code-view.active { display: block; }
+  .sim-view { display: block; }
+  .sim-view.hidden { display: none; }
+
+  .code-card {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .code-card h3 {
+    margin: 0 0 6px;
+    color: #38bdf8;
+    font-size: 1.05rem;
+  }
+  .code-card .code-desc {
+    margin: 0 0 12px;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+  }
+  pre.code-block {
+    margin: 0;
+    padding: 14px 16px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Consolas", "Monaco", "Courier New", monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .kw { color: #c678dd; font-weight: 700; }   /* 關鍵字：紫色 */
+  .fn { color: #61afef; font-weight: 700; }   /* 函式名稱：藍色 */
+  .str { color: #98c379; }                    /* 字串與端子ID：綠色 */
+  .num { color: #d19a66; }                    /* 數值與座標：橘色 */
+  .var { color: #e5c07b; }                    /* 變數與常數：金黃色 */
+  .cmt { color: #5eead4; font-style: italic; }/* 繁體中文說明註解：青綠色 */
+
+  button, .term-node, .wire-path { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 640px) {
+    header { padding: 10px 12px; }
+    header h1 { font-size: 1rem; }
+    header p { font-size: 0.76rem; }
+    .nav-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tab-btn { padding: 8px 6px; font-size: 0.78rem; text-align: center; min-height: 40px; }
+    .tab-btn.code-tab { grid-column: 1 / -1; }
+    .container { margin: 8px auto; padding: 0 8px 20px; }
+    .toolbar { padding: 8px 10px; gap: 8px; }
+    .color-group { width: 100%; gap: 5px; }
+    .color-btn { padding: 6px 9px; font-size: 0.76rem; min-height: 36px; }
+    .btn-group { width: 100%; }
+    .btn { flex: 1 1 auto; min-height: 40px; padding: 7px 8px; font-size: 0.8rem; text-align: center; }
+    .board-card { padding: 8px 6px; }
+    .board-headers { font-size: 0.75rem; gap: 8px; }
+    pre.code-block { font-size: 0.76rem; padding: 10px 12px; -webkit-overflow-scrolling: touch; }
+  }
+
+.panel-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  background: rgba(51, 65, 85, 0.75);
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.panel-collapse-btn:hover {
+  background: rgba(71, 85, 105, 0.95);
+  color: #ffffff;
+  border-color: #94a3b8;
+}
+.panel-collapse-btn.is-collapsed {
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+
+.side-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+.side-drawer-toggle:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.side-drawer-toggle.light-theme {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+}
+.side-drawer-toggle.light-theme:hover {
+  background: #f1f5f9;
+  border-color: #475569;
+}
+.side-drawer-toggle.is-folded {
+  background: #0369a1;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+
+  /* ===== 深色藍灰主題（對齊 Y-Y / 冷凍庫控制樣式） ===== */
+  :root {
+    --bg: #0f172a;
+    --card: #0b1220;
+    --primary: #020617;
+    --accent: #0284c7;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --ok: #4ade80;
+    --err: #f87171;
+    --warn: #fbbf24;
+  }
+  body { background: #0f172a !important; color: #e2e8f0 !important; }
+  header { background: #020617 !important; border-bottom: 1px solid #334155; }
+  .toolbar, .board-card, .panel-card {
+    background: #0b1220 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35) !important;
+  }
+  .board-card .svg-wrap {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 6px;
+  }
+  .board-headers { color: #38bdf8 !important; }
+  .board-headers span:first-child { color: #fcd34d; }
+  .board-headers span:nth-child(2) { color: #7dd3fc; }
+  .panel-card h2 { color: #f1f5f9 !important; }
+  .color-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+  }
+  .color-btn.active {
+    background: #0c4a6e !important;
+    border-color: #38bdf8 !important;
+  }
+  .btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+  }
+  .btn:hover { background: #334155 !important; }
+  .btn-primary {
+    background: #0284c7 !important;
+    border-color: #38bdf8 !important;
+    color: #ffffff !important;
+  }
+  .btn-primary:hover { background: #0369a1 !important; }
+  .btn-danger {
+    background: rgba(127, 29, 29, 0.35) !important;
+    color: #fca5a5 !important;
+    border-color: #b91c1c !important;
+  }
+  .btn-danger:hover { background: rgba(153, 27, 27, 0.5) !important; }
+  .btn-clear-err {
+    background: rgba(127, 29, 29, 0.3) !important;
+    color: #fca5a5 !important;
+    border-color: #dc2626 !important;
+  }
+  .btn-clear-err:hover:not(:disabled) { background: rgba(153, 27, 27, 0.5) !important; }
+  .btn-answer.active {
+    background: rgba(120, 53, 15, 0.55) !important;
+    border-color: #f59e0b !important;
+    color: #fde68a !important;
+  }
+  .status-banner {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+  }
+  .status-banner.pass {
+    background: rgba(20, 83, 45, 0.45) !important;
+    border-color: #22c55e !important;
+    color: #86efac !important;
+  }
+  .status-banner.fail {
+    background: rgba(127, 29, 29, 0.45) !important;
+    border-color: #ef4444 !important;
+    color: #fca5a5 !important;
+  }
+  .diag-list li.ok {
+    background: rgba(20, 83, 45, 0.35) !important;
+    border-left-color: #4ade80 !important;
+    color: #86efac !important;
+  }
+  .diag-list li.err {
+    background: rgba(127, 29, 29, 0.35) !important;
+    border-left-color: #f87171 !important;
+    color: #fca5a5 !important;
+  }
+  .wire-list li {
+    border-bottom-color: #1e293b !important;
+    color: #e2e8f0 !important;
+  }
+  .wire-list li.err-item {
+    background: rgba(127, 29, 29, 0.35) !important;
+    border-left-color: #f87171 !important;
+    color: #fca5a5 !important;
+  }
+  .wire-del {
+    background: rgba(127, 29, 29, 0.45) !important;
+    color: #fca5a5 !important;
+    border: 1px solid #991b1b !important;
+  }
+  .notes-list li {
+    border-bottom-color: #1e293b !important;
+    color: #cbd5e1 !important;
+  }
+  .ans-legend {
+    background: rgba(120, 53, 15, 0.35) !important;
+    border-color: #d97706 !important;
+    color: #fde68a !important;
+  }
+  .side-drawer-toggle.light-theme {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #64748b !important;
+  }
+  .side-drawer-toggle.light-theme:hover {
+    background: #334155 !important;
+    border-color: #94a3b8 !important;
+  }
+  .term-node:hover .screw-ring { stroke: #38bdf8 !important; stroke-width: 2.5; }
+  .term-node.selected .screw-ring { stroke: #facc15 !important; stroke-width: 3.2; fill: #422006 !important; }
+
+  .btn-load-std {
+    background: rgba(180, 83, 9, 0.35) !important;
+    border-color: #f59e0b !important;
+    color: #fde68a !important;
+  }
+  .btn-load-std:hover {
+    background: rgba(217, 119, 6, 0.5) !important;
+    color: #ffffff !important;
+  }
+
+/* 響應式自動縮放與防橫向溢出 */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, canvas, video, table { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="pageTitle">勞動部勞動力發展署中彰投分署 冷凍空調職類｜箱型機（日立）主機配電盤端子台 模擬接線練習(非檢定練習)</h1>
+    <p id="pageSub">TB4（現場端）↔ TB5（溫控器 PCB 端）｜支援「同節點同色・不疊線」標準解答與即時電路判讀</p>
+  </div>
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" data-machine="hitachi">1. 日立 (TB4↔TB5)</button>
+    <button type="button" class="tab-btn" data-machine="zixunjia">2. 資訊家 (TB5↔TB6)</button>
+    <button type="button" class="tab-btn" data-machine="tatung">3. 大同 (TB4↔TB5)</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 模擬測試主畫面 -->
+  <div id="simView" class="sim-view">
+    <div class="toolbar">
+      <div class="color-group">
+        <span style="font-size:0.84rem;font-weight:700;color:#bae6fd;background:rgba(12,74,110,0.45);border:1px solid #0284c7;padding:5px 11px;border-radius:999px;">🎨 導線自動分色：依不同電氣節點自動配對不同顏色（同節點同色、不同節點異色）</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn" id="btnUndo">↩ 復原上一條</button>
+        <button type="button" class="btn btn-clear-err" id="btnClearErrors" disabled>🧹 刪除錯誤接線</button>
+        <button type="button" class="btn btn-danger" id="btnReset">🗑 全部清除</button>
+        <button type="button" class="btn btn-load-std" id="btnLoadAnswer">✨ 一鍵載入標準配線</button>
+        <button type="button" class="btn btn-primary" id="btnCheck">✔ 檢查接線判讀</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="board-card">
+        <div class="board-headers">
+          <span id="leftTitle">TB4（現場端 / 保護開關）</span>
+          <span id="rightTitle">TB5（溫控器 PCB / 指示燈）</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="boardSvg" viewBox="0 0 880 780"></svg>
+        </div>
+        <div id="ansLegend" class="ans-legend">
+          💡 <strong>標準答案顯示規則：</strong>虛線採用 <strong>「同節點同色」</strong>（同一等電位迴路使用相同顏色，不同迴路使用不同顏色）與 <strong>「不疊線」</strong>（每條導線配置專屬 X 軸走線通道）。點擊任一實線可單獨刪除學生接線。
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-card">
+          <h2><span>電路判讀結果</span></h2>
+          <div id="statusBanner" class="status-banner">請依序點選兩顆端子螺絲進行接線，完成後點擊「檢查接線判讀」。</div>
+          <ul id="diagList" class="diag-list"></ul>
+        </div>
+
+        <div class="panel-card">
+          <h2><span>目前接線清單</span><span id="wireCountBadge" style="font-size:0.8rem;color:#94a3b8;">已接線：0 條</span></h2>
+          <ul id="wireList" class="wire-list"></ul>
+        </div>
+
+        <div class="panel-card">
+          <h2><span>實務配線重點提示</span></h2>
+          <ul id="notesList" class="notes-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// 一、三台箱型機（日立 / 資訊家 / 大同）端子台與標準答案設定
+// =====================================================================
+const MACHINES = {"hitachi": {"filename": "01_箱型機_日立_端子台模擬接線程式.html", "title": "箱型機（日立）主機配電盤端子台 模擬接線練習(非檢定練習)", "subtitle": "TB4（現場端）↔ TB5（溫控器PCB端）｜微電腦控制迴路實作模擬", "leftTitle": "TB4（現場端 / 保護開關）", "rightTitle": "TB5（溫控器 PCB / 指示燈）", "left": [{"id": "EF3", "label": "EF3", "desc": "電源 220Vac"}, {"id": "EF4", "label": "EF4", "desc": "電源 220Vac"}, {"id": "47C-7", "label": "47C-7", "desc": "相序保護 A接點"}, {"id": "47C-8", "label": "47C-8", "desc": "相序保護 A接點"}, {"id": "26TL-1", "label": "26TL-1", "desc": "吐出溫度開關 B接點"}, {"id": "26TL-2", "label": "26TL-2", "desc": "吐出溫度開關 B接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63D-1", "label": "63D-1", "desc": "高低壓保護 B接點"}, {"id": "63D-2", "label": "63D-2", "desc": "高低壓保護 B接點"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "MF-1", "label": "MF-1", "desc": "風扇馬達線圈 (1)黑 COM"}, {"id": "MF-2", "label": "MF-2", "desc": "風扇馬達線圈 (2)黃 HI"}, {"id": "MF-3", "label": "MF-3", "desc": "風扇馬達線圈 (3)茶 LO"}, {"id": "49F-1", "label": "49F-1", "desc": "風扇溫度保護 B接點"}, {"id": "49F-2", "label": "49F-2", "desc": "風扇溫度保護 B接點"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "26W-1", "label": "26W-1", "desc": "防凍開關 B接點"}, {"id": "26W-2", "label": "26W-2", "desc": "防凍開關 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "52FRL-1", "label": "52FRL-1", "desc": "風扇 指示燈"}, {"id": "52FRL-2", "label": "52FRL-2", "desc": "風扇 指示燈"}, {"id": "R", "label": "R", "desc": "溫控器 AC電源"}, {"id": "S", "label": "S", "desc": "溫控器 AC電源"}, {"id": "PCN1-1", "label": "PCN1-1", "desc": "輸入-26TL/51C/63D 共同點"}, {"id": "PCN1-3", "label": "PCN1-3", "desc": "輸入-26TL 保護訊號"}, {"id": "PCN1-5", "label": "PCN1-5", "desc": "輸入-51C 保護訊號"}, {"id": "PCN1-7", "label": "PCN1-7", "desc": "輸入-63H(63D) 保護訊號"}, {"id": "RY7-4", "label": "RY7-4", "desc": "輸入-電源(EF3)"}, {"id": "P5", "label": "P5", "desc": "輸出-風扇(HI)"}, {"id": "P6", "label": "P6", "desc": "輸出-風扇(LO)"}, {"id": "P7", "label": "P7", "desc": "輸入-電源(EF4)"}, {"id": "PCN7-1", "label": "PCN7-1", "desc": "輸出-MC 壓縮機"}, {"id": "PCN7-3", "label": "PCN7-3", "desc": "輸出-MC 壓縮機"}, {"id": "PCN6-1", "label": "PCN6-1", "desc": "輸入-49F 風扇溫度保護"}, {"id": "PCN6-3", "label": "PCN6-3", "desc": "輸入-49F 風扇溫度保護"}, {"id": "52FT-1", "label": "52FT-1", "desc": "輸入-88A 連鎖保護"}, {"id": "52FT-2", "label": "52FT-2", "desc": "輸入-88A 連鎖保護"}, {"id": "PCN4-3", "label": "PCN4-3", "desc": "輸入-26W 防凍保護"}, {"id": "PCN4-1", "label": "PCN4-1", "desc": "輸入-26W 防凍保護"}], "answerWires": [["EF3", "R", "#dc2626"], ["EF3", "RY7-4", "#dc2626"], ["EF4", "47C-7", "#2563eb"], ["47C-7", "P7", "#2563eb"], ["EF4", "MF-1", "#2563eb"], ["MF-1", "52FRL-2", "#2563eb"], ["47C-8", "S", "#2563eb"], ["PCN1-1", "26TL-1", "#7c3aed"], ["26TL-1", "51C-1", "#7c3aed"], ["51C-1", "63D-1", "#7c3aed"], ["26TL-2", "PCN1-3", "#7c3aed"], ["51C-2", "PCN1-5", "#7c3aed"], ["63D-2", "PCN1-7", "#7c3aed"], ["PCN7-1", "52C-1", "#ea580c"], ["52C-1", "52CRL-1", "#ea580c"], ["PCN7-3", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"], ["P5", "MF-2", "#16a34a"], ["MF-2", "52FRL-1", "#16a34a"], ["P6", "MF-3", "#16a34a"], ["49F-1", "PCN6-1", "#7c3aed"], ["49F-2", "PCN6-3", "#7c3aed"], ["88A-1", "52FT-1", "#7c3aed"], ["88A-2", "52FT-2", "#7c3aed"], ["26W-1", "PCN4-3", "#7c3aed"], ["26W-2", "PCN4-1", "#7c3aed"]], "notes": ["EF3 直接接至溫控器 R 端與 RY7-4，構成主電源 L1 共同節點。", "EF4 接至 47C-7、MF-1(黑 COM)、52FRL-2 與 P7，並由相序保護 47C-8 接至溫控器 S 端。", "PCN1-1 為保護訊號共同端，須將 26TL-1、51C-1、63D-1 並接於此；另一側分別回 PCN1-3、5、7。", "PCN7-1/3 輸出 220Vac 並聯驅動壓縮機 52C 線圈與指示燈 52CRL。"], "mode": "hitachi", "shortName": "箱型機（日立）"}, "zixunjia": {"filename": "02_箱型機_資訊家_端子台模擬接線程式.html", "title": "箱型機（資訊家）主機配電盤端子台 模擬接線練習(非檢定練習)", "subtitle": "TB5（現場端）↔ TB6（23M1 溫控器端）｜微電腦控制迴路實作模擬", "leftTitle": "TB5（現場端 / 保護開關）", "rightTitle": "TB6（23M1 溫控器 / 指示燈）", "left": [{"id": "F-1", "label": "F-1", "desc": "電源 220Vac"}, {"id": "F-2", "label": "F-2", "desc": "電源 220Vac"}, {"id": "47R-1", "label": "47R-1", "desc": "相序保護 A接點"}, {"id": "47R-2", "label": "47R-2", "desc": "相序保護 A接點"}, {"id": "ML-1", "label": "ML-1", "desc": "風向馬達線圈"}, {"id": "ML-2", "label": "ML-2", "desc": "風向馬達線圈"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "52F-1", "label": "52F-1", "desc": "風扇MC 線圈"}, {"id": "52F-2", "label": "52F-2", "desc": "風扇MC 線圈"}, {"id": "49F-1", "label": "49F-1", "desc": "風扇溫度保護 B接點"}, {"id": "49F-2", "label": "49F-2", "desc": "風扇溫度保護 B接點"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63H-1", "label": "63H-1", "desc": "高壓保護 B接點"}, {"id": "63H-2", "label": "63H-2", "desc": "高壓保護 B接點"}, {"id": "63L-1", "label": "63L-1", "desc": "低壓保護 B接點"}, {"id": "63L-2", "label": "63L-2", "desc": "低壓保護 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "52FRL-1", "label": "52FRL-1", "desc": "風扇 指示燈"}, {"id": "52FRL-2", "label": "52FRL-2", "desc": "風扇 指示燈"}, {"id": "L", "label": "L", "desc": "溫控器 AC電源"}, {"id": "N", "label": "N", "desc": "溫控器 AC電源"}, {"id": "SWING", "label": "SWING", "desc": "輸出-風向馬達"}, {"id": "52C1", "label": "52C1", "desc": "輸出-壓縮機"}, {"id": "HI", "label": "HI", "desc": "輸出-風扇"}, {"id": "49F_A", "label": "49F", "desc": "輸入-49F 風扇溫度保護"}, {"id": "49F_B", "label": "49F", "desc": "輸入-49F 風扇溫度保護"}, {"id": "63PW_A", "label": "63PW", "desc": "輸入-88A 連鎖保護"}, {"id": "63PW_B", "label": "63PW", "desc": "輸入-88A 連鎖保護"}, {"id": "63H1_A", "label": "63H1", "desc": "輸入-63H 高壓保護"}, {"id": "63H1_B", "label": "63H1", "desc": "輸入-63H 高壓保護"}, {"id": "51C1_A", "label": "51C1", "desc": "輸入-51C 過載保護"}, {"id": "51C1_B", "label": "51C1", "desc": "輸入-51C 過載保護"}, {"id": "63L1_A", "label": "63L1", "desc": "輸入-63L 低壓保護"}, {"id": "63L1_B", "label": "63L1", "desc": "輸入-63L 低壓保護"}], "answerWires": [["F-1", "47R-1", "#dc2626"], ["47R-2", "L", "#dc2626"], ["F-2", "N", "#2563eb"], ["F-2", "ML-1", "#2563eb"], ["ML-1", "52C-1", "#2563eb"], ["52C-1", "52F-1", "#2563eb"], ["N", "52CRL-1", "#2563eb"], ["52CRL-1", "52FRL-1", "#2563eb"], ["SWING", "ML-2", "#16a34a"], ["52C1", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"], ["HI", "52F-2", "#16a34a"], ["52F-2", "52FRL-2", "#16a34a"], ["49F-1", "49F_A", "#7c3aed"], ["49F-2", "49F_B", "#7c3aed"], ["88A-1", "63PW_A", "#7c3aed"], ["88A-2", "63PW_B", "#7c3aed"], ["63H-1", "63H1_A", "#7c3aed"], ["63H-2", "63H1_B", "#7c3aed"], ["51C-1", "51C1_A", "#7c3aed"], ["51C-2", "51C1_B", "#7c3aed"], ["63L-1", "63L1_A", "#7c3aed"], ["63L-2", "63L1_B", "#7c3aed"]], "notes": ["F-1 經相序保護 47R 常開 A 接點串聯後進入溫控器 L 端。", "F-2 為共同母線，須同時連接 N、ML-1、52CRL-1、52C-1、52FRL-1 與 52F-1。", "23M1 輸出 SWING→ML-2、52C1→52CRL-2+52C-2、HI→52FRL-2+52F-2。", "五組保護/連鎖接點採獨立雙線回授（88A 接至 63PW）。"], "mode": "zixunjia", "shortName": "箱型機（資訊家）"}, "tatung": {"filename": "03_箱型機_大同_端子台模擬接線程式.html", "title": "箱型機（大同）主機配電盤端子台 模擬接線練習(非檢定練習)", "subtitle": "TB4（現場端）↔ TB5（23M1 溫控器 / 風扇電容端）｜微電腦控制迴路實作模擬", "leftTitle": "TB4（現場端 / 保護開關）", "rightTitle": "TB5（23M1 / 風扇電容 / 指示燈）", "left": [{"id": "FuR", "label": "FuR", "desc": "電源 220Vac"}, {"id": "FuT", "label": "FuT", "desc": "電源 220Vac"}, {"id": "52C-1", "label": "52C-1", "desc": "壓縮機MC 線圈"}, {"id": "52C-2", "label": "52C-2", "desc": "壓縮機MC 線圈"}, {"id": "52C-3", "label": "52C-3", "desc": "壓縮機MC B接點"}, {"id": "52C-4", "label": "52C-4", "desc": "壓縮機MC B接點"}, {"id": "CCH-1", "label": "CCH-1", "desc": "曲軸箱 加熱器"}, {"id": "CCH-2", "label": "CCH-2", "desc": "曲軸箱 加熱器"}, {"id": "88A-1", "label": "88A-1", "desc": "冷卻風扇連鎖 A接點"}, {"id": "88A-2", "label": "88A-2", "desc": "冷卻風扇連鎖 A接點"}, {"id": "47C-1", "label": "47C-1", "desc": "相序保護 A接點"}, {"id": "47C-2", "label": "47C-2", "desc": "相序保護 A接點"}, {"id": "51C-1", "label": "51C-1", "desc": "積熱電驛 B接點"}, {"id": "51C-2", "label": "51C-2", "desc": "積熱電驛 B接點"}, {"id": "63H-1", "label": "63H-1", "desc": "高壓保護 B接點"}, {"id": "63H-2", "label": "63H-2", "desc": "高壓保護 B接點"}, {"id": "63L-1", "label": "63L-1", "desc": "低壓保護 B接點"}, {"id": "63L-2", "label": "63L-2", "desc": "低壓保護 B接點"}], "right": [{"id": "52CRL-1", "label": "52CRL-1", "desc": "壓縮機 指示燈"}, {"id": "52CRL-2", "label": "52CRL-2", "desc": "壓縮機 指示燈"}, {"id": "MFRL-1", "label": "MFRL-1", "desc": "風扇 指示燈"}, {"id": "MFRL-2", "label": "MFRL-2", "desc": "風扇 指示燈"}, {"id": "MF-1", "label": "MF-1", "desc": "風扇馬達 (1)白 COM"}, {"id": "MF-2", "label": "MF-2", "desc": "風扇馬達 (2)褐"}, {"id": "MF-3", "label": "MF-3", "desc": "風扇馬達 (3)黑 HI"}, {"id": "C-1", "label": "C-1", "desc": "風扇電容器"}, {"id": "C-2", "label": "C-2", "desc": "風扇電容器"}, {"id": "ACL", "label": "ACL", "desc": "溫控器 AC電源"}, {"id": "ACN", "label": "ACN", "desc": "溫控器 AC電源"}, {"id": "MC1", "label": "MC1", "desc": "輸出-壓縮機"}, {"id": "52F", "label": "52F", "desc": "輸出-風扇"}, {"id": "FS-1", "label": "FS-1", "desc": "輸入-88A 連鎖保護"}, {"id": "FS-2", "label": "FS-2", "desc": "輸入-88A 連鎖保護"}, {"id": "EMG-1", "label": "EMG-1", "desc": "輸入-47C 連鎖保護"}, {"id": "EMG-2", "label": "EMG-2", "desc": "輸入-47C 連鎖保護"}, {"id": "DI1-1", "label": "DI1-1", "desc": "輸入-51C/63L/63H 連鎖"}, {"id": "DI1-2", "label": "DI1-2", "desc": "輸入-51C/63L/63H 連鎖"}], "answerWires": [["FuR", "52C-1", "#dc2626"], ["52C-1", "52C-3", "#dc2626"], ["FuR", "ACN", "#dc2626"], ["ACN", "52CRL-1", "#dc2626"], ["52CRL-1", "MFRL-1", "#dc2626"], ["MFRL-1", "MF-1", "#dc2626"], ["52C-4", "CCH-1", "#92400e"], ["FuT", "CCH-2", "#2563eb"], ["FuT", "ACL", "#2563eb"], ["MC1", "52C-2", "#ea580c"], ["52C-2", "52CRL-2", "#ea580c"], ["MF-2", "C-1", "#92400e"], ["52F", "MF-3", "#16a34a"], ["MF-3", "C-2", "#16a34a"], ["C-2", "MFRL-2", "#16a34a"], ["88A-1", "FS-1", "#7c3aed"], ["88A-2", "FS-2", "#7c3aed"], ["47C-1", "EMG-1", "#7c3aed"], ["47C-2", "EMG-2", "#7c3aed"], ["DI1-1", "51C-1", "#7c3aed"], ["51C-2", "63H-2", "#7c3aed"], ["63H-1", "63L-2", "#7c3aed"], ["63L-1", "DI1-2", "#7c3aed"]], "notes": ["FuR 接 ACN 並作為上端共同母線（接 52C-1、52C-3、52CRL-1、MFRL-1、MF-1 白）。", "FuT 接 ACL 與 CCH-2；曲軸箱加熱器 CCH-1 經 52C-3/4 常閉 B 接點連鎖（停機加熱、運轉斷電）。", "風扇電容 C-1 接 MF-2(褐)；52F 同時輸出至 MF-3(黑)、C-2 與 MFRL-2。", "保護迴路自 DI1-1 經 51C(1→2) → 63H(2→1) → 63L(2→1) 串聯後接回 DI1-2。"], "mode": "tatung", "shortName": "箱型機（大同）"}};
+
+// 高對比 20 色調色盤：供標準答案「同節點同色、不同節點異色」自動分配使用
+const WIRE_PALETTE = [
+  "#f87171", "#60a5fa", "#fb923c", "#4ade80", "#c084fc",
+  "#22d3ee", "#f472b6", "#a3e635", "#d8b4fe", "#fbbf24",
+  "#38bdf8", "#fb7185", "#2dd4bf", "#818cf8", "#facc15",
+  "#ef4444", "#3b82f6", "#22c55e", "#a855f7", "#06b6d4"
+];
+
+let currentKey = "hitachi";  // 目前選中的機型（hitachi / zixunjia / tatung）
+// 各自保存三台機型的學生接線陣列，切換機型不會遺失已接線路
+const wiresByMachine = { hitachi: [], zixunjia: [], tatung: [] };
+const errorIndicesByMachine = { hitachi: new Set(), zixunjia: new Set(), tatung: new Set() };
+let selectedId = null;       // 目前選取中的第一顆端子 ID
+let showAnswer = false;      // 是否顯示標準答案（同節點同色・不疊線）
+let posMap = {};             // 當前機型的端子螺絲畫布座標表
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("boardSvg");
+
+function el(tag, attrs, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// =====================================================================
+// 二、端子台螺絲座標重建（切換機型時同步更新標題、備註與座標）
+// =====================================================================
+function rebuildMachineView() {
+  const cfg = MACHINES[currentKey];
+  document.getElementById("pageTitle").textContent = "勞動部勞動力發展署中彰投分署 冷凍空調職類｜" + cfg.title;
+  document.getElementById("pageSub").textContent = cfg.subtitle + "｜支援「同節點同色・不疊線」標準解答與即時電路判讀";
+  document.getElementById("leftTitle").textContent = cfg.leftTitle;
+  document.getElementById("rightTitle").textContent = cfg.rightTitle;
+
+  const ROW_H = 34, TOP_Y = 20;
+  const maxRows = Math.max(cfg.left.length, cfg.right.length);
+  svg.setAttribute("viewBox", "0 0 880 " + (TOP_Y * 2 + maxRows * ROW_H));
+
+  posMap = {};
+  cfg.left.forEach((t, i) => {
+    posMap[t.id] = { side: "L", idx: i, x: 245, y: TOP_Y + i * ROW_H + ROW_H / 2, term: t };
+  });
+  cfg.right.forEach((t, i) => {
+    posMap[t.id] = { side: "R", idx: i, x: 635, y: TOP_Y + i * ROW_H + ROW_H / 2, term: t };
+  });
+
+  const notesUl = document.getElementById("notesList");
+  notesUl.innerHTML = "";
+  cfg.notes.forEach(n => {
+    const li = document.createElement("li");
+    li.textContent = n;
+    notesUl.appendChild(li);
+  });
+}
+
+// =====================================================================
+// 三、「同節點同色」與「不疊線」專用通道演算法
+// =====================================================================
+function computeNodeColors(edgePairs, map) {
+  const parent = {};
+  Object.keys(map).forEach(k => parent[k] = k);
+  function find(x) {
+    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    return x;
+  }
+  function union(a, b) {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent[ra] = rb;
+  }
+  edgePairs.forEach(w => {
+    if (map[w[0]] && map[w[1]]) union(w[0], w[1]);
+  });
+  const rootColor = {};
+  let colorIdx = 0;
+  edgePairs.forEach(w => {
+    if (!map[w[0]]) return;
+    const r = find(w[0]);
+    if (!rootColor[r]) {
+      rootColor[r] = WIRE_PALETTE[colorIdx % WIRE_PALETTE.length];
+      colorIdx++;
+    }
+  });
+  return { find, rootColor };
+}
+
+function computeLanes(edgePairs, map) {
+  let l = 0, r = 0, lr = 0;
+  edgePairs.forEach(pair => {
+    const p1 = map[pair[0]], p2 = map[pair[1]];
+    if (!p1 || !p2) return;
+    if (p1.side === "L" && p2.side === "L") l++;
+    else if (p1.side === "R" && p2.side === "R") r++;
+    else lr++;
+  });
+  return { l, r, lr };
+}
+
+function routePathUnique(p1, p2, counters, totals, offset) {
+  const dx = offset || 0;
+  // 圓滑貝茲曲線走線模式（對齊冷凍庫 TB2/TB3 樣式）
+  if (p1.side === "L" && p2.side === "L") {
+    const idx = counters.l++;
+    const bulge = Math.min(252, 54 + (idx % 12) * 18) + dx;
+    return `M ${p1.x} ${p1.y} C ${(p1.x + bulge).toFixed(1)} ${p1.y}, ${(p2.x + bulge).toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
+  if (p1.side === "R" && p2.side === "R") {
+    const idx = counters.r++;
+    const bulge = Math.min(252, 54 + (idx % 12) * 18) + dx;
+    return `M ${p1.x} ${p1.y} C ${(p1.x - bulge).toFixed(1)} ${p1.y}, ${(p2.x - bulge).toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
+  const idx = counters.lr++;
+  const midX = (p1.x + p2.x) / 2 + ((idx % 5) - 2) * 20 + dx;
+  return `M ${p1.x} ${p1.y} C ${midX.toFixed(1)} ${p1.y}, ${midX.toFixed(1)} ${p2.y}, ${p2.x} ${p2.y}`;
+}
+
+// =====================================================================
+// 四、畫面繪製函式（端子台、標準答案同節點同色不疊線、學生實線）
+// =====================================================================
+function renderBoard() {
+  const cfg = MACHINES[currentKey];
+  const wires = wiresByMachine[currentKey];
+  const ROW_H = 34, TOP_Y = 20;
+  svg.innerHTML = "";
+
+  // 繪製左側端子台
+  const leftGroup = el("g");
+  cfg.left.forEach((t, i) => {
+    const y = TOP_Y + i * ROW_H, cy = y + ROW_H / 2;
+    const lRow = el("rect", { x: 10, y: y, width: 255, height: ROW_H, fill: selectedId === t.id ? "#1e3a5f" : (i % 2 === 0 ? "#0f172a" : "#131c31"), stroke: selectedId === t.id ? "#38bdf8" : "#334155", style: "cursor:pointer" });
+    lRow.addEventListener("click", () => handleTermClick(t.id));
+    leftGroup.appendChild(lRow);
+    leftGroup.appendChild(el("text", { x: 18, y: cy + 5, "font-size": "12.5", "font-weight": "700", fill: "#f8fafc", "pointer-events": "none" }, t.label));
+    leftGroup.appendChild(el("text", { x: 86, y: cy + 4, "font-size": "11", fill: "#94a3b8", "pointer-events": "none" }, t.desc));
+
+    const node = el("g", { class: "term-node" + (selectedId === t.id ? " selected" : ""), "data-id": t.id });
+    node.appendChild(el("circle", { cx: 245, cy: cy, r: 16, fill: "transparent" }));
+    node.appendChild(el("circle", { cx: 245, cy: cy, r: 10, class: "screw-ring", fill: "#334155", stroke: "#cbd5e1", "stroke-width": "1.5" }));
+    node.appendChild(el("line", { x1: 240, y1: cy, x2: 250, y2: cy, stroke: "#e2e8f0", "stroke-width": "1.5" }));
+    node.appendChild(el("line", { x1: 245, y1: cy - 5, x2: 245, y2: cy + 5, stroke: "#e2e8f0", "stroke-width": "1.5" }));
+    node.addEventListener("click", () => handleTermClick(t.id));
+    leftGroup.appendChild(node);
+  });
+  svg.appendChild(leftGroup);
+
+  // 繪製右側端子台
+  const rightGroup = el("g");
+  cfg.right.forEach((t, i) => {
+    const y = TOP_Y + i * ROW_H, cy = y + ROW_H / 2;
+    const rRow = el("rect", { x: 615, y: y, width: 255, height: ROW_H, fill: selectedId === t.id ? "#1e3a5f" : (i % 2 === 0 ? "#0f172a" : "#131c31"), stroke: selectedId === t.id ? "#38bdf8" : "#334155", style: "cursor:pointer" });
+    rRow.addEventListener("click", () => handleTermClick(t.id));
+    rightGroup.appendChild(rRow);
+    rightGroup.appendChild(el("text", { x: 660, y: cy + 5, "font-size": "12.5", "font-weight": "700", fill: "#fda4af", "pointer-events": "none" }, t.label));
+    rightGroup.appendChild(el("text", { x: 726, y: cy + 4, "font-size": "10.5", fill: "#94a3b8", "pointer-events": "none" }, t.desc));
+
+    const node = el("g", { class: "term-node" + (selectedId === t.id ? " selected" : ""), "data-id": t.id });
+    node.appendChild(el("circle", { cx: 635, cy: cy, r: 16, fill: "transparent" }));
+    node.appendChild(el("circle", { cx: 635, cy: cy, r: 10, class: "screw-ring", fill: "#334155", stroke: "#cbd5e1", "stroke-width": "1.5" }));
+    node.appendChild(el("line", { x1: 630, y1: cy, x2: 640, y2: cy, stroke: "#e2e8f0", "stroke-width": "1.5" }));
+    node.appendChild(el("line", { x1: 635, y1: cy - 5, x2: 635, y2: cy + 5, stroke: "#e2e8f0", "stroke-width": "1.5" }));
+    node.addEventListener("click", () => handleTermClick(t.id));
+    rightGroup.appendChild(node);
+  });
+  svg.appendChild(rightGroup);
+
+  // 若開啟「顯示標準答案」，以「同節點同色・不疊線」繪製標準答案虛線
+  if (showAnswer) {
+    const ansG = el("g", { opacity: "0.88" });
+    const ansColors = computeNodeColors(cfg.answerWires, posMap);
+    const ansTotals = computeLanes(cfg.answerWires, posMap);
+    const ansCounters = { l: 0, r: 0, lr: 0 };
+    cfg.answerWires.forEach(w => {
+      const p1 = posMap[w[0]], p2 = posMap[w[1]];
+      if (!p1 || !p2) return;
+      const d = routePathUnique(p1, p2, ansCounters, ansTotals, 0);
+      const col = ansColors.rootColor[ansColors.find(w[0])] || w[2];
+      ansG.appendChild(el("path", { d: d, fill: "none", stroke: "#ffffff", "stroke-width": "5.5", "stroke-linecap": "round", opacity: "0.9" }));
+      ansG.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": "3.4", "stroke-dasharray": "7,4", "stroke-linecap": "round" }));
+      ansG.appendChild(el("circle", { cx: p1.x, cy: p1.y, r: 3.8, fill: col }));
+      ansG.appendChild(el("circle", { cx: p2.x, cy: p2.y, r: 3.8, fill: col }));
+    });
+    svg.appendChild(ansG);
+  }
+
+  // 繪製學生目前連接的所有實線（依不同節點自動分配不同顏色，且各線不重疊）
+  const wireG = el("g");
+  const stuPairs = wires.map(w => [w.a, w.b]);
+  const stuColors = computeNodeColors(stuPairs, posMap);
+  const stuTotals = computeLanes(stuPairs, posMap);
+  const stuCounters = { l: 0, r: 0, lr: 0 };
+  const errSet = errorIndicesByMachine[currentKey];
+  wires.forEach((w, idx) => {
+    const p1 = posMap[w.a], p2 = posMap[w.b];
+    if (!p1 || !p2) return;
+    const isErr = errSet.has(idx);
+    const d = routePathUnique(p1, p2, stuCounters, stuTotals, showAnswer ? 3 : 0);
+    const col = isErr ? "#ef4444" : (stuColors.rootColor[stuColors.find(w.a)] || "#2563eb");
+    const halo = el("path", { d: d, fill: "none", stroke: isErr ? "#fde047" : "#ffffff", "stroke-width": isErr ? "7.5" : "6", "stroke-linecap": "round" });
+    const path = el("path", { d: d, fill: "none", stroke: col, "stroke-width": isErr ? "4.2" : "3.4", "stroke-linecap": "round", class: "wire-path" + (isErr ? " wire-err" : "") });
+    path.addEventListener("click", () => { removeWire(idx); });
+    wireG.appendChild(halo);
+    wireG.appendChild(path);
+    wireG.appendChild(el("circle", { cx: p1.x, cy: p1.y, r: isErr ? 5 : 4, fill: col }));
+    wireG.appendChild(el("circle", { cx: p2.x, cy: p2.y, r: isErr ? 5 : 4, fill: col }));
+  });
+  const btnClearErr = document.getElementById("btnClearErrors");
+  if (btnClearErr) {
+    btnClearErr.disabled = errSet.size === 0;
+    btnClearErr.textContent = errSet.size > 0 ? `🧹 刪除錯誤接線 (${errSet.size})` : "🧹 刪除錯誤接線";
+  }
+  svg.appendChild(wireG);
+
+  updateWireList(stuColors);
+}
+
+function handleTermClick(id) {
+  const wires = wiresByMachine[currentKey];
+  if (selectedId === null) {
+    selectedId = id;
+    renderBoard();
+    return;
+  }
+  if (selectedId === id) {
+    selectedId = null;
+    renderBoard();
+    return;
+  }
+  const exists = wires.some(w => (w.a === selectedId && w.b === id) || (w.a === id && w.b === selectedId));
+  if (!exists) {
+    const degA = wires.reduce((n, w) => n + ((w.a === selectedId || w.b === selectedId) ? 1 : 0), 0);
+    const degB = wires.reduce((n, w) => n + ((w.a === id || w.b === id) ? 1 : 0), 0);
+    if (degA >= 2 || degB >= 2) {
+      const fullIds = [];
+      if (degA >= 2) fullIds.push(posMap[selectedId].term.label);
+      if (degB >= 2) fullIds.push(posMap[id].term.label);
+      const banner = document.getElementById("statusBanner");
+      if (banner) {
+        banner.className = "status-banner fail";
+        banner.textContent = `⚠️ 單一端子最多只能接 2 條線！（${fullIds.join("、")} 已滿）`;
+      }
+      selectedId = null;
+      renderBoard();
+      return;
+    }
+    wires.push({ a: selectedId, b: id });
+    errorIndicesByMachine[currentKey].clear();
+  }
+  selectedId = null;
+  renderBoard();
+}
+
+function removeWire(idx) {
+  wiresByMachine[currentKey].splice(idx, 1);
+  errorIndicesByMachine[currentKey].clear();
+  renderBoard();
+}
+
+function updateWireList(stuColors) {
+  const wires = wiresByMachine[currentKey];
+  document.getElementById("wireCountBadge").textContent = "已接線：" + wires.length + " 條";
+  const ul = document.getElementById("wireList");
+  ul.innerHTML = "";
+  if (wires.length === 0) {
+    const li = document.createElement("li");
+    li.style.color = "#94a3b8";
+    li.textContent = "尚未建立任何連線";
+    ul.appendChild(li);
+    return;
+  }
+  const errSet = errorIndicesByMachine[currentKey];
+  wires.forEach((w, idx) => {
+    const isErr = errSet.has(idx);
+    const col = isErr ? "#ef4444" : (stuColors ? (stuColors.rootColor[stuColors.find(w.a)] || "#2563eb") : w.color);
+    const li = document.createElement("li");
+    if (isErr) li.className = "err-item";
+    const span = document.createElement("span");
+    span.innerHTML = `<span class="dot" style="background:${col};margin-right:6px;"></span><strong>${posMap[w.a].term.label}</strong> ↔ <strong>${posMap[w.b].term.label}</strong>${isErr ? " <span style='font-size:0.75rem;font-weight:700;'>(⚠️ 錯誤)</span>" : ""}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wire-del";
+    btn.textContent = "×";
+    btn.title = "刪除此連線";
+    btn.addEventListener("click", () => removeWire(idx));
+    li.appendChild(span);
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+}
+
+// =====================================================================
+// 五、電路判讀核心演算法（並查集 Union-Find + 等效電路 & 跨迴路短路偵測）
+// =====================================================================
+
+// =====================================================================
+// 四之一、錯誤接線偵測規則（依各機型允許的功能群組與禁止短路對）
+// =====================================================================
+const WIRE_RULES = {
+  hitachi: {
+    groups: [
+      ["EF3", "R", "RY7-4"],
+      ["EF4", "47C-7", "MF-1", "52FRL-2", "P7"],
+      ["47C-8", "S"],
+      ["PCN7-1", "PCN7-3", "52C-1", "52C-2", "52CRL-1", "52CRL-2"],
+      ["P5", "MF-2", "52FRL-1"],
+      ["P6", "MF-3"],
+      ["PCN1-1", "PCN1-3", "PCN1-5", "PCN1-7", "26TL-1", "26TL-2", "51C-1", "51C-2", "63D-1", "63D-2"],
+      ["49F-1", "49F-2", "PCN6-1", "PCN6-3"],
+      ["88A-1", "88A-2", "52FT-1", "52FT-2"],
+      ["26W-1", "26W-2", "PCN4-3", "PCN4-1"]
+    ],
+    forbidden: [
+      ["PCN7-1", "PCN7-3"], ["52C-1", "52C-2"], ["52CRL-1", "52CRL-2"],
+      ["PCN1-1", "PCN1-3"], ["PCN1-1", "PCN1-5"], ["PCN1-1", "PCN1-7"],
+      ["PCN1-3", "PCN1-5"], ["PCN1-3", "PCN1-7"], ["PCN1-5", "PCN1-7"],
+      ["26TL-1", "26TL-2"], ["51C-1", "51C-2"], ["63D-1", "63D-2"],
+      ["49F-1", "49F-2"], ["PCN6-1", "PCN6-3"],
+      ["88A-1", "88A-2"], ["52FT-1", "52FT-2"],
+      ["26W-1", "26W-2"], ["PCN4-3", "PCN4-1"]
+    ]
+  },
+  zixunjia: {
+    groups: [
+      ["F-1", "47R-1"],
+      ["47R-2", "L"],
+      ["F-2", "N", "ML-1", "52CRL-1", "52C-1", "52FRL-1", "52F-1"],
+      ["SWING", "ML-2"],
+      ["52C1", "52CRL-2", "52C-2"],
+      ["HI", "52FRL-2", "52F-2"],
+      ["49F-1", "49F-2", "49F_A", "49F_B"],
+      ["88A-1", "88A-2", "63PW_A", "63PW_B"],
+      ["63H-1", "63H-2", "63H1_A", "63H1_B"],
+      ["51C-1", "51C-2", "51C1_A", "51C1_B"],
+      ["63L-1", "63L-2", "63L1_A", "63L1_B"]
+    ],
+    forbidden: [
+      ["F-1", "L"], ["47R-1", "47R-2"],
+      ["F-2", "SWING"], ["F-2", "52C1"], ["F-2", "HI"],
+      ["N", "SWING"], ["N", "52C1"], ["N", "HI"],
+      ["SWING", "52C1"], ["SWING", "HI"], ["52C1", "HI"],
+      ["ML-1", "ML-2"], ["52C-1", "52C-2"], ["52CRL-1", "52CRL-2"], ["52F-1", "52F-2"], ["52FRL-1", "52FRL-2"],
+      ["49F-1", "49F-2"], ["49F_A", "49F_B"],
+      ["88A-1", "88A-2"], ["63PW_A", "63PW_B"],
+      ["63H-1", "63H-2"], ["63H1_A", "63H1_B"],
+      ["51C-1", "51C-2"], ["51C1_A", "51C1_B"],
+      ["63L-1", "63L-2"], ["63L1_A", "63L1_B"]
+    ]
+  },
+  tatung: {
+    groups: [
+      ["FuR", "ACN", "52C-1", "52C-3", "52CRL-1", "MFRL-1", "MF-1"],
+      ["FuT", "ACL", "CCH-2"],
+      ["52C-4", "CCH-1"],
+      ["MC1", "52C-2", "52CRL-2"],
+      ["MF-2", "C-1"],
+      ["52F", "MF-3", "C-2", "MFRL-2"],
+      ["88A-1", "88A-2", "FS-1", "FS-2"],
+      ["47C-1", "47C-2", "EMG-1", "EMG-2"],
+      ["DI1-1", "51C-1"],
+      ["51C-2", "63H-2"],
+      ["63H-1", "63L-2"],
+      ["63L-1", "DI1-2"]
+    ],
+    forbidden: [
+      ["88A-1", "88A-2"], ["FS-1", "FS-2"],
+      ["47C-1", "47C-2"], ["EMG-1", "EMG-2"],
+      ["DI1-1", "DI1-2"], ["51C-1", "51C-2"], ["63L-1", "63L-2"], ["63H-1", "63H-2"]
+    ]
+  }
+};
+
+function findErrorWireIndices(key, wires, uf) {
+  const rule = WIRE_RULES[key];
+  const errSet = new Set();
+  const groupOf = {};
+  rule.groups.forEach((g, gIdx) => g.forEach(id => groupOf[id] = gIdx));
+
+  // 找出所有發生禁止短路的連通元件代表根節點
+  const badRoots = new Set();
+  rule.forbidden.forEach(([x, y]) => {
+    if (uf.same(x, y)) badRoots.add(uf.find(x));
+  });
+
+  wires.forEach((w, idx) => {
+    const ga = groupOf[w.a], gb = groupOf[w.b];
+    if (ga === undefined || gb === undefined || ga !== gb) {
+      errSet.add(idx);
+      return;
+    }
+    if (badRoots.has(uf.find(w.a))) {
+      errSet.add(idx);
+    }
+  });
+  return errSet;
+}
+
+function buildUF(edgeList) {
+  const parent = {};
+  Object.keys(posMap).forEach(k => parent[k] = k);
+  function find(x) {
+    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    return x;
+  }
+  function union(a, b) {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent[ra] = rb;
+  }
+  edgeList.forEach(e => union(e.a, e.b));
+  return { find, same: (a, b) => find(a) === find(b) };
+}
+
+function checkCircuit() {
+  const wires = wiresByMachine[currentKey];
+  const uf = buildUF(wires);
+  errorIndicesByMachine[currentKey] = findErrorWireIndices(currentKey, wires, uf);
+  const results = [];
+  let okCount = 0;
+  let totalChecks = 0;
+
+  function addRes(ok, msg) {
+    totalChecks++;
+    if (ok) okCount++;
+    results.push({ ok, msg });
+  }
+
+  function checkGroup(name, nodes) {
+    const root = uf.find(nodes[0]);
+    const missing = nodes.filter(n => uf.find(n) !== root);
+    if (missing.length === 0) {
+      addRes(true, `${name}：連線完整 (${nodes.map(n=>posMap[n].term.label).join(" - ")})`);
+    } else {
+      addRes(false, `${name}：未完成連通（尚缺 ${missing.map(n=>posMap[n].term.label).join("、")}）`);
+    }
+  }
+
+  function checkPair(name, a1, a2, b1, b2) {
+    const opt1 = uf.same(a1, b1) && uf.same(a2, b2) && !uf.same(a1, a2);
+    const opt2 = uf.same(a1, b2) && uf.same(a2, b1) && !uf.same(a1, a2);
+    if (opt1 || opt2) {
+      addRes(true, `${name}：接線正確`);
+    } else if (uf.same(a1, a2) || uf.same(b1, b2)) {
+      addRes(false, `${name}：兩端短路（接點不可自相短接）`);
+    } else {
+      addRes(false, `${name}：未接通或接線不完整`);
+    }
+  }
+
+  function checkNoShort(name, n1, n2) {
+    if (uf.same(n1, n2)) {
+      addRes(false, `⚠️ 短路異常：${posMap[n1].term.label} 與 ${posMap[n2].term.label} 不可直接短接！`);
+    }
+  }
+
+  function checkCrossIsolation(netRepresentatives) {
+    let crossErr = false;
+    for (let i = 0; i < netRepresentatives.length; i++) {
+      for (let j = i + 1; j < netRepresentatives.length; j++) {
+        const a = netRepresentatives[i], b = netRepresentatives[j];
+        if (uf.same(a, b)) {
+          addRes(false, `⚠️ 跨迴路誤接：${posMap[a].term.label} 與 ${posMap[b].term.label} 屬於不同迴路，不可相通！`);
+          crossErr = true;
+        }
+      }
+    }
+    if (!crossErr) {
+      addRes(true, "迴路隔離檢查：無跨迴路短路或誤接");
+    }
+  }
+
+  // 單一端子最多 2 條線規則檢核
+  const termDeg = {};
+  wires.forEach(w => {
+    termDeg[w.a] = (termDeg[w.a] || 0) + 1;
+    termDeg[w.b] = (termDeg[w.b] || 0) + 1;
+  });
+  const overTerms = Object.entries(termDeg).filter(([, d]) => d > 2);
+  if (overTerms.length === 0) {
+    addRes(true, "單端子線數限制 (≤ 2 條)：全部符合規範");
+  } else {
+    addRes(false, `單端子線數超過 2 條：${overTerms.map(([tid, d]) => `${posMap[tid] ? posMap[tid].term.label : tid}(${d}條)`).join("、")}`);
+  }
+
+  if (currentKey === "hitachi") {
+    checkNoShort("電源 L1/L2", "EF3", "EF4");
+    checkGroup("主電源 L1 共同節點 (EF3 / R / RY7-4)", ["EF3", "R", "RY7-4"]);
+    checkGroup("主電源 L2 共同節點 (EF4 / 47C-7 / MF-1 / 52FRL-2 / P7)", ["EF4", "47C-7", "MF-1", "52FRL-2", "P7"]);
+    checkGroup("相序保護 47C-8 至溫控器 S", ["47C-8", "S"]);
+    checkNoShort("風扇電源 RY7-4/P7", "RY7-4", "P7");
+
+    const cOpt1 = uf.same("PCN7-1","52C-1") && uf.same("PCN7-1","52CRL-1") && uf.same("PCN7-3","52C-2") && uf.same("PCN7-3","52CRL-2") && !uf.same("PCN7-1","PCN7-3");
+    const cOpt2 = uf.same("PCN7-1","52C-2") && uf.same("PCN7-1","52CRL-2") && uf.same("PCN7-3","52C-1") && uf.same("PCN7-3","52CRL-1") && !uf.same("PCN7-1","PCN7-3");
+    addRes(cOpt1 || cOpt2, (cOpt1 || cOpt2) ? "壓縮機 MC 與指示燈 52CRL：並聯接線正確" : "壓縮機 MC 與指示燈 52CRL：請將 52C 與 52CRL 並聯接至 PCN7-1 / PCN7-3");
+
+    checkGroup("風扇高速輸出 (HI) 與風扇燈", ["P5", "MF-2", "52FRL-1"]);
+    checkGroup("風扇低速輸出 (LO)", ["P6", "MF-3"]);
+
+    const p26 = (uf.same("PCN1-1","26TL-1") && uf.same("26TL-2","PCN1-3")) || (uf.same("PCN1-1","26TL-2") && uf.same("26TL-1","PCN1-3"));
+    const p51 = (uf.same("PCN1-1","51C-1") && uf.same("51C-2","PCN1-5")) || (uf.same("PCN1-1","51C-2") && uf.same("51C-1","PCN1-5"));
+    const p63 = (uf.same("PCN1-1","63D-1") && uf.same("63D-2","PCN1-7")) || (uf.same("PCN1-1","63D-2") && uf.same("63D-1","PCN1-7"));
+    addRes(p26 && !uf.same("PCN1-1","PCN1-3"), p26 && !uf.same("PCN1-1","PCN1-3") ? "吐出溫度保護 26TL (PCN1-1/3)：接線正確" : "吐出溫度保護 26TL：未正確接於 PCN1-1 與 PCN1-3");
+    addRes(p51 && !uf.same("PCN1-1","PCN1-5"), p51 && !uf.same("PCN1-1","PCN1-5") ? "積熱電驛保護 51C (PCN1-1/5)：接線正確" : "積熱電驛保護 51C：未正確接於 PCN1-1 與 PCN1-5");
+    addRes(p63 && !uf.same("PCN1-1","PCN1-7"), p63 && !uf.same("PCN1-1","PCN1-7") ? "高低壓保護 63D (PCN1-1/7)：接線正確" : "高低壓保護 63D：未正確接於 PCN1-1 與 PCN1-7");
+
+    checkPair("風扇溫度保護 49F (PCN6)", "49F-1", "49F-2", "PCN6-1", "PCN6-3");
+    checkPair("冷卻風扇連鎖 88A (52FT)", "88A-1", "88A-2", "52FT-1", "52FT-2");
+    checkPair("防凍保護 26W (PCN4)", "26W-1", "26W-2", "PCN4-3", "PCN4-1");
+
+    checkCrossIsolation(["EF3", "EF4", "S", "PCN7-1", "PCN7-3", "P5", "P6", "PCN1-1", "PCN1-3", "PCN1-5", "PCN1-7", "PCN6-1", "PCN6-3", "52FT-1", "52FT-2", "PCN4-3", "PCN4-1"]);
+  } else if (currentKey === "zixunjia") {
+    checkNoShort("電源 F-1/F-2", "F-1", "F-2");
+    checkGroup("主電源 L1 (F-1 ↔ 47R-1)", ["F-1", "47R-1"]);
+    checkGroup("相序保護輸出至 L 端 (47R-2 ↔ L)", ["47R-2", "L"]);
+    checkNoShort("相序接點 47R-1/47R-2", "47R-1", "47R-2");
+    checkGroup("主電源 F-2 共同母線 (N / ML-1 / 52CRL-1 / 52C-1 / 52FRL-1 / 52F-1)", ["F-2", "N", "ML-1", "52CRL-1", "52C-1", "52FRL-1", "52F-1"]);
+    checkGroup("風向馬達輸出 SWING (接 ML-2)", ["SWING", "ML-2"]);
+    checkGroup("壓縮機輸出 52C1 (接 52CRL-2、52C-2)", ["52C1", "52CRL-2", "52C-2"]);
+    checkGroup("風扇輸出 HI (接 52FRL-2、52F-2)", ["HI", "52FRL-2", "52F-2"]);
+
+    checkPair("風扇溫度保護 49F", "49F-1", "49F-2", "49F_A", "49F_B");
+    checkPair("冷卻風扇連鎖 88A (63PW)", "88A-1", "88A-2", "63PW_A", "63PW_B");
+    checkPair("高壓保護 63H (63H1)", "63H-1", "63H-2", "63H1_A", "63H1_B");
+    checkPair("積熱電驛保護 51C (51C1)", "51C-1", "51C-2", "51C1_A", "51C1_B");
+    checkPair("低壓保護 63L (63L1)", "63L-1", "63L-2", "63L1_A", "63L1_B");
+
+    checkCrossIsolation(["F-1", "L", "F-2", "SWING", "52C1", "HI", "49F_A", "49F_B", "63PW_A", "63PW_B", "63H1_A", "63H1_B", "51C1_A", "51C1_B", "63L1_A", "63L1_B"]);
+  } else if (currentKey === "tatung") {
+    checkNoShort("電源 FuR/FuT", "FuR", "FuT");
+    checkGroup("主電源 FuR 共同線 (接 ACN 與負載共同側)", ["FuR", "ACN", "52C-1", "52C-3", "52CRL-1", "MFRL-1", "MF-1"]);
+    checkGroup("主電源 FuT (接 ACL 與 CCH-2)", ["FuT", "ACL", "CCH-2"]);
+    const cchOk = uf.same("52C-4", "CCH-1") && !uf.same("FuR", "CCH-1") && !uf.same("FuT", "CCH-1");
+    addRes(cchOk, cchOk ? "曲軸箱加熱器 CCH (經 52C-3/4 B接點連鎖)：接線正確" : "曲軸箱加熱器 CCH：請將 52C-4 接 CCH-1，CCH-2 回 FuT");
+    checkGroup("壓縮機輸出 MC1 與指示燈 52CRL", ["MC1", "52C-2", "52CRL-2"]);
+    const capOk = uf.same("MF-2", "C-1") && !uf.same("MF-2", "FuR") && !uf.same("MF-2", "52F");
+    addRes(capOk, capOk ? "風扇啟動電容接線 (MF-2 褐 ↔ C-1)：接線正確" : "風扇啟動電容：請將 MF-2(褐) 與 C-1 相接");
+    checkGroup("風扇輸出 52F (接 MF-3 黑、C-2、MFRL-2)", ["52F", "MF-3", "C-2", "MFRL-2"]);
+    checkPair("冷卻風扇連鎖 88A (FS)", "88A-1", "88A-2", "FS-1", "FS-2");
+    checkPair("相序保護 47C (EMG)", "47C-1", "47C-2", "EMG-1", "EMG-2");
+
+    checkGroup("保護串聯第 1 段 (DI1-1 ↔ 51C-1)", ["DI1-1", "51C-1"]);
+    checkGroup("保護串聯第 2 段 (51C-2 ↔ 63H-2)", ["51C-2", "63H-2"]);
+    checkGroup("保護串聯第 3 段 (63H-1 ↔ 63L-2)", ["63H-1", "63L-2"]);
+    checkGroup("保護串聯第 4 段 (63L-1 ↔ DI1-2)", ["63L-1", "DI1-2"]);
+
+    checkCrossIsolation(["FuR", "FuT", "CCH-1", "MC1", "MF-2", "52F", "FS-1", "FS-2", "EMG-1", "EMG-2", "DI1-1", "51C-2", "63H-1", "DI1-2"]);
+  }
+
+  const errCount = errorIndicesByMachine[currentKey].size;
+  if (errCount > 0) {
+    addRes(false, `⚠️ 偵測到 ${errCount} 條錯誤或跨迴路接線（已於圖面紅黃閃爍標示，請按「刪除錯誤接線」修正）`);
+  }
+
+  const banner = document.getElementById("statusBanner");
+  const diagList = document.getElementById("diagList");
+  diagList.innerHTML = "";
+  const allPass = okCount === totalChecks && totalChecks > 0;
+  banner.className = "status-banner " + (allPass ? "pass" : "fail");
+  banner.textContent = allPass
+    ? `✅ 恭喜！${MACHINES[currentKey].shortName} 接線完全正確（${okCount}/${totalChecks} 項檢核通過，100 分）`
+    : `❌ 尚有 ${totalChecks - okCount} 項接線異常（通過 ${okCount}/${totalChecks} 項），請依下方診斷修正：`;
+
+  results.forEach(r => {
+    const li = document.createElement("li");
+    li.className = r.ok ? "ok" : "err";
+    li.textContent = (r.ok ? "✔ " : "✘ ") + r.msg;
+    diagList.appendChild(li);
+  });
+  renderBoard();
+}
+
+function resetDiagBanner() {
+  const banner = document.getElementById("statusBanner");
+  banner.className = "status-banner";
+  banner.textContent = "請依序點選兩顆端子螺絲進行接線，完成後點擊「檢查接線判讀」。";
+  document.getElementById("diagList").innerHTML = "";
+}
+
+// =====================================================================
+// 六、機型切換、程式碼分頁與按鈕事件綁定
+// =====================================================================
+document.querySelectorAll(".tab-btn[data-machine]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    currentKey = btn.dataset.machine;
+    selectedId = null;
+    rebuildMachineView();
+    resetDiagBanner();
+    renderBoard();
+  });
+});
+
+
+document.querySelectorAll(".color-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeColor = btn.dataset.color;
+  });
+});
+
+document.getElementById("btnUndo").addEventListener("click", () => {
+  wiresByMachine[currentKey].pop();
+  errorIndicesByMachine[currentKey].clear();
+  selectedId = null;
+  renderBoard();
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  wiresByMachine[currentKey] = [];
+  errorIndicesByMachine[currentKey].clear();
+  selectedId = null;
+  resetDiagBanner();
+  renderBoard();
+});
+
+document.getElementById("btnLoadAnswer").addEventListener("click", () => {
+  const cfg = MACHINES[currentKey];
+  wiresByMachine[currentKey] = cfg.answerWires.map(w => ({ a: w[0], b: w[1] }));
+  errorIndicesByMachine[currentKey].clear();
+  selectedId = null;
+  showAnswer = false;
+  const banner = document.getElementById("statusBanner");
+  if (banner) {
+    banner.className = "status-banner";
+    banner.textContent = `已載入「${cfg.shortName || currentKey}」標準配線（${wiresByMachine[currentKey].length} 條），請點擊「檢查接線判讀」進行驗證。`;
+  }
+  renderBoard();
+});
+
+document.getElementById("btnClearErrors").addEventListener("click", () => {
+  const errSet = errorIndicesByMachine[currentKey];
+  if (errSet.size === 0) return;
+  const removedCount = errSet.size;
+  wiresByMachine[currentKey] = wiresByMachine[currentKey].filter((_, idx) => !errSet.has(idx));
+  errorIndicesByMachine[currentKey].clear();
+  selectedId = null;
+  const banner = document.getElementById("statusBanner");
+  banner.className = "status-banner";
+  banner.textContent = `已刪除 ${removedCount} 條錯誤接線，請重新連線後再點擊「檢查接線判讀」。`;
+  document.getElementById("diagList").innerHTML = "";
+  renderBoard();
+});
+
+document.getElementById("btnCheck").addEventListener("click", checkCircuit);
+
+rebuildMachineView();
+renderBoard();
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && selectedId !== null) {
+    selectedId = null;
+    renderBoard();
+  }
+});
+svg.addEventListener("click", (e) => {
+  if (e.target === svg && selectedId !== null) {
+    selectedId = null;
+    renderBoard();
+  }
+});
+
+
+function attachPanelCollapse(headerEl, bodyEl, defaultCollapsed = false) {
+  if (!headerEl || !bodyEl) return null;
+  if (headerEl.querySelector('.panel-collapse-btn')) return headerEl.querySelector('.panel-collapse-btn');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'panel-collapse-btn';
+  let collapsed = !!defaultCollapsed;
+
+  function applyState() {
+    bodyEl.style.display = collapsed ? 'none' : '';
+    btn.classList.toggle('is-collapsed', collapsed);
+    btn.textContent = collapsed ? '▸ 展開' : '▾ 收合';
+    btn.title = collapsed ? '展開此區塊' : '收合此區塊';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    collapsed = !collapsed;
+    applyState();
+  });
+
+  headerEl.appendChild(btn);
+  applyState();
+  return btn;
+}
+
+(function(){
+
+  document.querySelectorAll('.side-panel .panel-card').forEach((card) => {
+    const h2 = card.querySelector('h2');
+    const rest = Array.from(card.children).slice(1);
+    if (h2 && rest.length > 0) {
+      const bodyWrap = document.createElement('div');
+      rest.forEach(el => bodyWrap.appendChild(el));
+      card.appendChild(bodyWrap);
+      h2.style.display = 'flex';
+      h2.style.alignItems = 'center';
+      h2.style.justifyContent = 'space-between';
+      h2.style.gap = '8px';
+      attachPanelCollapse(h2, bodyWrap, false);
+    }
+  });
+
+})();
+
+
+function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightTheme = false) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'side-drawer-toggle' + (lightTheme ? ' light-theme' : '') + (isFolded ? ' is-folded' : '');
+  btn.textContent = isFolded ? labelUnfold : labelFold;
+  btn.title = isFolded ? '展開側邊欄' : '收合側邊欄';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onToggle();
+  });
+  return btn;
+}
+
+(function(){
+
+  const mainGrid = document.querySelector('#simView .main-grid');
+  const sidePanel = document.querySelector('#simView .side-panel');
+  const boardCard = document.querySelector('#simView .board-card');
+  if (mainGrid && sidePanel && boardCard) {
+    let folded = false;
+    const hdrRow = boardCard.querySelector('.board-headers');
+    let btn = null;
+
+    function syncPkgFold() {
+      sidePanel.style.display = folded ? 'none' : '';
+      mainGrid.style.gridTemplateColumns = (folded && window.innerWidth > 960) ? '1fr' : (window.innerWidth > 960 ? '1fr 340px' : '');
+      if (btn) {
+        btn.textContent = folded ? '← 展開右側欄' : '收合 →';
+        btn.classList.toggle('is-folded', folded);
+      }
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    btn = createSideFoldButton('收合 →', '← 展開右側欄', false, () => {
+      folded = !folded;
+      syncPkgFold();
+    }, true);
+
+    if (hdrRow) {
+      hdrRow.appendChild(btn);
+    } else {
+      boardCard.insertBefore(btn, boardCard.firstChild);
+    }
+    window.addEventListener('resize', syncPkgFold);
+  }
+
+})();
+</script>
+
+<script>
+(function(){
+  function fitLayout() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    var mode = w < 640 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+    document.documentElement.setAttribute('data-device-mode', mode);
+    var iframes = document.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var f = iframes[i];
+      if (f.offsetParent !== null) {
+        var avail = Math.max(320, window.innerHeight - f.getBoundingClientRect().top - 12);
+        f.style.minHeight = Math.min(Math.max(540, avail), 1200) + 'px';
+      }
+    }
+  }
+  window.addEventListener('resize', fitLayout, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 180); }, { passive: true });
+  document.addEventListener('DOMContentLoaded', fitLayout);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyDeviceFit(){
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth || 1024;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight || 768;
+    var tier = vw < 600 ? 'phone' : (vw < 1024 ? 'tablet' : 'desktop');
+    var docEl = document.documentElement;
+    docEl.setAttribute('data-layout-tier', tier);
+    docEl.style.setProperty('--vw', vw + 'px');
+    docEl.style.setProperty('--vh', vh + 'px');
+    if (tier === 'phone') {
+      docEl.style.fontSize = vw < 390 ? '13.5px' : '14.5px';
+    } else if (tier === 'tablet') {
+      docEl.style.fontSize = '15.5px';
+    } else {
+      docEl.style.fontSize = '16px';
+    }
+  }
+  applyDeviceFit();
+  window.addEventListener('resize', applyDeviceFit, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(applyDeviceFit, 150); }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', applyDeviceFit, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>
