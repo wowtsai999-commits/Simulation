@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="配線模擬器">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#070d19">
-<title>勞動部勞動力發展署中彰投分署 冷凍空調職類｜配線實習模擬配線訓練系統</title>
+<title>勞動部勞動力發展署中彰投分署 冷凍空調職類</title>
 <style>
   :root {
     --bg: #070d19;
@@ -322,6 +322,28 @@
   .org-badge { font-size: 10.5px !important; padding: 3px 7px !important; }
   .module-btn { font-size: 10.5px !important; padding: 3px 7px !important; letter-spacing: -0.02em; }
   .nav-util-btn { font-size: 10.5px !important; padding: 3px 7px !important; }
+
+/* 頂部列放大 130%（維持單列排佈） */
+.top-nav {
+  gap: 6px !important;
+  padding: max(6px, env(safe-area-inset-top)) 10px 6px 10px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  min-height: 52px;
+}
+.top-nav .org-badge {
+  font-size: 13.65px !important;
+  padding: 5px 11px !important;
+}
+.top-nav .module-btn {
+  font-size: 13.65px !important;
+  padding: 5px 11px !important;
+  letter-spacing: 0;
+}
+.top-nav .nav-util-btn {
+  font-size: 13.65px !important;
+  padding: 5px 11px !important;
+}
 </style>
 </head>
 <body>
@@ -454,7 +476,7 @@
     if (forceReload || currentBase !== mod.file) {
       frame.setAttribute("src", forceReload ? targetUrl : mod.file);
     }
-    document.title = `${mod.label}｜配線實習模擬配線訓練系統`;
+    document.title = "勞動部勞動力發展署中彰投分署 冷凍空調職類";
   }
 
   frame.addEventListener("error", () => {
@@ -473,7 +495,7 @@
   document.getElementById("btnBackSplash").addEventListener("click", () => {
     mainShell.hidden = true;
     splashScreen.classList.remove("hidden");
-    document.title = "勞動部勞動力發展署中彰投分署 冷凍空調職類｜配線實習模擬配線訓練系統";
+    document.title = "勞動部勞動力發展署中彰投分署 冷凍空調職類";
   });
 
   updateClock();
@@ -482,7 +504,7 @@
     document.documentElement.style.setProperty('--app-vh', `${vh * 0.01}px`);
     if (mainShell && !mainShell.hidden) {
       const navH = document.querySelector('.top-nav')?.offsetHeight || 0;
-      const avail = Math.max(320, vh - navH);
+      const avail = Math.max(320, vh - navH - 4);
       document.getElementById('embedViewport').style.height = `${avail}px`;
     }
   }
@@ -524,5 +546,13 @@
 })();
 </script>
 
+<style id="auto-fit-layout-guard">
+html, body { max-width: 100%; overflow-x: clip; }
+button, .btn, .tab-btn, .ctrl-btn, .module-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) {
+  .sub-diag-card { width: 99vw !important; height: 95vh !important; padding: 8px !important; }
+  .sub-diag-toolbar { gap: 4px !important; padding: 6px 8px !important; }
+}
+</style>
 </body>
 </html>

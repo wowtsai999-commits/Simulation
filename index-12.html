@@ -1843,5 +1843,13 @@ function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightT
 })();
 </script>
 
+<style id="auto-fit-layout-guard">
+html, body { max-width: 100%; overflow-x: clip; }
+button, .btn, .tab-btn, .ctrl-btn, .module-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) {
+  .sub-diag-card { width: 99vw !important; height: 95vh !important; padding: 8px !important; }
+  .sub-diag-toolbar { gap: 4px !important; padding: 6px 8px !important; }
+}
+</style>
 </body>
 </html>
