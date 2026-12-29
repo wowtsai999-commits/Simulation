@@ -512,7 +512,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
               </div>
             </div>
             <div id="run-status-desc" class="text-[11px] leading-relaxed text-slate-300 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800">
-              請先完成 21 條主線路配線（或按「一鍵完成配線」），再進行靜態測試與 Y-Δ 送電運轉。
+              請先完成 22 條配線（21 條主線路 + 1 條綠色接地線，或按「一鍵完成配線」），再進行靜態測試與 Y-Δ 送電運轉。
             </div>
           </div>
         </div>
@@ -1505,7 +1505,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       const validIds = getCompletedValidIds();
       const next = WIRES.find(w => !validIds.includes(w.id));
       if (!next) {
-        setFeedback('🎉 全部 21 條線都已完成！', 'ok');
+        setFeedback('🎉 全部 22 條線都已完成！', 'ok');
         return;
       }
       state.hintWireId = next.id;
@@ -1930,19 +1930,7 @@ function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightT
     
     
     
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var btn = document.getElementById('btnSubDiag');
-  var box = document.getElementById('subDiagBackdrop');
-  var closeBtn = document.getElementById('btnSubDiagClose');
-  if (btn && box) btn.addEventListener('click', function(){ box.classList.add('open'); });
-  if (closeBtn && box) closeBtn.addEventListener('click', function(){ box.classList.remove('open'); });
-  if (box) box.addEventListener('click', function(e){ if (e.target === box) box.classList.remove('open'); });
-})();
-</script>
+
 
 <style id="sub-diagram-modal-style">
 .sub-diag-btn{position:fixed;right:84px;top:60px;z-index:9990;padding:6px 13px;border-radius:9px;border:1px solid #2dd4bf;background:#0f766e;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.38);}

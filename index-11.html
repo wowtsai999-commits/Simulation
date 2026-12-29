@@ -492,6 +492,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       phaseFilter: 'ALL',
       demoMode: 'OFF', // 'OFF' | 'Y' | 'DELTA'
       playTimer: null,
+      isPlaying: false,
       seqTimer: null,
       voiceOn: false,
       speedMs: 1000
@@ -507,17 +508,35 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       return el;
     }
 
-    function speakText(text) {
-      if (!state.voiceOn) return;
+    function speakText(text, onDone) {
+      if (!state.voiceOn) {
+        if (onDone) onDone();
+        return;
+      }
       try {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'zh-TW';
-          u.rate = state.speedMs <= 500 ? 1.25 : 1.05;
+          u.rate = state.speedMs >= 1500 ? 0.85 : (state.speedMs >= 900 ? 1.05 : (state.speedMs >= 600 ? 1.2 : 1.35));
+
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (onDone) onDone();
+          };
+
+          u.onend = finish;
+          u.onerror = finish;
           window.speechSynthesis.speak(u);
+
+          const fallbackMs = Math.max(4000, text.length * 420);
+          setTimeout(finish, fallbackMs);
+          return;
         }
       } catch (e) {}
+      if (onDone) onDone();
     }
 
     function renderComponents() {
@@ -630,7 +649,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       return false;
     }
 
-    function renderWiresAndTerminals() {
+    function renderWiresAndTerminals(skipVoice = false) {
       layerWires.innerHTML = '';
       const visible = WIRES.slice(0, state.stepCount);
       visible.forEach((w, idx) => {
@@ -687,13 +706,17 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
         const cur = WIRES[state.stepCount - 1];
         tag.textContent = `步驟 ${state.stepCount} · ${cur.len === 'G' ? '接地線' : cur.len + '號線'}`;
         narr.innerHTML = `<b class="text-white">${cur.title}</b><br><span class="text-slate-300">${cur.note}</span>`;
-        speakText(cur.note);
+        if (!skipVoice) {
+          speakText(cur.note);
+        }
       }
     }
 
     function stopPlay() {
-      clearInterval(state.playTimer);
+      state.isPlaying = false;
+      clearTimeout(state.playTimer);
       state.playTimer = null;
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
       document.getElementById('btn-play').textContent = '▶ 自動播放';
       document.getElementById('mob-play').textContent = '▶ 播放配線';
     }
@@ -760,23 +783,39 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       state.stepCount = WIRES.length;
       renderWiresAndTerminals();
     });
+    function scheduleNextStep() {
+      if (!state.isPlaying) return;
+      if (state.stepCount >= WIRES.length) {
+        stopPlay();
+        return;
+      }
+
+      state.stepCount++;
+      const cur = WIRES[state.stepCount - 1];
+      renderWiresAndTerminals(true);
+
+      if (state.voiceOn && cur) {
+        const pauseAfterVoice = Math.round(state.speedMs * 0.5);
+        speakText(cur.note, () => {
+          if (!state.isPlaying) return;
+          state.playTimer = setTimeout(scheduleNextStep, pauseAfterVoice);
+        });
+      } else {
+        state.playTimer = setTimeout(scheduleNextStep, state.speedMs);
+      }
+    }
+
     function togglePlay() {
-      if (state.playTimer) {
+      if (state.isPlaying) {
         stopPlay();
         return;
       }
       state.demoMode = 'OFF';
+      state.isPlaying = true;
       if (state.stepCount >= WIRES.length) state.stepCount = 0;
       document.getElementById('btn-play').textContent = '⏸ 暫停';
       document.getElementById('mob-play').textContent = '⏸ 暫停';
-      state.playTimer = setInterval(() => {
-        if (state.stepCount >= WIRES.length) {
-          stopPlay();
-          return;
-        }
-        state.stepCount++;
-        renderWiresAndTerminals();
-      }, state.speedMs);
+      scheduleNextStep();
     }
     document.getElementById('btn-voice').addEventListener('click', () => {
       state.voiceOn = !state.voiceOn;
@@ -799,9 +838,9 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
           b.className = 'speed-btn py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300';
         });
         btn.className = 'speed-btn py-1 rounded bg-blue-600/30 border-2 border-blue-400 text-[11px] font-bold text-white';
-        if (state.playTimer) {
-          stopPlay();
-          togglePlay();
+        if (state.isPlaying && !state.voiceOn) {
+          clearTimeout(state.playTimer);
+          state.playTimer = setTimeout(scheduleNextStep, state.speedMs);
         }
       });
     });
