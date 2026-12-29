@@ -1681,7 +1681,7 @@ function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightT
 
 (function(){
 
-  const simGrid = document.querySelector('#viewSim .grid.grid-cols-1.lg\:grid-cols-12');
+  const simGrid = document.querySelector('#viewSim .grid.grid-cols-1.lg\\:grid-cols-12');
   const leftSimCol = simGrid ? simGrid.firstElementChild : null;
   const rightSimCol = simGrid && simGrid.children[1] ? simGrid.children[1] : null;
   if (simGrid && leftSimCol && rightSimCol) {
@@ -1774,19 +1774,7 @@ function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightT
     
     
     
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var btn = document.getElementById('btnSubDiag');
-  var box = document.getElementById('subDiagBackdrop');
-  var closeBtn = document.getElementById('btnSubDiagClose');
-  if (btn && box) btn.addEventListener('click', function(){ box.classList.add('open'); });
-  if (closeBtn && box) closeBtn.addEventListener('click', function(){ box.classList.remove('open'); });
-  if (box) box.addEventListener('click', function(e){ if (e.target === box) box.classList.remove('open'); });
-})();
-</script>
+    
 
 <style id="sub-diagram-modal-style">
 .sub-diag-btn{position:fixed;right:84px;top:60px;z-index:9990;padding:6px 13px;border-radius:9px;border:1px solid #2dd4bf;background:#0f766e;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.38);}
@@ -1931,5 +1919,15 @@ button, .btn, .tab-btn, .ctrl-btn, .module-btn { touch-action: manipulation; -we
   .sub-diag-toolbar { gap: 4px !important; padding: 6px 8px !important; }
 }
 </style>
+<script>
+(function(){
+  var btn = document.getElementById('btnSubDiag');
+  var box = document.getElementById('subDiagBackdrop');
+  var closeBtn = document.getElementById('btnSubDiagClose');
+  if (btn && box) btn.addEventListener('click', function(){ box.classList.add('open'); });
+  if (closeBtn && box) closeBtn.addEventListener('click', function(){ box.classList.remove('open'); });
+  if (box) box.addEventListener('click', function(e){ if (e.target === box) box.classList.remove('open'); });
+})();
+</script>
 </body>
 </html>

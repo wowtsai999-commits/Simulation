@@ -392,6 +392,20 @@ button, .btn, .tab-btn, .ctrl-btn { touch-action: manipulation; -webkit-tap-high
 /* 響應式自動縮放與防橫向溢出 */
 html, body { max-width: 100%; overflow-x: hidden; }
 img, svg, canvas, video, table { max-width: 100%; height: auto; }
+
+/* Missing utility classes patch */
+.from-amber-950\/90 { --tw-gradient-from: rgb(69 26 3 / 0.9); --tw-gradient-to: rgb(69 26 3 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.via-slate-900 { --tw-gradient-to: rgb(15 23 42 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(15 23 42), var(--tw-gradient-to); }
+.to-sky-950\/90 { --tw-gradient-to: rgb(8 47 73 / 0.9); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-bottom-width: 0px; }
+.divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(30 41 59 / 0.8); }
+.bg-cyan-500\/20 { background-color: rgb(6 182 212 / 0.2); }
+.text-cyan-300 { color: rgb(103 232 249); }
+.border-cyan-500\/40 { border-color: rgb(6 182 212 / 0.4); }
+.hover\:bg-slate-600:hover { background-color: rgb(71 85 105); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.duration-300 { transition-duration: 300ms; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1304,6 +1318,14 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       checkExamSteps();
     }
 
+    function settleCircuit() {
+      for (let i = 0; i < 4; i++) {
+        const prev = JSON.stringify(sim.out);
+        solveCircuit();
+        if (JSON.stringify(sim.out) === prev) break;
+      }
+    }
+
     function updateSimUI() {
       const o = sim.out;
       // Lamps
@@ -1405,8 +1427,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
       }
 
       if (changed) {
-        solveCircuit();
-        solveCircuit(); // settle downstream contacts
+        settleCircuit();
       }
     }, 1000);
 
@@ -1607,7 +1628,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
           document.querySelectorAll('.btn-63d').forEach(x => x.className = 'btn-63d px-2 py-1.5 rounded text-[11px] font-medium bg-slate-800 text-slate-300');
           document.querySelector('[data-63d="lp_trip"]').className = 'btn-63d px-2 py-1.5 rounded text-[11px] font-medium bg-rose-600 text-white';
           EXAM_STEPS.forEach(st => st.done = false);
-          solveCircuit(); solveCircuit();
+          settleCircuit();
         }
       });
 
@@ -1870,8 +1891,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
           banner.className = 'bg-amber-950/50 border border-amber-700/60 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200';
           msg.textContent = `⚠️ 目前配線尚未完成（${ev.completedNets}/${ev.totalNets} 組迴路），部分元件可能無法動作。`;
         }
-        solveCircuit();
-        solveCircuit();
+        settleCircuit();
         if (!isDemoInternalSwitch) {
           startDemo('sim');
         }
@@ -1992,34 +2012,34 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
         e.target.textContent = sim.nfb ? 'ON（已送電 220V）' : 'OFF（未送電）';
         e.target.className = `w-full py-2 rounded-lg font-bold text-xs ${sim.nfb ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 border border-slate-700'}`;
         if (!sim.nfb) { sim.t1_rem = 180; sim.t2_rem = 5; sim.q63_timer = 0; sim.q63_tripped = false; }
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.getElementById('swCS').addEventListener('click', (e) => {
         sim.cs = !sim.cs;
         e.target.textContent = sim.cs ? 'ON（運轉允許）' : 'OFF';
         e.target.className = `w-full py-2 rounded-lg font-bold text-xs ${sim.cs ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 border border-slate-700'}`;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.querySelectorAll('.btn-63d').forEach(b => {
         b.addEventListener('click', () => {
           sim.p63d = b.dataset['63d'];
           document.querySelectorAll('.btn-63d').forEach(x => x.className = 'btn-63d px-2 py-1.5 rounded text-[11px] font-medium bg-slate-800 text-slate-300');
           b.className = `btn-63d px-2 py-1.5 rounded text-[11px] font-medium ${sim.p63d === 'normal' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`;
-          solveCircuit(); solveCircuit();
+          settleCircuit();
         });
       });
       document.getElementById('btn63QBuild').addEventListener('click', () => {
         sim.q63_oil_ok = true; sim.q63_tripped = false; sim.q63_timer = 0;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.getElementById('btn63QDrop').addEventListener('click', () => {
         sim.q63_oil_ok = false;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.getElementById('btn63QFast').addEventListener('click', () => {
         if (sim.out['63Q_H']) {
           sim.q63_oil_ok = false; sim.q63_timer = 120; sim.q63_tripped = true;
-          solveCircuit(); solveCircuit();
+          settleCircuit();
         } else {
           showToast('63Q 加熱器尚未通電（需 52C 運轉中）');
         }
@@ -2028,25 +2048,25 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
         sim.t23c_reached = !sim.t23c_reached;
         e.target.textContent = sim.t23c_reached ? '溫度到達 (-18°C)' : '未達溫度（製冷中）';
         e.target.className = `w-full py-1.5 rounded text-[11px] font-semibold ${sim.t23c_reached ? 'bg-emerald-600 text-white' : 'bg-sky-600 text-white'}`;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.getElementById('swOH').addEventListener('click', (e) => {
         sim.oh_tripped = !sim.oh_tripped;
         e.target.textContent = sim.oh_tripped ? '過熱跳脫（> 5°C 斷開）' : '正常（< 5°C 閉合）';
         e.target.className = `w-full py-1.5 rounded text-[11px] font-semibold ${sim.oh_tripped ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}`;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
       document.getElementById('btnFastT1').addEventListener('click', () => {
-        if (sim.out.T1) { sim.t1_rem = 0; solveCircuit(); solveCircuit(); }
+        if (sim.out.T1) { sim.t1_rem = 0; settleCircuit(); }
         else showToast('T1 尚未激磁計時');
       });
       document.getElementById('btnFastT2').addEventListener('click', () => {
-        if (sim.out.T2) { sim.t2_rem = 0; solveCircuit(); solveCircuit(); }
+        if (sim.out.T2) { sim.t2_rem = 0; settleCircuit(); }
         else showToast('T2 尚未激磁計時');
       });
       document.getElementById('btnToggleDT').addEventListener('click', () => {
         sim.dt_defrost = !sim.dt_defrost;
-        solveCircuit(); solveCircuit();
+        settleCircuit();
       });
 
       const bindOL = (id, key, label) => {
@@ -2054,7 +2074,7 @@ img, svg, canvas, video, table { max-width: 100%; height: auto; }
           sim[key] = !sim[key];
           e.target.textContent = sim[key] ? `${label} 跳脫!` : `${label} 正常`;
           e.target.className = `py-1.5 rounded text-[11px] font-semibold border ${sim[key] ? 'bg-rose-600 text-white border-rose-500' : 'bg-slate-800 text-emerald-400 border-slate-700'}`;
-          solveCircuit(); solveCircuit();
+          settleCircuit();
         });
       };
       bindOL('btnOL51CF', 'ol51cf', '51CF');
@@ -2200,7 +2220,7 @@ function createSideFoldButton(labelFold, labelUnfold, isFolded, onToggle, lightT
 
 (function(){
 
-  const simGrid = document.querySelector('#viewSim .grid.grid-cols-1.lg\:grid-cols-12');
+  const simGrid = document.querySelector('#viewSim .grid.grid-cols-1.lg\\:grid-cols-12');
   const leftSimCol = simGrid ? simGrid.firstElementChild : null;
   const rightSimCol = simGrid && simGrid.children[1] ? simGrid.children[1] : null;
   if (simGrid && leftSimCol && rightSimCol) {
